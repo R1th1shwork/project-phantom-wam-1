@@ -24,7 +24,7 @@ ax.bar([i + 0.2 for i in x], sun, 0.4, label="battery + wing solar (best start)"
 ax.axhline(13, ls="--", color="#b3261e", lw=1)
 ax.text(len(names) - 0.5, 13.2, "13 h (website claim)", ha="right", color="#b3261e", fontsize=8)
 ax.set_xticks(list(x)); ax.set_xticklabels([n.replace("_", "\n") for n in names], fontsize=7)
-ax.set_ylabel("modelled endurance (h)"); ax.set_title("Phantom Sentinel: modelled endurance (assumption-driven, see sizing.py)")
+ax.set_ylabel("modelled endurance (h)"); ax.set_title("Project Phantom: modelled endurance (assumption-driven, see sizing.py)")
 ax.legend(); fig.tight_layout(); fig.savefig(root / "assets" / "endurance_scenarios.png", dpi=150)
 
 c = sz.Config(); load = sz.cruise_electrical_w(c) + sz.hotel_w(c)

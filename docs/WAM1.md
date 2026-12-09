@@ -34,7 +34,7 @@ As designed, the centre of gravity sits about **100 mm too far aft** (static mar
 - [ ] First flight
 
 ## Relation to the full concept
-| | WAM-1 | Phantom Sentinel (target) |
+| | WAM-1 | Roadmap aircraft (target) |
 |---|---|---|
 | Take-off and landing | Hand launch, belly landing (no gear) | VTOL |
 | Mass | to be weighed after assembly | about 4 to 4.5 kg (modelled) |

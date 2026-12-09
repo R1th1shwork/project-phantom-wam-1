@@ -1,4 +1,4 @@
-"""Energy, endurance and reach model for the Phantom Sentinel concept aircraft.
+"""Energy, endurance and reach model for the Project Phantom roadmap aircraft.
 
 Everything here is a *model*, not a measurement. Every input lives in the
 `Config` dataclass so it can be challenged, changed and re-run.

@@ -1,0 +1,84 @@
+# Phantom Sentinel: a runway-free solar VTOL for Al Dhafra
+
+**Tatweer Hackathon, Edition 2 · Track 1: Environment · Team Project Phantom**
+Rithish Dharanidharan (leader) · Atheeq Ahmmed
+
+> Al Dhafra is the hardest place in the UAE to watch and the place that can least afford to lose what it has.
+> Satellites revisit on a schedule and dust closes the window. Fixed stations cost too much to put everywhere. A small multirotor gives 20 to 30 minutes.
+> The gap between something happening and someone knowing is hours or days.
+
+## Concept
+
+One electric X-tail VTOL airframe with solar cells in the wing, a swappable payload bay, and AI that runs on the aircraft itself.
+
+| Need in Al Dhafra | Design answer |
+|---|---|
+| No spare runways on the islands | VTOL launch and recovery |
+| Long coastlines no station covers | Fixed-wing cruise, wing solar to stretch battery |
+| Different jobs, one aircraft | Swappable payload bay: marine survey, mangrove mapping, coastal check, detection analytics |
+| Salt, spray, dust | Sealed fuselage, coated electronics, waterproofed for coastal missions |
+| Sensitive reserve and farm data | Edge AI on board; only alerts leave the aircraft, never raw imagery |
+| Repairability | 3D-printed airframe and commodity parts a local technician can source |
+
+## What is real today, and what is not
+
+Judges should not have to guess, so this table is deliberately blunt.
+
+| Item | Status |
+|---|---|
+| Mission and energy model (`analysis/`) | **Done, tested, reproducible** |
+| Survey, GSD and response-time model (`analysis/`) | **Done, tested** |
+| WAM-1 (White Angel Mark-1) conventional X-tail pusher airframe | **In design and print**, not yet flown ([docs/WAM1.md](docs/WAM1.md)) |
+| Earlier test flights on a different high-wing airframe | Done: 4 flights, sensor payload (CO2, pressure, dust) |
+| VTOL conversion | **Planned**, not built |
+| Wing solar integration | **Planned**, modelled only |
+| On-board edge AI | **Planned**, architecture only ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) |
+
+WAM-1 is **not** a VTOL. It is the proof-of-concept airframe that de-risks the X-tail pusher layout, the 3D-printed structure and the repair story, before VTOL hardware is added.
+
+## Key findings from the models
+
+Run `python analysis/sizing.py`. Full assumptions are in the `Config` dataclass.
+
+1. **A 4 kg VTOL with solar on 60% of a 0.65 m² wing flies about 3.7 h in December** (2.3 h on battery alone). Solar helps by roughly 50%, it does not make the aircraft endless. The cruise load is about 95 W and peak wing output is about 37 W.
+2. **Long endurance is a wing-and-weight problem.** A bigger, slower, cleaner configuration (4.5 kg, 1.3 m² wing, L/D 22, 13 m/s) reaches about 12.5 to 14 h in December. That is the target configuration for the full aircraft, not for WAM-1.
+3. **We do not beat fixed stations on area rate, and we should not claim to.** At 120 m altitude the mapping rate is about 3 km²/h at 70% side overlap. The mangrove extent of Abu Dhabi is about 176 km², so a full re-map is tens of flight hours. The aircraft wins on **reach and response**: a 20 km dash is about 18 min from alarm to eyes on target, and the battery-only radius is about 47 km, against about 5 km for a 25 min multirotor.
+4. **Dust matters.** A hazy day (clearness 0.55) cuts December solar yield by about 30% and endurance to about 3.1 h.
+
+![endurance](assets/endurance_scenarios.png)
+![solar vs load](assets/solar_vs_load.png)
+
+## Repository map
+
+```
+analysis/sizing.py          energy, solar, hover and endurance model
+analysis/survey_planner.py  camera GSD, swath, mapping rate, response time
+analysis/plot_results.py    regenerates assets/*.png
+tests/test_models.py        hand-calculation and sanity tests
+results/*.json              committed outputs of the models
+docs/PLAN.md                Check-in 2 plan, milestones to 19 Dec
+docs/ARCHITECTURE.md        airframe, payload bay, edge AI, comms, maintenance
+docs/MISSIONS.md            Al Dhafra mission profiles with numbers
+docs/WAM1.md                prototype status and known issues
+docs/RISKS.md               risks and what we will not claim
+```
+
+## Reproduce
+
+```bash
+pip install -r requirements.txt
+python analysis/sizing.py
+python analysis/survey_planner.py
+python analysis/plot_results.py
+pytest -q
+```
+
+## Licence and data
+
+Original work in this repository is MIT licensed (see [LICENSE](LICENSE)). WAM-1 starts from the third-party Eclipson Model A design; those files are **not** redistributed here.
+
+## Sources
+
+- Abu Dhabi mangrove extent of about 176 km², mostly on the eastern coast: Environment Agency Abu Dhabi, via [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/ar/environment/environment-agency-abu-dhabi-launches-mangrove-observatory-to-advance-mangrove-restoration-efforts/).
+- Station coverage figure (ten stations, 15 min): from the Tatweer Track 1 challenge brief; we have not independently verified it.
+- Solar model: Haurwitz clear-sky irradiance with a dust factor; actuator-disk theory for hover power.

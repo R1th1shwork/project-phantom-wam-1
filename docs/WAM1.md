@@ -18,7 +18,7 @@ First Project Phantom airframe designed by the team. A **conventional fixed-wing
 | Radio | RadioLink R12F |
 | Video | Analog FPV |
 | Not in v1 | landing gear, flaps, carbon rods |
-| Pilot | Hired, experienced |
+| Pilot | Hired pilot |
 
 ## Print approach
 Short print jobs starting from the rear: rear fuselage, then four X-tail fins. Fin flaps print in place. Fins attach to the tail hub from the side. Each fin takes a standing servo with an external pushrod to a separate control horn (easier to repair). Flap is about 30% of chord.
@@ -36,8 +36,8 @@ As designed, the centre of gravity sits about **100 mm too far aft** (static mar
 ## Relation to the full concept
 | | WAM-1 | Phantom Sentinel (target) |
 |---|---|---|
-| Take-off | Hand launch / runway | VTOL |
-| Mass | below 2 kg class | about 4 to 4.5 kg |
+| Take-off and landing | Hand launch, belly landing (no gear) | VTOL |
+| Mass | to be weighed after assembly | about 4 to 4.5 kg (modelled) |
 | Solar | none | wing cells |
 | Payload bay | none | swappable |
 | Edge AI | none | on board |

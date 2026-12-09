@@ -1,11 +1,16 @@
-# Phantom Sentinel: a runway-free solar VTOL for Al Dhafra
+# Project Phantom WAM-1
 
-**Tatweer Hackathon, Edition 2 · Track 1: Environment · Team Project Phantom**
+**White Angel Mark-1: a 3D-printed, repairable X-tail UAV prototype for Al Dhafra environmental monitoring**
+Tatweer Hackathon, Edition 2 · Track 1: Environment · Team Project Phantom
 Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 > Al Dhafra is the hardest place in the UAE to watch and the place that can least afford to lose what it has.
 > Satellites revisit on a schedule and dust closes the window. Fixed stations cost too much to put everywhere. A small multirotor gives 20 to 30 minutes.
 > The gap between something happening and someone knowing is hours or days.
+
+## Goals
+
+See [GOALS.md](GOALS.md) for the measurable goals and how we will show each one.
 
 ## Approach: fly a basic prototype first
 

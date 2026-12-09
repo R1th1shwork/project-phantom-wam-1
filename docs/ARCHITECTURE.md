@@ -1,9 +1,9 @@
-# Architecture
+# Architecture (the longer-term idea, not built)
 
 ## 1. Airframe (target)
 - Layout: quad-plane. Four lift rotors for vertical flight, one pusher for cruise, X-tail (four surfaces) so no tail structure hangs below the boom on landing.
 - Structure: 3D-printed PLA/PETG shells with a conventional spar; sections sized to print on a large-format bed and swap individually.
-- Wing: cells on the upper surface (about 60 to 70% coverage). Cells are an energy supplement, not the primary supply: see `analysis/sizing.py`.
+- Wing: cells on the upper surface (about 60 to 70% coverage). Cells would be an energy supplement, not the primary supply.
 - Marine hardening: sealed fuselage, conformal-coated electronics, corrosion-resistant fasteners, rinse after every coastal flight.
 
 ## 2. Payload bay (swappable)
@@ -25,7 +25,7 @@ camera -> frame buffer -> detector (edge AI) -> geotag (GNSS+IMU) -> event filte
                                                          '-> alert packet (class, lat/lon, time, confidence, thumbnail)
                                                               -> LTE / telemetry link -> ranger device
 ```
-- Compute: Jetson-class module in a low-power mode (modelled at 10 W) plus a flight controller. The flight controller does not depend on the AI computer.
+- Compute: Jetson-class module in a low-power mode plus a flight controller. The flight controller does not depend on the AI computer.
 - Data policy: raw imagery never leaves the aircraft unless a person retrieves it. Alerts are small and carry no bulk data.
 - Failure mode: if the AI computer fails the aircraft keeps flying and logging; it simply stops alerting.
 

@@ -1,97 +1,72 @@
 # Project Phantom WAM-1
 
-**White Angel Mark-1: a 3D-printed, repairable X-tail UAV prototype for Al Dhafra environmental monitoring**
+*White Angel Mark-1: a small 3D-printed plane we are building by hand, in the UAE, for the UAE.*
+
 Tatweer Hackathon, Edition 2 · Track 1: Environment · Team Project Phantom
 Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
-> Al Dhafra is the hardest place in the UAE to watch and the place that can least afford to lose what it has.
-> Satellites revisit on a schedule and dust closes the window. Fixed stations cost too much to put everywhere. A small multirotor gives 20 to 30 minutes.
-> The gap between something happening and someone knowing is hours or days.
+---
 
-## Goals
+## Why we are doing this
 
-See [GOALS.md](GOALS.md) for the measurable goals and how we will show each one.
+Al Dhafra is huge and quiet: coastline, islands, mangrove, marine reserves, desert and farms. It is also hard to watch. Satellites pass on a schedule and dust closes the window. A fixed station costs too much to put everywhere. A small multirotor gives you twenty or thirty minutes before it has to come down.
 
-## Approach: fly a basic prototype first
+So the gap between something going wrong and someone knowing can be hours or days. In a gas leak or an oil sheen, that is the whole difference.
 
-We are **not** building the full VTOL for this hackathon. We are building and flying **WAM-1**, a simple, repairable, 3D-printed X-tail pusher, and using it to prove the parts of the idea that matter first:
+The first thing we want to see is simple: a fisherman in Al Mirfa, or a ranger on Sir Bani Yas, getting the alert **before** the damage spreads, not after. And we want the aircraft that does it to be one we built here, with parts we can get here, that a local technician can fix. A plane you cannot repair in Al Dhafra is a plane you do not own.
 
-- a printed airframe that a local technician can reprint and fix,
-- a stable, flyable layout (CG verified with real weights, see `analysis/cg_calc.py`),
-- analog FPV and a clear camera path for coastal checks,
-- an edge-AI alert pipeline demonstrated on recorded footage, with data staying on board.
+We are teenagers in the UAE. We do not have a lab. We have a 3D printer, a lot of failed prints, and a stubborn idea.
 
-The full vision (runway-free VTOL, wing solar, swappable payload bay) is the **roadmap**, sized in `analysis/` so the next step is grounded in numbers, not claims.
+## What WAM-1 is
 
-| Need in Al Dhafra | Prototype (this hackathon) | Roadmap |
-|---|---|---|
-| No spare runways on islands | Hand launch, belly landing (no gear) | VTOL |
-| Long coastlines no station covers | Efficient fixed wing, FPV | Wing solar to stretch battery |
-| Different jobs, one aircraft | Camera payload | Swappable payload bay |
-| Sensitive reserve and farm data | Edge AI on recorded footage, alerts only | Edge AI on board in flight |
-| Repairability | Printed parts, commodity motor/servos/battery | Same |
+WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces), printed in PLA on a Creality K2 Plus. It is deliberately simple: analog FPV, no landing gear, no flaps, no carbon rods. It is the cheapest thing that can teach us whether the idea works.
 
-## What is real today, and what is not
+It is **not** a VTOL and it has **not** flown. The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
-| Item | Status |
+## Where we really are (9 Dec)
+
+| Part | State |
 |---|---|
-| Mission and energy model for the roadmap aircraft (`analysis/`) | **Done, tested** |
-| Survey, GSD and response-time model | **Done, tested** |
-| CG and static-margin calculator for WAM-1 | **Done, tested**; needs real weights |
-| WAM-1 conventional X-tail pusher airframe | **In design and print**, not yet flown ([docs/WAM1.md](docs/WAM1.md)) |
-| Earlier test flights on a different high-wing airframe | Done: 4 flights, sensor payload (CO2, pressure, dust) |
-| Edge-AI alert pipeline | **Planned** for recorded footage ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) |
-| VTOL conversion, wing solar | **Roadmap only**, modelled |
+| Tail hub | **Printed** |
+| X-tail fin | **One printed.** Two other fin prints **failed**; we are working out why and trying again |
+| Fin design | Final design v34 (the 34th version) drawn and checked on the computer |
+| Rear fuselage, wing | Not printed yet |
+| Centre of gravity | As drawn it sits too far back; the wing has to move aft. Not flyable until fixed |
+| Flight | None yet |
 
-WAM-1 is **not** a VTOL.
+Our honest log of how we got here, failures included, is in [LOGBOOK.md](LOGBOOK.md).
 
-## Roadmap sizing: key findings from the models
+## What we will have by 19 Dec
 
-Run `python analysis/sizing.py`. Full assumptions are in the `Config` dataclass.
+See [GOALS.md](GOALS.md). In short: a printed and assembled tail, a centre of gravity worked out from real weights, ground tests on video, and a small offline demo of the alert idea on recorded footage. A first flight only if the earlier steps pass.
 
-1. **A 4 kg VTOL with solar on 60% of a 0.65 m² wing flies about 3.7 h in December** (2.3 h on battery alone). Solar helps by roughly 50%, it does not make the aircraft endless. The cruise load is about 95 W and peak wing output is about 37 W.
-2. **Long endurance is a wing-and-weight problem.** A bigger, slower, cleaner configuration (4.5 kg, 1.3 m² wing, L/D 22, 13 m/s) reaches about 12.5 to 14 h in December. That is the target configuration for the full aircraft, not for WAM-1.
-3. **We do not beat fixed stations on area rate, and we should not claim to.** At 120 m altitude the mapping rate is about 3 km²/h at 70% side overlap. The mangrove extent of Abu Dhabi is about 176 km², so a full re-map is tens of flight hours. The aircraft wins on **reach and response**: a 20 km dash is about 18 min from alarm to eyes on target, and the battery-only radius is about 47 km, against about 5 km for a 25 min multirotor.
-4. **Dust matters.** A hazy day (clearness 0.55) cuts December solar yield by about 30% and endurance to about 3.1 h.
-
-Run `python analysis/plot_results.py` to generate the charts into `assets/`.
-
-## Repository map
+## What is in this repo
 
 ```
-cad/v34_final_fins/         final printed X-tail fins and flaps (STL), K2 Plus 3MF
-cad/tail_hub/               tail hub STL
-flight_analysis/            WAM-1 flight feasibility notes and scripts (29 Nov)
-analysis/sizing.py          energy, solar, hover and endurance model
-analysis/survey_planner.py  camera GSD, swath, mapping rate, response time
-analysis/plot_results.py    generates charts into assets/
-analysis/cg_calc.py         WAM-1 centre of gravity and static margin
-tests/test_models.py        hand-calculation and sanity tests
-results/*.json              model outputs (generated by the scripts)
-docs/PLAN.md                Check-in 2 plan, milestones to 19 Dec
-docs/ARCHITECTURE.md        airframe, payload bay, edge AI, comms, maintenance
-docs/MISSIONS.md            Al Dhafra mission profiles with numbers
-docs/WAM1.md                prototype status and known issues
-docs/RISKS.md               risks and what we will not claim
-docs/BUILD_INDEX.md         WAM-1 version history, geometry, print settings
+LOGBOOK.md                   dated build log: what we tried, what broke, what we learned
+GOALS.md                     measurable goals and their status
+cad/v34_final_fins/          final X-tail fins and flaps (STL) + K2 Plus 3MF for one fin
+cad/tail_hub/                the tail hub the fins lock into (our own design)
+flight_analysis/             our flight feasibility notes (29 Nov): computer estimates, nothing tested
+analysis/cg_calc.py          centre of gravity and static margin from real part weights
+docs/WAM1.md                 configuration and print approach
+docs/PLAN.md                 plan to the final submission
+docs/ARCHITECTURE.md         the longer-term idea: payloads, on-board AI, repairability
+docs/BUILD_INDEX.md          version history, geometry and print settings
+docs/RISKS.md                risks and what we will not claim
+tests/                       tests for the CG calculator
 ```
 
-## Reproduce
+Run the calculator once we have real weights:
 
 ```bash
 pip install -r requirements.txt
-python analysis/sizing.py
-python analysis/survey_planner.py
-python analysis/plot_results.py
+python analysis/cg_calc.py analysis/wam1_components.csv --mac-le <mm> --mac <mm> --np <fraction>
 pytest -q
 ```
 
-## Licence and data
+## Credits and licence
 
-Original work in this repository is MIT licensed (see [LICENSE](LICENSE)). WAM-1 starts from the third-party Eclipson Model A design; those files are **not** redistributed here.
+WAM-1 started from the Eclipson Model A, a third-party design. Those files are **not** included here. The hub, fins, flaps and everything else in this repo are ours and MIT licensed (see [LICENSE](LICENSE)).
 
-## Sources
-
-- Abu Dhabi mangrove extent of about 176 km², mostly on the eastern coast: Environment Agency Abu Dhabi, via [Abu Dhabi Media Office](https://www.mediaoffice.abudhabi/ar/environment/environment-agency-abu-dhabi-launches-mangrove-observatory-to-advance-mangrove-restoration-efforts/).
-- Station coverage figure (ten stations, 15 min): from the Tatweer Track 1 challenge brief; we have not independently verified it.
-- Solar model: Haurwitz clear-sky irradiance with a dust factor; actuator-disk theory for hover power.
+If you are a judge reading this: we would rather show you a plane that is honest about being unfinished than one that sounds finished. Thank you for reading.

@@ -7,36 +7,40 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 > Satellites revisit on a schedule and dust closes the window. Fixed stations cost too much to put everywhere. A small multirotor gives 20 to 30 minutes.
 > The gap between something happening and someone knowing is hours or days.
 
-## Concept
+## Approach: fly a basic prototype first
 
-One electric X-tail VTOL airframe with solar cells in the wing, a swappable payload bay, and AI that runs on the aircraft itself.
+We are **not** building the full VTOL for this hackathon. We are building and flying **WAM-1**, a simple, repairable, 3D-printed X-tail pusher, and using it to prove the parts of the idea that matter first:
 
-| Need in Al Dhafra | Design answer |
-|---|---|
-| No spare runways on the islands | VTOL launch and recovery |
-| Long coastlines no station covers | Fixed-wing cruise, wing solar to stretch battery |
-| Different jobs, one aircraft | Swappable payload bay: marine survey, mangrove mapping, coastal check, detection analytics |
-| Salt, spray, dust | Sealed fuselage, coated electronics, waterproofed for coastal missions |
-| Sensitive reserve and farm data | Edge AI on board; only alerts leave the aircraft, never raw imagery |
-| Repairability | 3D-printed airframe and commodity parts a local technician can source |
+- a printed airframe that a local technician can reprint and fix,
+- a stable, flyable layout (CG verified with real weights, see `analysis/cg_calc.py`),
+- analog FPV and a clear camera path for coastal checks,
+- an edge-AI alert pipeline demonstrated on recorded footage, with data staying on board.
+
+The full vision (runway-free VTOL, wing solar, swappable payload bay) is the **roadmap**, sized in `analysis/` so the next step is grounded in numbers, not claims.
+
+| Need in Al Dhafra | Prototype (this hackathon) | Roadmap |
+|---|---|---|
+| No spare runways on islands | Hand launch, belly landing (no gear) | VTOL |
+| Long coastlines no station covers | Efficient fixed wing, FPV | Wing solar to stretch battery |
+| Different jobs, one aircraft | Camera payload | Swappable payload bay |
+| Sensitive reserve and farm data | Edge AI on recorded footage, alerts only | Edge AI on board in flight |
+| Repairability | Printed parts, commodity motor/servos/battery | Same |
 
 ## What is real today, and what is not
 
-Judges should not have to guess, so this table is deliberately blunt.
-
 | Item | Status |
 |---|---|
-| Mission and energy model (`analysis/`) | **Done, tested, reproducible** |
-| Survey, GSD and response-time model (`analysis/`) | **Done, tested** |
-| WAM-1 (White Angel Mark-1) conventional X-tail pusher airframe | **In design and print**, not yet flown ([docs/WAM1.md](docs/WAM1.md)) |
+| Mission and energy model for the roadmap aircraft (`analysis/`) | **Done, tested** |
+| Survey, GSD and response-time model | **Done, tested** |
+| CG and static-margin calculator for WAM-1 | **Done, tested**; needs real weights |
+| WAM-1 conventional X-tail pusher airframe | **In design and print**, not yet flown ([docs/WAM1.md](docs/WAM1.md)) |
 | Earlier test flights on a different high-wing airframe | Done: 4 flights, sensor payload (CO2, pressure, dust) |
-| VTOL conversion | **Planned**, not built |
-| Wing solar integration | **Planned**, modelled only |
-| On-board edge AI | **Planned**, architecture only ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) |
+| Edge-AI alert pipeline | **Planned** for recorded footage ([docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)) |
+| VTOL conversion, wing solar | **Roadmap only**, modelled |
 
-WAM-1 is **not** a VTOL. It is the proof-of-concept airframe that de-risks the X-tail pusher layout, the 3D-printed structure and the repair story, before VTOL hardware is added.
+WAM-1 is **not** a VTOL.
 
-## Key findings from the models
+## Roadmap sizing: key findings from the models
 
 Run `python analysis/sizing.py`. Full assumptions are in the `Config` dataclass.
 
@@ -45,15 +49,15 @@ Run `python analysis/sizing.py`. Full assumptions are in the `Config` dataclass.
 3. **We do not beat fixed stations on area rate, and we should not claim to.** At 120 m altitude the mapping rate is about 3 km²/h at 70% side overlap. The mangrove extent of Abu Dhabi is about 176 km², so a full re-map is tens of flight hours. The aircraft wins on **reach and response**: a 20 km dash is about 18 min from alarm to eyes on target, and the battery-only radius is about 47 km, against about 5 km for a 25 min multirotor.
 4. **Dust matters.** A hazy day (clearness 0.55) cuts December solar yield by about 30% and endurance to about 3.1 h.
 
-![endurance](assets/endurance_scenarios.png)
-![solar vs load](assets/solar_vs_load.png)
+Run `python analysis/plot_results.py` to generate the charts into `assets/`.
 
 ## Repository map
 
 ```
 analysis/sizing.py          energy, solar, hover and endurance model
 analysis/survey_planner.py  camera GSD, swath, mapping rate, response time
-analysis/plot_results.py    regenerates assets/*.png
+analysis/plot_results.py    generates charts into assets/
+analysis/cg_calc.py         WAM-1 centre of gravity and static margin
 tests/test_models.py        hand-calculation and sanity tests
 results/*.json              committed outputs of the models
 docs/PLAN.md                Check-in 2 plan, milestones to 19 Dec

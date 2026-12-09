@@ -1,6 +1,6 @@
 # Plan (Check-in 2)
 
-Goal: by the 19 Dec final submission, show a credible, honestly bounded path from the WAM-1 proof of concept to a solar VTOL that gives Al Dhafra rangers early warning.
+Goal: by the 19 Dec final submission, have a basic WAM-1 prototype built and as close to flying as possible, plus an honest roadmap to a solar VTOL for Al Dhafra rangers.
 
 ## Principle
 Prove each risky idea on the cheapest thing that can test it. Claim only what has evidence.
@@ -21,7 +21,7 @@ Prove each risky idea on the cheapest thing that can test it. Claim only what ha
 1. **Airframe.** Finish WAM-1 (pusher, X-tail, A2212 1000KV, 10x4.5 prop, 4S 2500 mAh, PLA). Fix the aft CG before any flight. Flight by a hired pilot only after a ground checklist passes.
 2. **Energy and mission models.** Keep `analysis/` as the single source of numbers. Every claim in the report must trace to a function and a test.
 3. **Edge AI.** Run a small detector on a Jetson-class board against recorded footage; measure latency and power. Send only alerts (class, position, time, thumbnail).
-4. **VTOL path.** Design the quad-plane conversion on paper and in the model; no hardware promised before the final.
+4. **Roadmap.** VTOL and solar stay in the model only; no hardware promised.
 
 ## Definition of done for the final
 - Every number in the report reproducible with one command.

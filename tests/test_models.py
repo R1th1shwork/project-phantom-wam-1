@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "analysis"))
 
 import sizing as sz  # noqa: E402
 import survey_planner as sp  # noqa: E402
+import cg_calc  # noqa: E402,F401
 
 
 def test_cruise_power_matches_hand_calc():
@@ -53,3 +54,10 @@ def test_swath_scales_with_altitude():
 
 def test_response_time_is_monotonic_in_distance():
     assert sp.response_minutes(40, 20) > sp.response_minutes(20, 20)
+
+
+def test_cg_calc_two_masses():
+    import cg_calc
+    rows = [{"mass_g": "100", "x_mm": "0"}, {"mass_g": "100", "x_mm": "200"}]
+    cg, mass = cg_calc.cg_mm(rows)
+    assert cg == 100 and mass == 200

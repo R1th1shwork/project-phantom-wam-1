@@ -14,6 +14,7 @@ Goal: a WAM-1 prototype that is as complete and as close to flying as we can hon
 2. Print the remaining fins and as much of the rear fuselage as we can, in short jobs.
 3. Weigh every part and run `analysis/cg_calc.py`; move the wing aft until the centre of gravity works on paper.
 4. Improve our earlier prototypes with what WAM-1 has taught us (print settings, fits, repair-friendly parts).
+5. Design and print a 3D thrust vector mount, and run a simple flight simulation to test the idea before anything flies.
 
 ## Week of 15 to 19 Dec
 1. Assemble the tail and as much of WAM-1 as is printed.

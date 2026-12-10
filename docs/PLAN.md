@@ -1,29 +1,35 @@
-# Plan (Check-in 2)
+# Plan
 
-Goal: by the 19 Dec final submission, have a basic WAM-1 prototype built and as close to flying as possible, plus an honest roadmap to a solar VTOL for Al Dhafra rangers.
+Build phase: 1 to 19 Dec 2026. Demo day for Track 1 (Environment): 27 Dec, in person in Liwa, if selected.
 
-## Principle
-Prove each risky idea on the cheapest thing that can test it. Claim only what has evidence.
+Goal: a WAM-1 prototype that is as complete and as close to flying as we can honestly make it, a faster build loop, and a small offline local-AI demo, with everything we learn written down.
 
-## Milestones
+## How we work
+- **Weekly tasks.** Each week we set a few concrete tasks, do them, then update `LOGBOOK.md` and `GOALS.md`.
+- **Goals can change.** When a print fails or a test teaches us something, we change the goal and write down what changed and why. Failure is part of the record, not something to hide.
+- **Only measured claims.** We report what we have printed, weighed, tested or run, and label everything else as planned.
 
-| Date (UAE) | Deliverable | Evidence |
-|---|---|---|
-| 10 Dec | Check-in 2: this repo, build log, CG calculator, plan | `analysis/cg_calc.py`, tests, `LOGBOOK.md` |
-| 11-14 Dec | Fix the failed fin prints; print and assemble rear fuselage and X-tail; weigh every part; CG fix designed (wing moved aft) | photos, FreeCAD files, CG sheet |
-| 15 Dec | Milestone 3 (pass or fail): WAM-1 hardware status, ground tests (motor, servo throw, range check), updated log | video, test log |
-| 16-18 Dec | Edge-AI proof on recorded coastal and mangrove footage: detect, geotag, emit alert packet, all offline | notebook, sample alert JSON |
-| 19 Dec | Final submission: report, demo video, honest status table | this repo |
-| 27 Dec | Demo day (Track 1), if selected | live explanation, WAM-1 on table |
+## Week of 10 to 14 Dec
+1. Find the cause of the failed fin prints; change one thing at a time; reprint.
+2. Print the remaining fins and as much of the rear fuselage as we can, in short jobs.
+3. Weigh every part and run `analysis/cg_calc.py`; move the wing aft until the centre of gravity works on paper.
+4. Improve our earlier prototypes with what WAM-1 has taught us (print settings, fits, repair-friendly parts).
 
-## Workstreams
+## Week of 15 to 19 Dec
+1. Assemble the tail and as much of WAM-1 as is printed.
+2. Ground tests on video: motor and prop, servo throws, range check, FPV link.
+3. Local AI demo on recorded coastal and mangrove footage, running offline on our own computer: detect something, tag its position, produce a short alert, keep the raw video local. Measure how fast it runs and make it lighter.
+4. Final write-up with a clear table of built, tested and planned.
 
-1. **Airframe.** Finish WAM-1 (pusher, X-tail, A2212 1000KV, 10x4.5 prop, 4S 2500 mAh, PLA). Fix the aft CG before any flight. Flight by a hired pilot only after a ground checklist passes.
-2. **Numbers.** Only report what we have measured. Weights and CG come from `analysis/cg_calc.py` with real weigh-ins.
-3. **Edge AI.** Run a small detector on a Jetson-class board against recorded footage; measure latency and power. Send only alerts (class, position, time, thumbnail).
-4. **Roadmap.** VTOL and solar are future ideas only; nothing promised.
+## Faster build loop (runs through both weeks)
+- Script the fin build and fit checks so a change takes minutes, not an evening.
+- Short print jobs, one part at a time, tested before the next is printed.
+- Keep the logbook current so a failed print becomes a lesson the same day.
 
-## Definition of done for the final
-- Every number in the report comes from something we measured, and we say how.
-- Status table shows built, tested and planned separately.
-- At least one measured result from our own hardware (ground test, flight or edge-AI benchmark).
+## Only if every earlier check passes
+A first flight, flown by a qualified pilot, with the required UAE authorisations. If a check fails, we fix it and do not fly.
+
+## Definition of done
+- Everything we claim is something we measured, and we say how.
+- The logbook shows the real path, failures included.
+- At least one measured result from our own hardware or our own offline AI demo.

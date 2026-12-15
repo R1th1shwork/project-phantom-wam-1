@@ -1,53 +1,89 @@
-# WAM-1 logbook
+# 📓 WAM-1 Logbook
 
-An honest, dated record of the build. Facts come from our files and notes. Where we do not yet know something, we say so.
+*The honest build diary of White Angel Mark-1: a small 3D-printed X-tail pusher plane, built by two students in the UAE.*
+
+Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed
+Tatweer Hackathon, Edition 2 · Track 1: Environment
+
+> **Our one rule:** we only write down what we have actually done or tested. Failed prints stay in. If we don't know something yet, we say so.
 
 ---
+
+## ⚡ Where we are right now
+
+| Part | Status |
+|---|---|
+| Earlier prototype | ✅ Rebuilt and ready to tinker with. Our test bed for new ideas. |
+| WAM-1 airframe | 🟡 About a quarter printed. |
+| Tail hub | ✅ Printed |
+| Fins (v34) | 🟡 One printed, two prints failed. Cause still being worked out. |
+| Systems | ✅ Testers saw them work and show data. |
+| Wiring | 🔴 Could come loose in flight. A PCB is designed and in a load test on the computer. |
+| Weight | 🔴 Too heavy for now. Working on cutting it. |
+| Centre of gravity | 🔴 Too far back as drawn. The wing needs to move aft. |
+| Flight | ⛔ Nothing has flown. |
+
+## 🧪 Who tested it (Milestone 3)
+
+| Tester | What they said | What we are doing about it |
+|---|---|---|
+| **Atheeq** (teammate) | The plane is a bit heavy. | Cutting weight. We plan to use a 6S battery, which we think can handle it, but we have not tested that yet. |
+| **My dad** | All the systems work and show data, but the wiring could come loose during flight. | Designed a PCB to replace the loose wiring. Testing the load on the computer first, then getting it made and testing it for real. |
+| **A mentor** | Same as above: systems work, wiring is a risk in flight. | Same fix: the PCB. |
+
+**The big lesson:** fresh eyes found a problem we had stopped seeing. The wiring is now near the top of our list.
+
+---
+
+## 🗓️ The diary
 
 ### Sat 28 Nov: the base
 Started from the Eclipson Model A files and set up the WAM-1 airframe in FreeCAD. Decisions that day: pusher, X-tail, A2212 motor, 4S battery, analog FPV, PLA, no landing gear, no flaps, no carbon rods for version one. We named it White Angel Mark-1.
 
 ### Sun 29 Nov: first reality check
 Ran a flight feasibility check on the design. The good news: the wing and motor look big enough. The bad news: **as drawn, the centre of gravity is far too far back.** The plane would not be flyable. The likely fix is to move the wing aft and/or make the fins lighter. We parked the wing and decided to finish the back of the plane first.
+
 Also decided: no servo hidden inside the fin. A servo standing in the fin with an outside pushrod is easier to repair. That is the point of the whole project, so repairability won.
 
 ### Mon 30 Nov: fins, fins, fins
-Fin design went through version after version: smoother surfaces, a flap that prints in place so nobody has to assemble a hinge, a separate control horn we can add later. We drew v29 and kept its flap and hinge idea. Then tried a two-piece fin (v31). **We abandoned it.**
+Fin design went through version after version: smoother surfaces, a flap that prints in place so nobody has to assemble a hinge, a separate control horn we can add later. We drew v29 and kept its flap and hinge idea. Then we tried a two-piece fin (v31). **We abandoned it.**
 
 ### Tue 1 Dec: simpler is better
 v32 made the fin one piece. v33 gave it a flat root with no saddle. v34, the same evening, raised the roof over the key channel by 0.2 mm. On the computer, all four fins fit the hub with no overlaps and a small clearance.
+
 Our own note on this: the gaps are tight for PLA and some walls are thin. We will not know until it is printed.
 
 ### Wed 2 Dec: writing it all down
-Wrote the build index so the whole project can be rebuilt on another machine.
+Wrote the build index ([`docs/BUILD_INDEX.md`](docs/BUILD_INDEX.md)) so the whole project can be rebuilt on another machine.
 
 ### Between 2 and 9 Dec: first prints
 Printed the **tail hub**. Printed **one fin**. Two other fin prints **failed**. We are still working out why, and what to change before the next try. (We will add the cause here when we know it.)
 
-### Wed 9 Dec: where we stand
-Hub and one fin in hand, two failed prints on the bench, the wing still to be moved aft, nothing flown. We joined this hackathon to build a real thing and learn in public. This is what that looks like on day nine.
+### Wed 9 Dec: where we stood
+Hub and one fin in hand, two failed prints on the bench, the wing still to be moved aft, nothing flown. We joined this hackathon to build a real thing and learn in public. This is what that looked like on day nine.
 
 ### Tue 15 Dec: who tested it, and what they told us
-Where the build is now: our earlier prototype is rebuilt and ready to tinker with again. We use it to try ideas before they go into WAM-1. About a quarter of WAM-1 is now printed. Nothing has flown.
+Our earlier prototype is rebuilt and ready to tinker with again. About a quarter of WAM-1 is now printed. Nothing has flown.
 
-People outside the screen have tried our working core. Here is what they said, and what we are doing about it:
-
-- **Atheeq (teammate):** said the plane is a bit heavy. We are working on cutting weight. We plan to run it on a 6S battery, which we think can handle the current weight, but we have not tested that yet.
-- **My dad and a mentor:** said all the systems work and show data. But they spotted a real problem: the wiring could come loose during flight. We have designed a PCB to replace the loose wiring and are testing the load on the computer first. If that works out, we will get it made and test it for real.
-
-What we learned: people looking at it with fresh eyes found things we had stopped seeing. The wiring problem is now near the top of our list.
+People outside our own heads have tried our working core. Atheeq said the plane is a bit heavy. My dad and a mentor said all the systems work and show data, but the wiring could come loose during flight. Full details are in the table above. Our answer to the wiring problem is a PCB, which is now in a load test on the computer.
 
 ---
 
-## What we have learned so far
+## 💡 What we have learned so far
 - A hinge that prints in place saves hours of assembly, but it needs patience to tune.
-- Designing it on a computer and printing it are two different skills. The computer said the fit was good. The printer gets the final vote.
+- Designing on a computer and printing are two different skills. The computer said the fit was good. The printer gets the final vote.
 - Every wasted print is information, if we write down what went wrong.
-- Show it to other people early. A loose-wiring risk was spotted by testers, not by us.
+- Show it to other people early. Testers spotted the loose-wiring risk, not us.
 
-## Next entries
-- PCB load test result, then the printed board on the bench.
-- Weight cuts, and a real test on the 6S battery.
-- Cause of the two failed fin prints, and the fix.
-- First weigh-in of every part, then the CG calculation.
-- Ground tests.
+## 🔜 Next entries
+- [ ] Cause of the two failed fin prints, and the fix
+- [ ] PCB load test result, then the real board on the bench
+- [ ] Weight cuts, and a real test on the 6S battery
+- [ ] First weigh-in of every part, then the CG calculation
+- [ ] Ground tests
+
+## 📁 Files behind this logbook
+- Tail hub: [`cad/tail_hub/`](cad/tail_hub/)
+- Final v34 fins and print-in-place flaps: [`cad/v34_final_fins/`](cad/v34_final_fins/)
+- Flap motion check: [`docs/flap_motion_proof.png`](docs/flap_motion_proof.png)
+- Our plan: [`docs/PLAN.md`](docs/PLAN.md)

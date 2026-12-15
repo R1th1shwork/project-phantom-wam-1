@@ -27,14 +27,27 @@ Printed the **tail hub**. Printed **one fin**. Two other fin prints **failed**. 
 ### Wed 9 Dec: where we stand
 Hub and one fin in hand, two failed prints on the bench, the wing still to be moved aft, nothing flown. We joined this hackathon to build a real thing and learn in public. This is what that looks like on day nine.
 
+### Tue 15 Dec: who tested it, and what they told us
+Where the build is now: our earlier prototype is rebuilt and ready to tinker with again. We use it to try ideas before they go into WAM-1. About a quarter of WAM-1 is now printed. Nothing has flown.
+
+People outside the screen have tried our working core. Here is what they said, and what we are doing about it:
+
+- **Atheeq (teammate):** said the plane is a bit heavy. We are working on cutting weight. We plan to run it on a 6S battery, which we think can handle the current weight, but we have not tested that yet.
+- **My dad and a mentor:** said all the systems work and show data. But they spotted a real problem: the wiring could come loose during flight. We have designed a PCB to replace the loose wiring and are testing the load on the computer first. If that works out, we will get it made and test it for real.
+
+What we learned: people looking at it with fresh eyes found things we had stopped seeing. The wiring problem is now near the top of our list.
+
 ---
 
 ## What we have learned so far
 - A hinge that prints in place saves hours of assembly, but it needs patience to tune.
 - Designing it on a computer and printing it are two different skills. The computer said the fit was good. The printer gets the final vote.
 - Every wasted print is information, if we write down what went wrong.
+- Show it to other people early. A loose-wiring risk was spotted by testers, not by us.
 
 ## Next entries
+- PCB load test result, then the printed board on the bench.
+- Weight cuts, and a real test on the 6S battery.
 - Cause of the two failed fin prints, and the fix.
 - First weigh-in of every part, then the CG calculation.
 - Ground tests.

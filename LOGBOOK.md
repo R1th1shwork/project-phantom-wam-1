@@ -53,7 +53,7 @@ Most of this happened in a burst of about four days in December, with some steps
 
 - **It started as a small sketch** in my notebook.
 - **We borrowed a plane** from a pilot in the UAE, added our system, and flew it for the first time. Seeing our system in the air was a big moment for us.
-- **It flew 4 flights**, more than 30 minutes in total *(to confirm)*. We got all the data every flight, and every flight something was improved.
+- **It flew 4 flights**, about 28 minutes of flight data in total. We got all the data every flight, and every flight something was improved.
 - **Flight 1:** data stored on an SD card. **Then:** our own NRF telemetry system. **Flights 3 and 4:** proved it with more sensors.
 - **We needed our own plane**, so we got a custom model imported from China (AtomRC Dolphin) and soldered in an AtomRC F405. Its forward-swept wing has huge space for sensors. We set it up slowly.
 - **Digital testing and a digital twin** in Gazebo with INAV. Goals for it: autonomous flight for about an hour, speed up to 220 km/h, vertical take-off and belly landing *(goals, not flown)*. A full system with our own custom telemetry.

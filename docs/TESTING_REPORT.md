@@ -99,7 +99,7 @@ These charts were exported from our ground control station after the outdoor fli
 - Which of the 4 flights this was, and the date.
 - How the MQ135 "AQI" number is calculated (the MQ135 is not calibrated to a standard AQI).
 
-**Total time in the air:** more than 30 minutes across the 4 flights *(to confirm, since flights 1 and 2 were 6 to 7 minutes each)*.
+**Flight data logged:** about 28 minutes across the 4 flights, including CO₂, air pressure and airborne dust readings (from our pitch deck).
 
 ---
 
@@ -322,7 +322,6 @@ Build details: [logbook](../LOGBOOK.md) and [`docs/WAM1.md`](WAM1.md).
 5. **Running out of money is part of it.** The board is designed and tested on the computer, and waits for budget.
 
 ## Still to confirm
-- [ ] Total flight time across the 4 flights
 - [ ] Which sensors were added for flights 3 and 4
 - [ ] Labels on the indoor ground control screen (is 483 the SCD40 CO₂ in ppm?)
 - [ ] 1 hour / 220 km/h / vertical take-off: goals, or reached in Gazebo?

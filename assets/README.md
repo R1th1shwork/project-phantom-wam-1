@@ -18,7 +18,8 @@ All the proof behind the [testing report](../docs/TESTING_REPORT.md) and [behind
 | 19 | A flying-wing design on the computer |
 | 20 to 24 | Prints from the Creality K2 Plus: X-tail, fin with servo, WAM-1 parts, thrust-vectoring parts |
 | 25 | Our exhibition table |
-| 26 to 29 | Sensor readings on the AURA dashboard and the ground control screen |
+| 26 to 29 | Indoor ground test: readings on the AURA dashboard and the ground control screen |
+| 30 | Outdoor flight sensor chart exported from our ground control station (raw log to be added) |
 
 ## Videos (`videos/`)
 Each video has a `.jpg` thumbnail with the same name.
@@ -36,6 +37,7 @@ Each video has a `.jpg` thumbnail with the same name.
 
 ## Still to add
 - [ ] Flight videos from flights 1 to 4 (plus the SD card and telemetry logs)
+- [ ] Raw log (CSV) behind the outdoor flight chart, with the flight date
 - [ ] Gazebo / INAV digital twin screenshots or screen recording
 - [ ] FPV camera feed being processed on the laptop
 - [ ] Our presentation (PPT)

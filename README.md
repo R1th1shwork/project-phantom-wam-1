@@ -23,20 +23,25 @@ WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces),
 
 It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
-## Where we really are (9 Dec)
+## Where we really are (17 Dec)
 
 | Part | State |
 |---|---|
-| Tail hub | **Printed** |
-| X-tail fin | **One printed.** Two other fin prints **failed**; we are working out why and trying again |
-| Fin design | Final design v34 (the 34th version) drawn and checked on the computer |
-| Rear fuselage, wing | Not printed yet |
-| Centre of gravity | As drawn it sits too far back; the wing has to move aft. Not flyable until fixed |
-| Flight | None yet |
+| Our sensors and electronics | ✅ **Flown 4 times** on a borrowed Volantex Ranger. Data recovered every flight. [Testing report](docs/TESTING_REPORT.md) |
+| Live telemetry | ✅ Our NRF telemetry worked in flights 3 and 4 |
+| AtomRC Dolphin (our own airframe) | 🟡 Set up with F405 NAVI + INAV. Ground tests found vibration and loose sensors. Not flown |
+| Phantom V-1 FC (our own flight controller) | 🟡 Designed in KiCad, tested on the computer. Not ordered yet (budget) |
+| Wiring | 🔴 Could come loose in flight. The custom board is our fix |
+| WAM-1 tail hub | ✅ Printed |
+| WAM-1 X-tail fins (v34) | 🟡 One printed, two prints failed. Cause being worked out |
+| WAM-1 rear fuselage, wing | Not printed yet |
+| WAM-1 centre of gravity | 🔴 Too far back as drawn. The wing has to move aft |
+| WAM-1 flight | ⛔ Not flown yet |
 
-Our honest log of how we got here, failures included, is in [LOGBOOK.md](LOGBOOK.md).
-
-**New:** everything we tested before WAM-1 is in the [testing report](docs/TESTING_REPORT.md), and the story of how it all started is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md).
+📖 **Read more:**
+- [Testing report](docs/TESTING_REPORT.md): every test so far, with photos, videos and sensor readings
+- [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md): from a notebook sketch to our own printer
+- [Logbook](LOGBOOK.md): our honest day-by-day diary, failures included
 
 ## What we will have by 19 Dec
 

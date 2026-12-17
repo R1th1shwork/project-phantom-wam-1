@@ -18,7 +18,7 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | # | Test | Where | Result |
 |---|---|---|---|
 | 1 | Flights 1 and 2: our sensors on a borrowed Volantex Ranger, data saved to SD card | Real flight | ✅ Flew, data recovered |
-| 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked |
+| 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked. Sensor chart added, raw log to come |
 | 3 | AURA dashboard: live sensor readings on a laptop (indoor) | Indoor ground test | ✅ Live readings (real numbers below) |
 | 4 | Ground control screen with GPS, environment and signal (indoor) | Indoor ground test | ✅ Working (real numbers below) |
 | 5 | AtomRC Dolphin with F405 NAVI and INAV, ground tests | Ground | ⚠️ Constant vibration, sensors coming unplugged |
@@ -64,6 +64,15 @@ From our earlier flight log ([Projectphantom](https://github.com/R1th1shwork/Pro
 - **More sensors** on board *(to confirm: which ones were added)*.
 - ✅ Both flights proved the telemetry and the extra sensors worked in the air.
 - Every flight we got all the data, and every flight we improved something before the next one.
+
+### Outdoor flight sensor chart
+
+<p align="center">
+  <img src="../assets/photos/30-outdoor-flight-gcs-chart.png" width="95%" alt="Outdoor flight sensor chart from the ground control station">
+  <br><em>Chart exported from our ground control station for the outdoor flight test: particulate matter, NDIR CO₂, temperature and humidity, and MQ135 air quality index against altitude (0 to 150 m). Raw log to be added.</em>
+</p>
+
+> **Status of this chart:** it was supplied by the team from the ground control station. The raw log file behind it is not in this repo yet, so we are not quoting numbers from it until the log is attached and checked. See "Still to add" below.
 
 **Total time in the air:** more than 30 minutes across the 4 flights *(to confirm, since flights 1 and 2 were 6 to 7 minutes each)*.
 
@@ -124,7 +133,7 @@ Our ground control page shows GPS, environment readings, signal strength and a p
 
 ### Sensor readings still to add
 - [ ] SCD40 CO₂ readings with the label clearly visible
-- [ ] Outdoor flight readings: raw log file (CSV) from the ground control station, with the flight date
+- [ ] Raw log file (CSV) behind the outdoor flight chart, with the flight date and which flight it was
 - [ ] BME680 readings (temperature, humidity, pressure, VOC)
 - [ ] A clean-air vs. covered-sensor comparison with times
 
@@ -296,3 +305,4 @@ Build details: [logbook](../LOGBOOK.md) and [`docs/WAM1.md`](WAM1.md).
 - [ ] Battery for WAM-1: 4S or 6S
 - [ ] The name of the second white airframe in photo 06
 - [ ] Dates for each test
+- [ ] Raw log for the outdoor flight chart

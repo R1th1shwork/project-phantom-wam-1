@@ -21,7 +21,7 @@ We are teenagers in the UAE. We do not have a lab. We have a 3D printer, a lot o
 
 WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces), printed in PLA on a Creality K2 Plus. It is deliberately simple: analog FPV, no landing gear, no flaps, no carbon rods. It is the cheapest thing that can teach us whether the idea works.
 
-It is **not** a VTOL and it has **not** flown. The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
+It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
 ## Where we really are (9 Dec)
 
@@ -36,6 +36,8 @@ It is **not** a VTOL and it has **not** flown. The longer vision (runway-free ta
 
 Our honest log of how we got here, failures included, is in [LOGBOOK.md](LOGBOOK.md).
 
+**New:** everything we tested before WAM-1 is in the [testing report](docs/TESTING_REPORT.md), and the story of how it all started is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md).
+
 ## What we will have by 19 Dec
 
 See [GOALS.md](GOALS.md). In short: a printed and assembled tail, a centre of gravity worked out from real weights, ground tests on video, and a small offline demo of the alert idea on recorded footage. A first flight only if the earlier steps pass.
@@ -45,6 +47,9 @@ See [GOALS.md](GOALS.md). In short: a printed and assembled tail, a centre of gr
 ```
 LOGBOOK.md                   dated build log: what we tried, what broke, what we learned
 GOALS.md                     measurable goals and their status
+docs/TESTING_REPORT.md       every test so far: flights, sensor readings, ground tests, our own FC
+docs/BEHIND_THE_SCENES.md    the story, from notebook sketch to printed plane
+assets/                      photos and videos (the proof)
 cad/v34_final_fins/          final X-tail fins and flaps (STL) + K2 Plus 3MF for one fin
 cad/tail_hub/                the tail hub the fins lock into (our own design)
 flight_analysis/             our flight feasibility notes (29 Nov): computer estimates, nothing tested

@@ -13,6 +13,9 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 
 | Part | Status |
 |---|---|
+| Our system in the air | ✅ Flew 4 times on a borrowed Volantex Ranger. Data back every flight. See the [testing report](docs/TESTING_REPORT.md). |
+| AtomRC Dolphin (our own airframe) | 🟡 Set up with F405 + INAV. Ground tests showed vibration and loose sensors. Not flown. |
+| Our own flight controller (Phantom V-1 FC) | 🟡 Designed in KiCad, tested on the computer. Not ordered yet (budget). |
 | Earlier prototype | ✅ Rebuilt and ready to tinker with. Our test bed for new ideas. |
 | WAM-1 airframe | 🟡 About a quarter printed. |
 | Tail hub | ✅ Printed |
@@ -21,7 +24,7 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | Wiring | 🔴 Could come loose in flight. A PCB is designed and in a load test on the computer. |
 | Weight | 🔴 Too heavy for now. Working on cutting it. |
 | Centre of gravity | 🔴 Too far back as drawn. The wing needs to move aft. |
-| Flight | ⛔ Nothing has flown. |
+| WAM-1 flight | ⛔ WAM-1 has not flown. |
 
 ## 🧪 Who tested it (Milestone 3)
 
@@ -62,6 +65,18 @@ Printed the **tail hub**. Printed **one fin**. Two other fin prints **failed**. 
 ### Wed 9 Dec: where we stood
 Hub and one fin in hand, two failed prints on the bench, the wing still to be moved aft, nothing flown. We joined this hackathon to build a real thing and learn in public. This is what that looked like on day nine.
 
+### Thu 17 Dec: writing down everything we tested before WAM-1
+We finally wrote up all the testing that came before WAM-1, with photos and videos. Full details in the [testing report](docs/TESTING_REPORT.md), and the story in [behind the scenes](docs/BEHIND_THE_SCENES.md).
+
+- **Borrowed plane:** our system flew 4 times on a Volantex Ranger lent to us by a pilot. Flights 1 and 2 saved data to an SD card (6 to 7 minutes each, up to 150 m). Flights 3 and 4 used our NRF live telemetry with more sensors. We got the data every flight and improved something each time.
+- **AtomRC Dolphin:** our own airframe, with an AtomRC F405 NAVI and INAV. Ground tests showed constant vibration and sensors coming unplugged. Not flown.
+- **Digital twin:** built in Gazebo with INAV.
+- **Our own flight controller:** Phantom V-1 FC in KiCad, from Arduino Uno to R4 to Teensy 4.1. Works on the computer. Not ordered yet, we ran out of budget.
+- **Sensor readings** from our AURA dashboard videos (ground tests): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
+- **Printer:** we won a Creality K2 Plus in a raffle. That is what WAM-1 is printed on.
+
+Still to confirm: total flight time, which sensors were added on flights 3 and 4, and dates for each test.
+
 ### Tue 15 Dec: who tested it, and what they told us
 Our earlier prototype is rebuilt and ready to tinker with again. About a quarter of WAM-1 is now printed. Nothing has flown.
 
@@ -83,6 +98,9 @@ People outside our own heads have tried our working core. Atheeq said the plane 
 - [ ] Ground tests
 
 ## 📁 Files behind this logbook
+- Testing report: [`docs/TESTING_REPORT.md`](docs/TESTING_REPORT.md)
+- Behind the scenes: [`docs/BEHIND_THE_SCENES.md`](docs/BEHIND_THE_SCENES.md)
+- Photos and videos: [`assets/`](assets/)
 - Tail hub: [`cad/tail_hub/`](cad/tail_hub/)
 - Final v34 fins and print-in-place flaps: [`cad/v34_final_fins/`](cad/v34_final_fins/)
 - Flap motion check: [`docs/flap_motion_proof.png`](docs/flap_motion_proof.png)

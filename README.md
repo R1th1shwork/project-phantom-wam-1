@@ -7,6 +7,27 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 ---
 
+## At a glance (Track 1: Environment)
+
+| | |
+|---|---|
+| 🌊 **What we protect** | Al Dhafra's coastline, islands, mangroves, marine reserves, desert wildlife and farms |
+| ⚠️ **What threatens it** | Pollution such as gas leaks, oil sheens and waste, spotted hours or days too late. Satellites pass on a schedule, fixed stations are too costly to put everywhere, and small multirotors land after 20 to 30 minutes |
+| ✈️ **Our solution** | A small, locally built and locally repairable fixed-wing plane that carries air-quality sensors, sends the readings down live, and processes them on a laptop on the ground, so the right people get an alert early |
+| 📊 **Evidence so far** | Our sensor system flew **4 test flights** on a borrowed plane, logging **about 28 minutes** of flight data, including CO₂, air pressure and airborne dust. Live NRF telemetry worked in the air. Indoor tests show live readings on our own dashboard. [See the testing report](docs/TESTING_REPORT.md) |
+| 🏆 **Recognition** | One of six finalists in the Sharjah Sustainability Award. Selected to showcase Project Phantom at GITEX YouthX, Expo City Dubai |
+| 🛠️ **What is next** | Finish printing WAM-1, fix its centre of gravity, ground-test it, and get our own flight controller board made |
+
+### How it reduces harm
+1. **Earlier warning.** Live data from the air instead of after landing, so a leak or plume is seen while it can still be stopped.
+2. **Covers more ground.** A fixed-wing plane flies further on a battery than a multirotor.
+3. **Fixed here.** Printed on our own printer, with parts you can get in the UAE, so a broken plane is back in the air quickly.
+4. **Data stays local.** Readings are processed on our own laptop, not sent abroad.
+
+**Honest note:** WAM-1 itself has not flown yet. The flights above carried our sensor system on a borrowed plane.
+
+---
+
 ## Why we are doing this
 
 Al Dhafra is huge and quiet: coastline, islands, mangrove, marine reserves, desert and farms. It is also hard to watch. Satellites pass on a schedule and dust closes the window. A fixed station costs too much to put everywhere. A small multirotor gives you twenty or thirty minutes before it has to come down.
@@ -112,7 +133,7 @@ pytest -q
 
 ## The bigger Project Phantom
 
-WAM-1 is one step in a bigger idea. [Project Phantom](https://www.projectphantom.studio/) is the name of our long-term aircraft: a small fixed-wing plane with vertical lift, solar on the wings, and swappable setups for desert, coast and mountains. It is aimed at things like wildfire and methane monitoring, coastal spill detection and reforestation tracking. Project Phantom is supported by Unipreneur Inc., a UAE youth entrepreneurship platform.
+WAM-1 is one step in a bigger idea. [Project Phantom](https://www.projectphantom.studio/) is the name of our long-term aircraft: a small fixed-wing plane with vertical lift, solar on the wings, and swappable setups for desert, coast and mountains. It is aimed at things like wildfire and methane monitoring, coastal spill detection and reforestation tracking.
 
 That is the **vision, not what we have built.** The numbers on our website are targets. What we have actually tested is in the [testing report](docs/TESTING_REPORT.md).
 

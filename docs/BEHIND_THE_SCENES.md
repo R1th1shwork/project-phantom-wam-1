@@ -116,7 +116,11 @@ We also ordered another **custom RC airframe from China** *(model to confirm)*, 
   <br><em>Our airframes side by side, and ▶ the Dolphin next to the laptop that receives and processes the data.</em>
 </p>
 
-## 9. Where we are now 📍
+## 9. People started to notice 🏆
+
+Project Phantom was named **one of six finalists in the Sharjah Sustainability Award**, and we were **selected to showcase at GITEX YouthX** at Expo City Dubai. For a team that started with a sketch and a borrowed plane, that meant a lot.
+
+## 10. Where we are now 📍
 
 - Our system has **flown 4 times** on a borrowed plane and brought back data every time.
 - We have our own Dolphin airframe, set up but **not flown yet**.

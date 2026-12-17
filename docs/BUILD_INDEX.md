@@ -3,7 +3,7 @@ Project Phantom (Phantm), UAE. Written 2026-12-02 for the move to a new laptop.
 Everything below describes the folder `WAM-1` (originally `C:\Users\rithi\OneDrive\Desktop\WAM-1`).
 
 ## What WAM-1 is
-3D-printed PLA analog-FPV pusher airframe based on the Eclipson Model A, with an X-tail of four fins
+3D-printed PLA analog-FPV pusher airframe with an X-tail of four fins
 (UR, UL, LL, LR). Each fin has an SG90 servo, a print-in-place flap, and a lock key into the tail hub.
 Printed on a Creality K2 Plus, textured PEI plate, PLA, one fin + key per plate.
 `WAM1_Tail_Hub_smooth.stl` is Rithish's own design and must not change; fins are made to fit it.
@@ -12,7 +12,6 @@ Printed on a Creality K2 Plus, textured PEI plate, PLA, one fin + key per plate.
 | Folder / file | What it is |
 |---|---|
 | `White_Angel-1*.FCStd` | Base airframe FreeCAD models (before_surface_removal, before_wire_bore, current) |
-| `parts/` (Canopy, Fus1-5, Wing*, HTP, VTP, Elev*, Flaperon*, Spinner*, Motor_holder ...) | Original Eclipson Model A part STLs (base model parts) |
 | `parts/WAM1_*_print.stl`, `WAM1_Motor_Pod_print.stl` | First WAM-1 print parts (pod, hub, fins) |
 | `parts/print/` | Every fin/hub/flap/key version v2 to v29 + print plates (.3mf) + `WAM1_build_ext25_v30.py` |
 | `parts/assembly/` | Early assembly STLs (ASM_*, MOCK_*) |

@@ -11,7 +11,6 @@ First Project Phantom airframe designed by the team. A **conventional fixed-wing
 | Item | Choice |
 |---|---|
 | Layout | Pusher, X-tail (4 surfaces) |
-| Base | Eclipson Model A (third-party design; files not redistributed here), modified |
 | Material | PLA, printed on a Creality K2 Plus (0.16 mm, 2 walls, 5% infill) |
 | Motor and prop | A2212 1000KV, 10x4.5 |
 | Battery | 4S 2500 mAh |

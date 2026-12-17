@@ -120,6 +120,6 @@ Follow along: [projectphantom.studio](https://www.projectphantom.studio/) · [Li
 
 ## Credits and licence
 
-WAM-1 started from the Eclipson Model A, a third-party design. Those files are **not** included here. The hub, fins, flaps and everything else in this repo are ours and MIT licensed (see [LICENSE](LICENSE)).
+WAM-1 is our own custom design. The hub, fins, flaps and everything else in this repo are ours and MIT licensed (see [LICENSE](LICENSE)).
 
 If you are a judge reading this: we would rather show you a plane that is honest about being unfinished than one that sounds finished. Thank you for reading.

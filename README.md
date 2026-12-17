@@ -46,6 +46,20 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 *These are other people's market forecasts, not our results.*
 
+## 💼 Business vision (team projections, not tested results)
+
+> These are **our own projections** from our pitch decks. None of them has been tested or proven yet. They show where we want to take Project Phantom, not what WAM-1 does today.
+
+| Projection | Figure |
+|---|---|
+| Target cost per aircraft | About **$10,000 USD**, compared with imported enterprise VTOL drones at $25,000 to $60,000+ |
+| First-year return on investment | **220%** per deployed unit (projected) |
+| Payback time | Under **5 months** per deployed unit (projected) |
+| Direct cost savings | **65%** compared with ground patrols and manned flyovers (projected) |
+| Emissions | All-electric, so no fuel burned in flight |
+
+**How we plan to earn:** selling complete systems (aircraft and ground station), drone-as-a-service rentals, software subscriptions for our telemetry and analytics, swappable sensor add-ons, and local maintenance and repair in the UAE.
+
 ## 🔧 Technical specs (what we have actually built and used)
 
 | Area | Details |

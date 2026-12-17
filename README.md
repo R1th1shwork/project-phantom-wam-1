@@ -29,6 +29,7 @@ It is **not** a VTOL and it has **not** flown. Our sensors and electronics have 
 |---|---|
 | Our sensors and electronics | ✅ **Flown 4 times** on a borrowed Volantex Ranger. Data recovered every flight. [Testing report](docs/TESTING_REPORT.md) |
 | Live telemetry | ✅ Our NRF telemetry worked in flights 3 and 4 |
+| Outdoor flight sensor data | 📈 Charts from our ground station, 0 to 150 m. Raw log lost, so values are approximate |
 | AtomRC Dolphin (our own airframe) | 🟡 Set up with F405 NAVI + INAV. Ground tests found vibration and loose sensors. Not flown |
 | Phantom V-1 FC (our own flight controller) | 🟡 Designed in KiCad, tested on the computer. Not ordered yet (budget) |
 | Wiring | 🔴 Could come loose in flight. The custom board is our fix |

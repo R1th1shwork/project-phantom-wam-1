@@ -18,7 +18,8 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | # | Test | Where | Result |
 |---|---|---|---|
 | 1 | Flights 1 and 2: our sensors on a borrowed Volantex Ranger, data saved to SD card | Real flight | ✅ Flew, data recovered |
-| 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked. Sensor chart added, raw log to come |
+| 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked |
+| 2b | Outdoor flight sensor charts (PM, CO₂, temperature, humidity, MQ135 vs altitude) | Real flight | 📈 Charts from our ground station. Raw log lost, so values are approximate |
 | 3 | AURA dashboard: live sensor readings on a laptop (indoor) | Indoor ground test | ✅ Live readings (real numbers below) |
 | 4 | Ground control screen with GPS, environment and signal (indoor) | Indoor ground test | ✅ Working (real numbers below) |
 | 5 | AtomRC Dolphin with F405 NAVI and INAV, ground tests | Ground | ⚠️ Constant vibration, sensors coming unplugged |
@@ -65,14 +66,38 @@ From our earlier flight log ([Projectphantom](https://github.com/R1th1shwork/Pro
 - ✅ Both flights proved the telemetry and the extra sensors worked in the air.
 - Every flight we got all the data, and every flight we improved something before the next one.
 
-### Outdoor flight sensor chart
+### Outdoor flight sensor charts
+
+These charts were exported from our ground control station after the outdoor flight test. They plot each sensor against altitude, from the ground up to 150 m.
 
 <p align="center">
-  <img src="../assets/photos/30-outdoor-flight-gcs-chart.png" width="95%" alt="Outdoor flight sensor chart from the ground control station">
-  <br><em>Chart exported from our ground control station for the outdoor flight test: particulate matter, NDIR CO₂, temperature and humidity, and MQ135 air quality index against altitude (0 to 150 m). Raw log to be added.</em>
+  <img src="../assets/photos/31-flight-chart-particulates.png" width="49%" alt="Particulate density vs altitude">
+  <img src="../assets/photos/32-flight-chart-co2.png" width="49%" alt="NDIR CO2 concentration vs altitude">
+  <img src="../assets/photos/33-flight-chart-temp-humidity.png" width="49%" alt="Temperature and humidity vs altitude">
+  <img src="../assets/photos/34-flight-chart-mq135.png" width="49%" alt="MQ135 air quality index vs altitude">
+  <br><em>Outdoor flight, ground control station charts: particulate matter, NDIR CO₂, temperature and humidity, MQ135 air quality index. All four together: <a href="../assets/photos/30-outdoor-flight-gcs-chart.png">30-outdoor-flight-gcs-chart.png</a>.</em>
 </p>
 
-> **Status of this chart:** it was supplied by the team from the ground control station. The raw log file behind it is not in this repo yet, so we are not quoting numbers from it until the log is attached and checked. See "Still to add" below.
+#### Approximate values read from the ground station charts, not raw data; raw log lost
+
+> ⚠️ **Read this first.** The raw log file from this flight was lost. Every number below was **read by eye off the charts above**, so each one is approximate (marked **~**). Labels printed on the charts themselves are quoted as they appear. Please treat these as estimates, not measurements.
+
+| Sensor | At ground (0 m) | Around 75 m | At 150 m | Labels printed on the chart |
+|---|---|---|---|---|
+| PM2.5 (µg/m³) | ~16 | ~28 | ~100 (goes past the top of the chart) | |
+| PM5 (µg/m³) | ~20 | ~30 | ~100 | "PM5 58 µg/m³" |
+| PM10 (µg/m³) | ~14 | ~22 | ~75 | "PM10 35 µg/m³" |
+| CO₂, NDIR sensor (ppm) | ~405 | ~570 | ~850 | "BASE 405 PPM", "PEAK: 850 PPM" at 150 m |
+| Temperature (°C) | ~39 | ~33 | ~27 | "TEMP 37.6°C" |
+| Relative humidity (%) | ~65 | ~50 | ~35 | "RH 41%" |
+| MQ135 air quality index | ~210 | ~310 | ~420 | "START 210 AQI", "MAX 420 AQI", alert band above 300 |
+
+**What we are still checking about these charts:**
+- Which CO₂ sensor this was (SCD40 or another NDIR sensor), and its units.
+- Why CO₂ rises so much with height. Outdoor CO₂ is normally fairly even over 150 m, so this could be the sensor warming up, the plane's own exhaust or electronics, or a calibration issue. We want to understand it before drawing any conclusions.
+- Why particulate readings jump sharply near 150 m.
+- Which of the 4 flights this was, and the date.
+- How the MQ135 "AQI" number is calculated (the MQ135 is not calibrated to a standard AQI).
 
 **Total time in the air:** more than 30 minutes across the 4 flights *(to confirm, since flights 1 and 2 were 6 to 7 minutes each)*.
 
@@ -133,7 +158,7 @@ Our ground control page shows GPS, environment readings, signal strength and a p
 
 ### Sensor readings still to add
 - [ ] SCD40 CO₂ readings with the label clearly visible
-- [ ] Raw log file (CSV) behind the outdoor flight chart, with the flight date and which flight it was
+- [ ] Next flights: keep and upload the raw log file (CSV) every time, so the charts can be checked
 - [ ] BME680 readings (temperature, humidity, pressure, VOC)
 - [ ] A clean-air vs. covered-sensor comparison with times
 
@@ -299,10 +324,11 @@ Build details: [logbook](../LOGBOOK.md) and [`docs/WAM1.md`](WAM1.md).
 ## Still to confirm
 - [ ] Total flight time across the 4 flights
 - [ ] Which sensors were added for flights 3 and 4
-- [ ] Labels on the ground control screen (is 483 the SCD40 CO₂ in ppm?)
+- [ ] Labels on the indoor ground control screen (is 483 the SCD40 CO₂ in ppm?)
 - [ ] 1 hour / 220 km/h / vertical take-off: goals, or reached in Gazebo?
 - [ ] Name of our software system
 - [ ] Battery for WAM-1: 4S or 6S
 - [ ] The name of the second white airframe in photo 06
 - [ ] Dates for each test
-- [ ] Raw log for the outdoor flight chart
+- [ ] Which flight and date the outdoor charts come from
+- [ ] Which CO₂ sensor and units were used on the outdoor flight

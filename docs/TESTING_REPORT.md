@@ -19,8 +19,8 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 |---|---|---|---|
 | 1 | Flights 1 and 2: our sensors on a borrowed Volantex Ranger, data saved to SD card | Real flight | ✅ Flew, data recovered |
 | 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked |
-| 3 | AURA dashboard: live sensor readings on a laptop | Ground | ✅ Live readings (real numbers below) |
-| 4 | Ground control screen with GPS, environment and signal | Ground | ✅ Working (real numbers below) |
+| 3 | AURA dashboard: live sensor readings on a laptop (indoor) | Indoor ground test | ✅ Live readings (real numbers below) |
+| 4 | Ground control screen with GPS, environment and signal (indoor) | Indoor ground test | ✅ Working (real numbers below) |
 | 5 | AtomRC Dolphin with F405 NAVI and INAV, ground tests | Ground | ⚠️ Constant vibration, sensors coming unplugged |
 | 6 | Digital twin in Gazebo with INAV | Computer | ✅ Done |
 | 7 | Our own flight controller, Phantom V-1 FC, in KiCad (Uno → R4 → Teensy 4.1) | Computer | ✅ Digitally tested. Not ordered yet (budget) |
@@ -69,9 +69,9 @@ From our earlier flight log ([Projectphantom](https://github.com/R1th1shwork/Pro
 
 ---
 
-## Part 2: Sensor readings (real numbers from our videos)
+## Part 2: Indoor ground test sensor readings (real numbers from our videos)
 
-We built a live dashboard called **AURA (Environmental Monitoring System)** that shows the sensor data on a laptop. The numbers below are copied straight from what is on screen in our videos. They are **ground tests**, not in-flight readings.
+We built a live dashboard called **AURA (Environmental Monitoring System)** that shows the sensor data on a laptop. The numbers below are copied straight from what is on screen in our videos. These are **indoor ground tests**, a different test from the outdoor flights. They are not in-flight readings.
 
 ### Test A: AURA dashboard, sensor bay covered with a cup
 In this clip we put a clear cup over the sensor bay of the plane and watched the dashboard.
@@ -124,7 +124,7 @@ Our ground control page shows GPS, environment readings, signal strength and a p
 
 ### Sensor readings still to add
 - [ ] SCD40 CO₂ readings with the label clearly visible
-- [ ] Readings from flights 1 to 4 (SD card logs and telemetry logs)
+- [ ] Outdoor flight readings: raw log file (CSV) from the ground control station, with the flight date
 - [ ] BME680 readings (temperature, humidity, pressure, VOC)
 - [ ] A clean-air vs. covered-sensor comparison with times
 

@@ -72,7 +72,7 @@ We finally wrote up all the testing that came before WAM-1, with photos and vide
 - **AtomRC Dolphin:** our own airframe, with an AtomRC F405 NAVI and INAV. Ground tests showed constant vibration and sensors coming unplugged. Not flown.
 - **Digital twin:** built in Gazebo with INAV.
 - **Our own flight controller:** Phantom V-1 FC in KiCad, from Arduino Uno to R4 to Teensy 4.1. Works on the computer. Not ordered yet, we ran out of budget.
-- **Sensor readings** from our AURA dashboard videos (ground tests): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
+- **Indoor ground test readings** from our AURA dashboard videos (separate from the outdoor flights): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
 - **Printer:** we won a Creality K2 Plus in a raffle. That is what WAM-1 is printed on.
 
 Still to confirm: total flight time, which sensors were added on flights 3 and 4, and dates for each test.

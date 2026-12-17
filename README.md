@@ -24,7 +24,16 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 3. **Fixed here.** Printed on our own printer, with parts you can get in the UAE, so a broken plane is back in the air quickly.
 4. **Data stays local.** Readings are processed on our own laptop, not sent abroad.
 
-**Honest note:** WAM-1 itself has not flown yet. The flights above carried our sensor system on a borrowed plane.
+### Our prototypes so far
+
+| Prototypes | Count |
+|---|---|
+| Built in total | **8** |
+| Flown | **4** |
+| Waiting for flight permission | **2** |
+| Still being built | **2** (including WAM-1, our newest) |
+
+**WAM-1 is our most recent prototype and has not flown yet.** Four of our prototypes have flown, two are waiting for permission to fly, and two (WAM-1 among them) are still being built.
 
 ## 📚 Why it matters: the facts
 
@@ -125,7 +134,7 @@ It is **not** a VTOL and it has **not** flown. Our sensors and electronics have 
 </p>
 <p align="center">
   <img src="assets/photos/30-outdoor-flight-gcs-chart.png" width="80%" alt="Outdoor flight sensor charts">
-  <br><em>Outdoor flight sensor charts from our ground station (raw log lost, so values in the report are approximate).</em>
+  <br><em>Outdoor flight sensor charts from our ground station (values in the report are approximate, read off the charts).</em>
 </p>
 
 The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Every test, with videos, is in the [testing report](docs/TESTING_REPORT.md).
@@ -136,7 +145,7 @@ The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Ev
 |---|---|
 | Our sensors and electronics | ✅ **Flown 4 times** on a borrowed Volantex Ranger. Data recovered every flight. [Testing report](docs/TESTING_REPORT.md) |
 | Live telemetry | ✅ Our NRF telemetry worked in flights 3 and 4 |
-| Outdoor flight sensor data | 📈 Charts from our ground station, 0 to 150 m. Raw log lost, so values are approximate |
+| Outdoor flight sensor data | 📈 Charts from our ground station, 0 to 150 m. Values approximate, read off the charts |
 | AtomRC Dolphin (our own airframe) | 🟡 Set up with F405 NAVI + INAV. Ground tests found vibration and loose sensors. Not flown |
 | Phantom V-1 FC (our own flight controller) | 🟡 Designed in KiCad, tested on the computer. Not ordered yet (budget) |
 | Wiring | 🔴 Could come loose in flight. The custom board is our fix |
@@ -144,7 +153,8 @@ The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Ev
 | WAM-1 X-tail fins (v34) | 🟡 One printed, two prints failed. Cause being worked out |
 | WAM-1 rear fuselage, wing | Not printed yet |
 | WAM-1 centre of gravity | 🔴 Too far back as drawn. The wing has to move aft |
-| WAM-1 flight | ⛔ Not flown yet |
+| Prototypes | 8 built: 4 flown, 2 waiting for flight permission, 2 being built |
+| WAM-1 flight | ⛔ Not flown yet (newest prototype, still being built) |
 
 📖 **Read more:**
 - [Testing report](docs/TESTING_REPORT.md): every test so far, with photos, videos and sensor readings

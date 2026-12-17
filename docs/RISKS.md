@@ -13,6 +13,6 @@
 
 ## We will not claim
 - That WAM-1 is a VTOL, or that it has flown, until it has.
-- Any endurance, range or speed figure. We have not flown, so we have no measured performance.
+- Any endurance, range or speed figure. WAM-1 has not flown, so we have no measured performance for it.
 - That one aircraft out-covers fixed stations on area. It wins on reach and response time.
 - Any result we have not measured ourselves.

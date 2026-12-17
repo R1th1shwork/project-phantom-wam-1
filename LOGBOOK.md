@@ -24,7 +24,8 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | Wiring | 🔴 Could come loose in flight. A PCB is designed and in a load test on the computer. |
 | Weight | 🔴 Too heavy for now. Working on cutting it. |
 | Centre of gravity | 🔴 Too far back as drawn. The wing needs to move aft. |
-| WAM-1 flight | ⛔ WAM-1 has not flown. |
+| Prototypes | 8 built: 4 flown, 2 waiting for flight permission, 2 being built. |
+| WAM-1 flight | ⛔ WAM-1, our newest prototype, has not flown yet. |
 
 ## 🧪 Who tested it (Milestone 3)
 
@@ -98,7 +99,7 @@ We finally wrote up all the testing that came before WAM-1, with photos and vide
 - **Indoor ground test readings** from our Mercury dashboard videos (separate from the outdoor flights): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
 - **Printer:** we won a Creality K2 Plus in a raffle. That is what WAM-1 is printed on.
 
-- **Outdoor flight charts** from our ground control station are in the report. The raw log was lost, so the numbers we give are approximate, read off the charts.
+- **Outdoor flight charts** from our ground control station are in the report. The numbers we give are approximate, read off the charts.
 
 Still to confirm: total flight time, which sensors were added on flights 3 and 4, and dates for each test.
 

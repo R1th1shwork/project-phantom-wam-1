@@ -4,7 +4,7 @@
 
 Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
-> This is our story, told the way it happened. The test results and numbers are in the [testing report](TESTING_REPORT.md). The day-by-day build is in the [logbook](../LOGBOOK.md).
+> This is our story, told the way it happened. Most of it happened in a burst of about four days in December, and some steps came a few days before that. The test results and numbers are in the [testing report](TESTING_REPORT.md). The day-by-day build is in the [logbook](../LOGBOOK.md).
 
 ---
 
@@ -55,7 +55,7 @@ Borrowing is great, but you can't keep borrowing someone's plane forever. So we 
 
 We built a **digital twin** of it in **Gazebo** running **INAV**, so we could test on the computer first. We dreamed big: an hour of autonomous flight, high speed, vertical take-off and belly landing. Those are still goals, not results.
 
-We also built our own dashboard, **AURA**, to watch the sensor readings live on a laptop.
+It was a full system with our own custom telemetry. We also built our own dashboard, **AURA**, to watch the sensor readings live on a laptop.
 
 <p align="center">
   <a href="../assets/videos/03-dolphin-systems-on.mp4"><img src="../assets/videos/03-dolphin-systems-on.jpg" width="45%" alt="Video: the Dolphin powered up"></a>
@@ -104,11 +104,24 @@ We also showed our work to people at an exhibition table, with our sensor boards
 
 <p align="center"><img src="../assets/photos/25-expo-table.jpg" width="40%" alt="Our exhibition table"></p>
 
-## 8. Where we are now 📍
+## 8. Our own software, and eyes in the sky 👁️
+
+Alongside the hardware, we built our **own custom operating system** for the plane *(name to confirm)*. Later we upgraded it with an **FPV camera** that sends its data down to the ground, where **my computer processes it locally**. No cloud, no internet needed.
+
+We also ordered another **custom RC airframe from China** *(model to confirm)*, so we have more than one platform to test on.
+
+<p align="center">
+  <img src="../assets/photos/06-dolphin-and-second-airframe.jpg" width="45%" alt="The Dolphin next to our second airframe">
+  <a href="../assets/videos/05-dolphin-and-ground-station.mp4"><img src="../assets/videos/05-dolphin-and-ground-station.jpg" width="45%" alt="Video: the Dolphin next to the laptop ground station"></a>
+  <br><em>Our airframes side by side, and ▶ the Dolphin next to the laptop that receives and processes the data.</em>
+</p>
+
+## 9. Where we are now 📍
 
 - Our system has **flown 4 times** on a borrowed plane and brought back data every time.
 - We have our own Dolphin airframe, set up but **not flown yet**.
 - We designed our own flight controller. It is waiting for budget.
+- Our own software and FPV camera feed are processed locally on my computer.
 - WAM-1 is **a quarter printed** and **has not flown**.
 
 From a sketch in a notebook to a plane coming off our own printer. We are not done. But we are a lot further than a sketch.

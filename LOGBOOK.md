@@ -40,6 +40,29 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 
 ## 🗓️ The diary
 
+### Before WAM-1: how we got here (in my own words)
+Most of this happened in a burst of about four days in December, with some steps a few days before that. Photos and videos are in the [testing report](docs/TESTING_REPORT.md) and [behind the scenes](docs/BEHIND_THE_SCENES.md).
+
+<p align="center">
+  <img src="assets/photos/01-notebook-sketch.jpg" width="24%" alt="Notebook sketch">
+  <img src="assets/photos/03-borrowed-plane-on-runway.jpg" width="24%" alt="Borrowed plane">
+  <img src="assets/photos/05-dolphin-at-the-field.jpg" width="24%" alt="AtomRC Dolphin">
+  <img src="assets/photos/20-k2plus-printing-tail.jpg" width="24%" alt="WAM-1 tail in the K2 Plus">
+  <br><em>Sketch → borrowed plane → our own Dolphin → WAM-1 coming off our own printer.</em>
+</p>
+
+- **It started as a small sketch** in my notebook.
+- **We borrowed a plane** from a pilot in the UAE, added our system, and flew it for the first time. Seeing our system in the air was a big moment for us.
+- **It flew 4 flights**, more than 30 minutes in total *(to confirm)*. We got all the data every flight, and every flight something was improved.
+- **Flight 1:** data stored on an SD card. **Then:** our own NRF telemetry system. **Flights 3 and 4:** proved it with more sensors.
+- **We needed our own plane**, so we got a custom model imported from China (AtomRC Dolphin) and soldered in an AtomRC F405. Its forward-swept wing has huge space for sensors. We set it up slowly.
+- **Digital testing and a digital twin** in Gazebo with INAV. Goals for it: autonomous flight for about an hour, speed up to 220 km/h, vertical take-off and belly landing *(goals, not flown)*. A full system with our own custom telemetry.
+- **Problems:** constant vibration and sensors coming unplugged during ground testing.
+- **So we made our own flight controller** in KiCad, a whole custom board with everything on it. Upgraded from Arduino Uno to Arduino R4, then to Teensy 4.1. Digitally tested, and it worked. We have to order it, but we ran out of budget.
+- **Lucky break:** we won a raffle with Creality and got an enclosed 3D printer, a Creality K2 Plus. With PLA we started making our own custom plane, WAM-1. About a quarter is done.
+- **We also ordered** another custom RC airframe from China *(model to confirm)*.
+- **We built our own custom OS** *(name to confirm)*, later upgraded with an FPV camera that transmits data, and my computer processes it locally.
+
 ### Sat 28 Nov: the base
 Started from the Eclipson Model A files and set up the WAM-1 airframe in FreeCAD. Decisions that day: pusher, X-tail, A2212 motor, 4S battery, analog FPV, PLA, no landing gear, no flaps, no carbon rods for version one. We named it White Angel Mark-1.
 

@@ -23,6 +23,29 @@ WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces),
 
 It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
+## Our journey in pictures
+
+<p align="center">
+  <img src="assets/photos/01-notebook-sketch.jpg" width="24%" alt="First notebook sketch">
+  <img src="assets/photos/02-borrowed-plane-with-sensors.jpg" width="24%" alt="Our sensors on a borrowed plane">
+  <img src="assets/photos/05-dolphin-at-the-field.jpg" width="24%" alt="Our AtomRC Dolphin">
+  <img src="assets/photos/09-dolphin-bay-arduino.jpg" width="24%" alt="Sensors and Arduino in the Dolphin">
+  <br><em>1. The first sketch in my notebook · 2. Our sensors on a borrowed plane, which flew 4 times · 3. Our own AtomRC Dolphin · 4. Sensors and Arduino inside it</em>
+</p>
+<p align="center">
+  <img src="assets/photos/16-phantom-v1-fc-3d.jpg" width="32%" alt="Phantom V-1 flight controller">
+  <img src="assets/photos/20-k2plus-printing-tail.jpg" width="20%" alt="WAM-1 X-tail in the K2 Plus">
+  <img src="assets/photos/21-printed-fin-with-servo.jpg" width="20%" alt="Printed fin with servo">
+  <img src="assets/photos/26-reading-aura-temp-humidity-gas.jpg" width="24%" alt="Live readings on the AURA dashboard">
+  <br><em>5. Our own flight controller, designed in KiCad · 6. WAM-1's X-tail printing on the Creality K2 Plus · 7. A printed fin with its servo · 8. Live sensor readings on our AURA dashboard</em>
+</p>
+<p align="center">
+  <img src="assets/photos/30-outdoor-flight-gcs-chart.png" width="80%" alt="Outdoor flight sensor charts">
+  <br><em>Outdoor flight sensor charts from our ground station (raw log lost, so values in the report are approximate).</em>
+</p>
+
+The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Every test, with videos, is in the [testing report](docs/TESTING_REPORT.md).
+
 ## Where we really are (17 Dec)
 
 | Part | State |

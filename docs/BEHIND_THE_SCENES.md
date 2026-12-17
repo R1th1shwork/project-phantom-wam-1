@@ -118,7 +118,7 @@ We also ordered another **custom RC airframe from China** *(model to confirm)*, 
 
 ## 9. People started to notice 🏆
 
-Project Phantom was named **one of six finalists in the Sharjah Sustainability Award**, and we were **selected to showcase at GITEX YouthX** at Expo City Dubai. For a team that started with a sketch and a borrowed plane, that meant a lot.
+We were **selected to showcase Project Phantom at GITEX YouthX** at Expo City Dubai. For a team that started with a sketch and a borrowed plane, that meant a lot.
 
 ## 10. Where we are now 📍
 

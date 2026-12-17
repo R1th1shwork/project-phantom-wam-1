@@ -11,11 +11,11 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 | | |
 |---|---|
-| 🌊 **What we protect** | Al Dhafra's coastline, islands, mangroves, marine reserves, desert wildlife and farms |
-| ⚠️ **What threatens it** | Pollution such as gas leaks, oil sheens and waste, spotted hours or days too late. Satellites pass on a schedule, fixed stations are too costly to put everywhere, and small multirotors land after 20 to 30 minutes |
+| 🌊 **What we protect** | Al Dhafra's coastline, islands, mangroves, marine reserves (like Marawah, home to the world's second-largest dugong population), desert wildlife, and the farms and groundwater that keep them alive. [Sources](#-why-it-matters-the-facts) |
+| ⚠️ **What threatens it** | Pollution such as gas leaks, oil sheens and waste, spotted hours or days too late. Groundwater that is about 97% saline and pumped about 20 times faster than it refills. Satellites pass on a schedule, fixed stations are too costly to put everywhere, and small multirotors land after 20 to 30 minutes |
 | ✈️ **Our solution** | A small, locally built and locally repairable fixed-wing plane that carries air-quality sensors, sends the readings down live, and processes them on a laptop on the ground, so the right people get an alert early |
 | 📊 **Evidence so far** | Our sensor system flew **4 test flights** on a borrowed plane, logging **about 28 minutes** of flight data, including CO₂, air pressure and airborne dust. Live NRF telemetry worked in the air. Indoor tests show live readings on our own dashboard. [See the testing report](docs/TESTING_REPORT.md) |
-| 🏆 **Recognition** | One of six finalists in the Sharjah Sustainability Award. Selected to showcase Project Phantom at GITEX YouthX, Expo City Dubai |
+| 🏆 **Recognition** | Selected to showcase Project Phantom at GITEX YouthX, Expo City Dubai |
 | 🛠️ **What is next** | Finish printing WAM-1, fix its centre of gravity, ground-test it, and get our own flight controller board made |
 
 ### How it reduces harm
@@ -25,6 +25,44 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 4. **Data stays local.** Readings are processed on our own laptop, not sent abroad.
 
 **Honest note:** WAM-1 itself has not flown yet. The flights above carried our sensor system on a borrowed plane.
+
+## 📚 Why it matters: the facts
+
+| Fact | Source |
+|---|---|
+| Marawah Marine Biosphere Reserve, in Al Dhafra, has the second-largest dugong population in the world | [Environment Agency Abu Dhabi: Sheikh Zayed Protected Areas Network](https://ead.gov.ae/en/Discover-Our-Biodiversity/Sheikh-Zayed-Protected-Areas-Network) |
+| Groundwater meets about 71% of Abu Dhabi's water needs, but about 97% of it is highly or moderately saline | [EAD, reported by Gulf Today, Aug 2025](https://www.gulftoday.ae/news/2025/08/05/groundwater-meets-71-per-cent-of-abu-dhabis-total-water-needs) |
+| Groundwater use in 2023 was about 20 times the natural recharge, and about 65% of water resources go to irrigation | [Same EAD report](https://www.gulftoday.ae/news/2025/08/05/groundwater-meets-71-per-cent-of-abu-dhabis-total-water-needs) |
+| Abu Dhabi is using AI to tackle a soil salinity problem | [Gulf News](https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606) |
+
+**What that means for us:** these places are big, remote and spread out. A small plane that can fly over them, read the air and send it down live helps people see a problem while it can still be stopped.
+
+## 📈 Market size (third-party estimates)
+
+| Market | Size | Source |
+|---|---|---|
+| UAE UAV (drone) market | $160.1M in 2025, projected $393.8M by 2030 (19.7% CAGR) | [MarketsandMarkets](https://www.marketsandmarkets.com/Market-Reports/geography/unmanned-aerial-vehicles-uav-market/UAE) |
+| Global drone-based air quality sensor market | $1.08B in 2024, projected $3.28B by 2032 (about 15% CAGR) | [SNS Insider, via GlobeNewswire](https://rss.globenewswire.com/news-release/2025/10/17/3168442/0/en/Drone-Based-Urban-Air-Quality-Sensor-Market-Size-to-Hit-USD-3-28-Billion-by-2032-Research-by-SNS-Insider.html) |
+
+*These are other people's market forecasts, not our results.*
+
+## 🔧 Technical specs (what we have actually built and used)
+
+| Area | Details |
+|---|---|
+| Test-bed flights | Volantex Ranger (borrowed), 4 flights, about 28 min of flight data, up to 150 m |
+| Our airframe | AtomRC Dolphin (forward-swept wing), 2807 1100KV motor, 6S 50A ESC, 8040 prop, 6S 3500 mAh |
+| Flight controller | AtomRC F405 NAVI Deluxe running INAV |
+| Our own FC (designed) | Phantom V-1 FC, KiCad, Teensy 4.1 (600 MHz), 6A UBEC + 3.3 V buck, NRF24L01+PA+LNA, SBUS |
+| Sensors we use | BME680 (temp, humidity, pressure, VOC), MQ-135 (gas), PMS5003 (PM1.0/2.5/10), CO₂ sensor (model to confirm) |
+| Sensors on our FC design | SCD40 (CO₂), ICM-20948 IMU, M10 GPS + compass, VL53L0X laser altimeter, BME680, PMS5003, MQ-135 |
+| Telemetry | Our own NRF24 radio link, live in flight |
+| Ground station | AURA dashboard and Project Phantom ground control page, processed locally on a laptop |
+| Simulation | Gazebo digital twin with INAV |
+| Manufacturing | Creality K2 Plus (enclosed), PLA, 0.16 mm layers |
+| WAM-1 | Pusher, X-tail, A2212 1000KV, 10x4.5 prop, analog FPV, RadioLink R12F |
+
+Full details: [testing report](docs/TESTING_REPORT.md) · [WAM-1 configuration](docs/WAM1.md) · [build index](docs/BUILD_INDEX.md)
 
 ---
 

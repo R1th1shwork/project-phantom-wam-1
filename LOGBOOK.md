@@ -13,6 +13,9 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 
 | Part | Status |
 |---|---|
+| Our system in the air | ✅ Flew 4 times on a borrowed Volantex Ranger. Data back every flight. See the [testing report](docs/TESTING_REPORT.md). |
+| AtomRC Dolphin (our own airframe) | 🟡 Set up with F405 + INAV. Ground tests showed vibration and loose sensors. Not flown. |
+| Our own flight controller (Phantom V-1 FC) | 🟡 Designed in KiCad, tested on the computer. Not ordered yet (budget). |
 | Earlier prototype | ✅ Rebuilt and ready to tinker with. Our test bed for new ideas. |
 | WAM-1 airframe | 🟡 About a quarter printed. |
 | Tail hub | ✅ Printed |
@@ -21,7 +24,7 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | Wiring | 🔴 Could come loose in flight. A PCB is designed and in a load test on the computer. |
 | Weight | 🔴 Too heavy for now. Working on cutting it. |
 | Centre of gravity | 🔴 Too far back as drawn. The wing needs to move aft. |
-| Flight | ⛔ Nothing has flown. |
+| WAM-1 flight | ⛔ WAM-1 has not flown. |
 
 ## 🧪 Who tested it (Milestone 3)
 
@@ -36,6 +39,29 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 ---
 
 ## 🗓️ The diary
+
+### Before WAM-1: how we got here (in my own words)
+Most of this happened in a burst of about four days in December, with some steps a few days before that. Photos and videos are in the [testing report](docs/TESTING_REPORT.md) and [behind the scenes](docs/BEHIND_THE_SCENES.md).
+
+<p align="center">
+  <img src="assets/photos/01-notebook-sketch.jpg" width="24%" alt="Notebook sketch">
+  <img src="assets/photos/03-borrowed-plane-on-runway.jpg" width="24%" alt="Borrowed plane">
+  <img src="assets/photos/05-dolphin-at-the-field.jpg" width="24%" alt="AtomRC Dolphin">
+  <img src="assets/photos/20-k2plus-printing-tail.jpg" width="24%" alt="WAM-1 tail in the K2 Plus">
+  <br><em>Sketch → borrowed plane → our own Dolphin → WAM-1 coming off our own printer.</em>
+</p>
+
+- **It started as a small sketch** in my notebook.
+- **We borrowed a plane** from a pilot in the UAE, added our system, and flew it for the first time. Seeing our system in the air was a big moment for us.
+- **It flew 4 flights**, more than 30 minutes in total *(to confirm)*. We got all the data every flight, and every flight something was improved.
+- **Flight 1:** data stored on an SD card. **Then:** our own NRF telemetry system. **Flights 3 and 4:** proved it with more sensors.
+- **We needed our own plane**, so we got a custom model imported from China (AtomRC Dolphin) and soldered in an AtomRC F405. Its forward-swept wing has huge space for sensors. We set it up slowly.
+- **Digital testing and a digital twin** in Gazebo with INAV. Goals for it: autonomous flight for about an hour, speed up to 220 km/h, vertical take-off and belly landing *(goals, not flown)*. A full system with our own custom telemetry.
+- **Problems:** constant vibration and sensors coming unplugged during ground testing.
+- **So we made our own flight controller** in KiCad, a whole custom board with everything on it. Upgraded from Arduino Uno to Arduino R4, then to Teensy 4.1. Digitally tested, and it worked. We have to order it, but we ran out of budget.
+- **Lucky break:** we won a raffle with Creality and got an enclosed 3D printer, a Creality K2 Plus. With PLA we started making our own custom plane, WAM-1. About a quarter is done.
+- **We also ordered** another custom RC airframe from China *(model to confirm)*.
+- **We built our own custom OS** *(name to confirm)*, later upgraded with an FPV camera that transmits data, and my computer processes it locally.
 
 ### Sat 28 Nov: the base
 Started from the Eclipson Model A files and set up the WAM-1 airframe in FreeCAD. Decisions that day: pusher, X-tail, A2212 motor, 4S battery, analog FPV, PLA, no landing gear, no flaps, no carbon rods for version one. We named it White Angel Mark-1.
@@ -62,6 +88,20 @@ Printed the **tail hub**. Printed **one fin**. Two other fin prints **failed**. 
 ### Wed 9 Dec: where we stood
 Hub and one fin in hand, two failed prints on the bench, the wing still to be moved aft, nothing flown. We joined this hackathon to build a real thing and learn in public. This is what that looked like on day nine.
 
+### Thu 17 Dec: writing down everything we tested before WAM-1
+We finally wrote up all the testing that came before WAM-1, with photos and videos. Full details in the [testing report](docs/TESTING_REPORT.md), and the story in [behind the scenes](docs/BEHIND_THE_SCENES.md).
+
+- **Borrowed plane:** our system flew 4 times on a Volantex Ranger lent to us by a pilot. Flights 1 and 2 saved data to an SD card (6 to 7 minutes each, up to 150 m). Flights 3 and 4 used our NRF live telemetry with more sensors. We got the data every flight and improved something each time.
+- **AtomRC Dolphin:** our own airframe, with an AtomRC F405 NAVI and INAV. Ground tests showed constant vibration and sensors coming unplugged. Not flown.
+- **Digital twin:** built in Gazebo with INAV.
+- **Our own flight controller:** Phantom V-1 FC in KiCad, from Arduino Uno to R4 to Teensy 4.1. Works on the computer. Not ordered yet, we ran out of budget.
+- **Indoor ground test readings** from our AURA dashboard videos (separate from the outdoor flights): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
+- **Printer:** we won a Creality K2 Plus in a raffle. That is what WAM-1 is printed on.
+
+- **Outdoor flight charts** from our ground control station are in the report. The raw log was lost, so the numbers we give are approximate, read off the charts.
+
+Still to confirm: total flight time, which sensors were added on flights 3 and 4, and dates for each test.
+
 ### Tue 15 Dec: who tested it, and what they told us
 Our earlier prototype is rebuilt and ready to tinker with again. About a quarter of WAM-1 is now printed. Nothing has flown.
 
@@ -83,6 +123,9 @@ People outside our own heads have tried our working core. Atheeq said the plane 
 - [ ] Ground tests
 
 ## 📁 Files behind this logbook
+- Testing report: [`docs/TESTING_REPORT.md`](docs/TESTING_REPORT.md)
+- Behind the scenes: [`docs/BEHIND_THE_SCENES.md`](docs/BEHIND_THE_SCENES.md)
+- Photos and videos: [`assets/`](assets/)
 - Tail hub: [`cad/tail_hub/`](cad/tail_hub/)
 - Final v34 fins and print-in-place flaps: [`cad/v34_final_fins/`](cad/v34_final_fins/)
 - Flap motion check: [`docs/flap_motion_proof.png`](docs/flap_motion_proof.png)

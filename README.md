@@ -21,6 +21,17 @@ We are teenagers in the UAE. We do not have a lab. We have a 3D printer, a lot o
 
 WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces), printed in PLA on a Creality K2 Plus. It is deliberately simple: analog FPV, no landing gear, no flaps, no carbon rods. It is the cheapest thing that can teach us whether the idea works.
 
+### Our software and flight stack
+
+| Layer | What we use |
+|---|---|
+| Flight firmware | **INAV** (fixed-wing), on an AtomRC F405 NAVI flight controller |
+| Simulation | Digital twin in **Gazebo**, running INAV |
+| Our own flight controller | Phantom V-1 FC, designed in **KiCad** around a **Teensy 4.1** (not built yet) |
+| Sensor computer | Arduino Uno R4 |
+| Telemetry | Our own NRF24 radio link |
+| Ground station | Our **AURA** dashboard and Project Phantom ground control page, processed locally on a laptop |
+
 It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
 ## Our journey in pictures
@@ -99,8 +110,16 @@ python analysis/cg_calc.py analysis/wam1_components.csv --mac-le <mm> --mac <mm>
 pytest -q
 ```
 
+## The bigger Project Phantom
+
+WAM-1 is one step in a bigger idea. [Project Phantom](https://www.projectphantom.studio/) is the name of our long-term aircraft: a small fixed-wing plane with vertical lift, solar on the wings, and swappable setups for desert, coast and mountains. It is aimed at things like wildfire and methane monitoring, coastal spill detection and reforestation tracking. Project Phantom is supported by Unipreneur Inc., a UAE youth entrepreneurship platform.
+
+That is the **vision, not what we have built.** The numbers on our website are targets. What we have actually tested is in the [testing report](docs/TESTING_REPORT.md).
+
+Follow along: [projectphantom.studio](https://www.projectphantom.studio/) · [LinkedIn](https://www.linkedin.com/company/projectphantom) · our earlier build log: [R1th1shwork/Projectphantom](https://github.com/R1th1shwork/Projectphantom)
+
 ## Credits and licence
 
-WAM-1 started from the Eclipson Model A, a third-party design. Those files are **not** included here. The hub, fins, flaps and everything else in this repo are ours and MIT licensed (see [LICENSE](LICENSE)).
+WAM-1 is our own custom design. The hub, fins, flaps and everything else in this repo are ours and MIT licensed (see [LICENSE](LICENSE)).
 
 If you are a judge reading this: we would rather show you a plane that is honest about being unfinished than one that sounds finished. Thank you for reading.

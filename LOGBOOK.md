@@ -64,7 +64,7 @@ Most of this happened in a burst of about four days in December, with some steps
 - **We built our own custom OS** *(name to confirm)*, later upgraded with an FPV camera that transmits data, and my computer processes it locally.
 
 ### Sat 28 Nov: the base
-Started from the Eclipson Model A files and set up the WAM-1 airframe in FreeCAD. Decisions that day: pusher, X-tail, A2212 motor, 4S battery, analog FPV, PLA, no landing gear, no flaps, no carbon rods for version one. We named it White Angel Mark-1.
+Set up the WAM-1 airframe in FreeCAD. Decisions that day: pusher, X-tail, A2212 motor, 4S battery, analog FPV, PLA, no landing gear, no flaps, no carbon rods for version one. We named it White Angel Mark-1.
 
 ### Sun 29 Nov: first reality check
 Ran a flight feasibility check on the design. The good news: the wing and motor look big enough. The bad news: **as drawn, the centre of gravity is far too far back.** The plane would not be flyable. The likely fix is to move the wing aft and/or make the fins lighter. We parked the wing and decided to finish the back of the plane first.

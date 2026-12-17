@@ -20,7 +20,7 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | 1 | Flights 1 and 2: our sensors on a borrowed Volantex Ranger, data saved to SD card | Real flight | ✅ Flew, data recovered |
 | 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked |
 | 2b | Outdoor flight sensor charts (PM, CO₂, temperature, humidity, MQ135 vs altitude) | Real flight | 📈 Charts from our ground station. Raw log lost, so values are approximate |
-| 3 | AURA dashboard: live sensor readings on a laptop (indoor) | Indoor ground test | ✅ Live readings (real numbers below) |
+| 3 | Mercury dashboard: live sensor readings on a laptop (indoor) | Indoor ground test | ✅ Live readings (real numbers below) |
 | 4 | Ground control screen with GPS, environment and signal (indoor) | Indoor ground test | ✅ Working (real numbers below) |
 | 5 | AtomRC Dolphin with F405 NAVI and INAV, ground tests | Ground | ⚠️ Constant vibration, sensors coming unplugged |
 | 6 | Digital twin in Gazebo with INAV | Computer | ✅ Done |
@@ -105,14 +105,14 @@ These charts were exported from our ground control station after the outdoor fli
 
 ## Part 2: Indoor ground test sensor readings (real numbers from our videos)
 
-We built a live dashboard called **AURA (Environmental Monitoring System)** that shows the sensor data on a laptop. The numbers below are copied straight from what is on screen in our videos. These are **indoor ground tests**, a different test from the outdoor flights. They are not in-flight readings.
+We built a live dashboard called **Mercury (Environmental Monitoring System)** that shows the sensor data on a laptop. The numbers below are copied straight from what is on screen in our videos. These are **indoor ground tests**, a different test from the outdoor flights. They are not in-flight readings.
 
-### Test A: AURA dashboard, sensor bay covered with a cup
+### Test A: Mercury dashboard, sensor bay covered with a cup
 In this clip we put a clear cup over the sensor bay of the plane and watched the dashboard.
 
 <p align="center">
-  <a href="../assets/videos/01-aura-dashboard-sensor-test.mp4"><img src="../assets/videos/01-aura-dashboard-sensor-test.jpg" width="45%" alt="Video: AURA dashboard sensor test"></a>
-  <img src="../assets/photos/26-reading-aura-temp-humidity-gas.jpg" width="45%" alt="AURA reading: 25.9 C, 39 percent, gas 778">
+  <a href="../assets/videos/01-mercury-dashboard-sensor-test.mp4"><img src="../assets/videos/01-mercury-dashboard-sensor-test.jpg" width="45%" alt="Video: Mercury dashboard sensor test"></a>
+  <img src="../assets/photos/26-reading-mercury-temp-humidity-gas.jpg" width="45%" alt="Mercury reading: 25.9 C, 39 percent, gas 778">
   <br><em>▶ Click the left picture for the video. Right: a frame from it.</em>
 </p>
 
@@ -123,15 +123,15 @@ In this clip we put a clear cup over the sensor bay of the plane and watched the
 | Gas level | 778, then 797 later in the clip | Raw MQ sensor value. The dashboard itself says it is **not calibrated** to ppm |
 | PM2.5 | 16 | Dashboard bar shows "moderate" range |
 | PM10 | 27 | |
-| AURA status | "Caution" | AURA AI analysis said air quality or gas response was slightly elevated |
+| Mercury status | "Caution" | Mercury AI analysis said air quality or gas response was slightly elevated |
 
-<p align="center"><img src="../assets/photos/27-reading-aura-pm.jpg" width="60%" alt="AURA PM2.5 16 and PM10 27"></p>
+<p align="center"><img src="../assets/photos/27-reading-mercury-pm.jpg" width="60%" alt="Mercury PM2.5 16 and PM10 27"></p>
 
-### Test B: AURA dashboard, second session
+### Test B: Mercury dashboard, second session
 
 <p align="center">
-  <a href="../assets/videos/06-aura-live-temperature-humidity.mp4"><img src="../assets/videos/06-aura-live-temperature-humidity.jpg" width="45%" alt="Video: AURA live temperature and humidity"></a>
-  <img src="../assets/photos/28-reading-aura-second-test.jpg" width="45%" alt="AURA reading: 26.8 C, 58 percent">
+  <a href="../assets/videos/06-mercury-live-temperature-humidity.mp4"><img src="../assets/videos/06-mercury-live-temperature-humidity.jpg" width="45%" alt="Video: Mercury live temperature and humidity"></a>
+  <img src="../assets/photos/28-reading-mercury-second-test.jpg" width="45%" alt="Mercury reading: 26.8 C, 58 percent">
 </p>
 
 | Reading | Value on screen |
@@ -277,7 +277,7 @@ The vibration and loose sensors showed us we needed one board that fits our syst
 
 ## Part 6: FPV camera and local processing
 
-- We built our own software system *(to confirm: its name)*.
+- We built our own software system, **Mercury OS**.
 - Later we added an **FPV camera** that **sends data** to the ground.
 - **My laptop processes it locally.** Nothing has to go to the cloud.
 
@@ -325,7 +325,6 @@ Build details: [logbook](../LOGBOOK.md) and [`docs/WAM1.md`](WAM1.md).
 - [ ] Which sensors were added for flights 3 and 4
 - [ ] Labels on the indoor ground control screen (is 483 the SCD40 CO₂ in ppm?)
 - [ ] 1 hour / 220 km/h / vertical take-off: goals, or reached in Gazebo?
-- [ ] Name of our software system
 - [ ] Battery for WAM-1: 4S or 6S
 - [ ] The name of the second white airframe in photo 06
 - [ ] Dates for each test

@@ -61,7 +61,7 @@ Most of this happened in a burst of about four days in December, with some steps
 - **So we made our own flight controller** in KiCad, a whole custom board with everything on it. Upgraded from Arduino Uno to Arduino R4, then to Teensy 4.1. Digitally tested, and it worked. We have to order it, but we ran out of budget.
 - **Lucky break:** we won a raffle with Creality and got an enclosed 3D printer, a Creality K2 Plus. With PLA we started making our own custom plane, WAM-1. About a quarter is done.
 - **We also ordered** another custom RC airframe from China *(model to confirm)*.
-- **We built our own custom OS** *(name to confirm)*, later upgraded with an FPV camera that transmits data, and my computer processes it locally.
+- **We built our own custom OS, Mercury OS**, later upgraded with an FPV camera that transmits data, and my computer processes it locally.
 
 ### Sat 28 Nov: the base
 Set up the WAM-1 airframe in FreeCAD. Decisions that day: pusher, X-tail, A2212 motor, 4S battery, analog FPV, PLA, no landing gear, no flaps, no carbon rods for version one. We named it White Angel Mark-1.
@@ -95,7 +95,7 @@ We finally wrote up all the testing that came before WAM-1, with photos and vide
 - **AtomRC Dolphin:** our own airframe, with an AtomRC F405 NAVI and INAV. Ground tests showed constant vibration and sensors coming unplugged. Not flown.
 - **Digital twin:** built in Gazebo with INAV.
 - **Our own flight controller:** Phantom V-1 FC in KiCad, from Arduino Uno to R4 to Teensy 4.1. Works on the computer. Not ordered yet, we ran out of budget.
-- **Indoor ground test readings** from our AURA dashboard videos (separate from the outdoor flights): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
+- **Indoor ground test readings** from our Mercury dashboard videos (separate from the outdoor flights): 25.9 °C, 39 % humidity, PM2.5 16, PM10 27, raw gas 778 to 797. Second session: 26.7 to 26.8 °C, 58 %, raw gas 786.
 - **Printer:** we won a Creality K2 Plus in a raffle. That is what WAM-1 is printed on.
 
 - **Outdoor flight charts** from our ground control station are in the report. The raw log was lost, so the numbers we give are approximate, read off the charts.

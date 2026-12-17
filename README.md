@@ -71,7 +71,7 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 | Sensors we use | BME680 (temp, humidity, pressure, VOC), MQ-135 (gas), PMS5003 (PM1.0/2.5/10), CO₂ sensor (model to confirm) |
 | Sensors on our FC design | SCD40 (CO₂), ICM-20948 IMU, M10 GPS + compass, VL53L0X laser altimeter, BME680, PMS5003, MQ-135 |
 | Telemetry | Our own NRF24 radio link, live in flight |
-| Ground station | AURA dashboard and Project Phantom ground control page, processed locally on a laptop |
+| Ground station | Mercury dashboard and Project Phantom ground control page, processed locally on a laptop |
 | Simulation | Gazebo digital twin with INAV |
 | Manufacturing | Creality K2 Plus (enclosed), PLA, 0.16 mm layers |
 | WAM-1 | Pusher, X-tail, A2212 1000KV, 10x4.5 prop, analog FPV, RadioLink R12F |
@@ -103,7 +103,7 @@ WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces),
 | Our own flight controller | Phantom V-1 FC, designed in **KiCad** around a **Teensy 4.1** (not built yet) |
 | Sensor computer | Arduino Uno R4 |
 | Telemetry | Our own NRF24 radio link |
-| Ground station | Our **AURA** dashboard and Project Phantom ground control page, processed locally on a laptop |
+| Ground station | Our **Mercury** dashboard and Project Phantom ground control page, processed locally on a laptop |
 
 It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
@@ -120,8 +120,8 @@ It is **not** a VTOL and it has **not** flown. Our sensors and electronics have 
   <img src="assets/photos/16-phantom-v1-fc-3d.jpg" width="32%" alt="Phantom V-1 flight controller">
   <img src="assets/photos/20-k2plus-printing-tail.jpg" width="20%" alt="WAM-1 X-tail in the K2 Plus">
   <img src="assets/photos/21-printed-fin-with-servo.jpg" width="20%" alt="Printed fin with servo">
-  <img src="assets/photos/26-reading-aura-temp-humidity-gas.jpg" width="24%" alt="Live readings on the AURA dashboard">
-  <br><em>5. Our own flight controller, designed in KiCad · 6. WAM-1's X-tail printing on the Creality K2 Plus · 7. A printed fin with its servo · 8. Live sensor readings on our AURA dashboard</em>
+  <img src="assets/photos/26-reading-mercury-temp-humidity-gas.jpg" width="24%" alt="Live readings on the Mercury dashboard">
+  <br><em>5. Our own flight controller, designed in KiCad · 6. WAM-1's X-tail printing on the Creality K2 Plus · 7. A printed fin with its servo · 8. Live sensor readings on our Mercury dashboard</em>
 </p>
 <p align="center">
   <img src="assets/photos/30-outdoor-flight-gcs-chart.png" width="80%" alt="Outdoor flight sensor charts">

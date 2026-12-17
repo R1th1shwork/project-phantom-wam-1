@@ -18,7 +18,7 @@ All the proof behind the [testing report](../docs/TESTING_REPORT.md) and [behind
 | 19 | A flying-wing design on the computer |
 | 20 to 24 | Prints from the Creality K2 Plus: X-tail, fin with servo, WAM-1 parts, thrust-vectoring parts |
 | 25 | Our exhibition table |
-| 26 to 29 | Indoor ground test: readings on the AURA dashboard and the ground control screen |
+| 26 to 29 | Indoor ground test: readings on the Mercury dashboard and the ground control screen |
 | 30 | Outdoor flight: all four sensor charts together, exported from our ground control station |
 | 31 to 34 | Outdoor flight: particulates, CO₂, temperature and humidity, MQ135 charts. Raw log was lost, so values in the report are approximate |
 
@@ -27,11 +27,11 @@ Each video has a `.jpg` thumbnail with the same name.
 
 | File | What it shows |
 |---|---|
-| 01-aura-dashboard-sensor-test | Cup over the sensor bay, AURA dashboard readings |
+| 01-mercury-dashboard-sensor-test | Cup over the sensor bay, Mercury dashboard readings |
 | 02-laptop-receiving-data | Laptop receiving data next to the plane |
 | 03, 04 | Dolphin powered up with all systems on |
 | 05 | Dolphin next to the laptop ground station |
-| 06-aura-live-temperature-humidity | AURA dashboard, second session |
+| 06-mercury-live-temperature-humidity | Mercury dashboard, second session |
 | 07, 08 | Dolphin ground tests |
 | 10-k2plus-printing-tvc-part | The K2 Plus printing a thrust-vectoring part |
 | 11-dolphin-battery-and-radio | Dolphin with its battery and the radio transmitter |

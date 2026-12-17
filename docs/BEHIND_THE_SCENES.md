@@ -55,12 +55,12 @@ Borrowing is great, but you can't keep borrowing someone's plane forever. So we 
 
 We built a **digital twin** of it in **Gazebo** running **INAV**, so we could test on the computer first. We dreamed big: an hour of autonomous flight, high speed, vertical take-off and belly landing. Those are still goals, not results.
 
-It was a full system with our own custom telemetry. We also built our own dashboard, **AURA**, to watch the sensor readings live on a laptop.
+It was a full system with our own custom telemetry. We also built our own dashboard, **Mercury**, to watch the sensor readings live on a laptop.
 
 <p align="center">
   <a href="../assets/videos/03-dolphin-systems-on.mp4"><img src="../assets/videos/03-dolphin-systems-on.jpg" width="45%" alt="Video: the Dolphin powered up"></a>
-  <a href="../assets/videos/01-aura-dashboard-sensor-test.mp4"><img src="../assets/videos/01-aura-dashboard-sensor-test.jpg" width="45%" alt="Video: AURA dashboard"></a>
-  <br><em>▶ The Dolphin powered up at night, and the AURA dashboard showing live readings.</em>
+  <a href="../assets/videos/01-mercury-dashboard-sensor-test.mp4"><img src="../assets/videos/01-mercury-dashboard-sensor-test.jpg" width="45%" alt="Video: Mercury dashboard"></a>
+  <br><em>▶ The Dolphin powered up at night, and the Mercury dashboard showing live readings.</em>
 </p>
 
 ## 4. Then things went wrong 😬
@@ -106,7 +106,7 @@ We also showed our work to people at an exhibition table, with our sensor boards
 
 ## 8. Our own software, and eyes in the sky 👁️
 
-Alongside the hardware, we built our **own custom operating system** for the plane *(name to confirm)*. Later we upgraded it with an **FPV camera** that sends its data down to the ground, where **my computer processes it locally**. No cloud, no internet needed.
+Alongside the hardware, we built our **own custom operating system** for the plane, **Mercury OS**. Later we upgraded it with an **FPV camera** that sends its data down to the ground, where **my computer processes it locally**. No cloud, no internet needed.
 
 We also ordered another **custom RC airframe from China** *(model to confirm)*, so we have more than one platform to test on.
 

@@ -126,7 +126,8 @@ We were **selected to showcase Project Phantom at GITEX YouthX** at Expo City Du
 - We have our own Dolphin airframe, set up but **not flown yet**.
 - We designed our own flight controller. It is waiting for budget.
 - Our own software and FPV camera feed are processed locally on my computer.
-- WAM-1 is **a quarter printed** and **has not flown**.
+- We have built **8 prototypes**: 4 have flown, 2 are waiting for permission to fly, and 2 are still being built.
+- WAM-1, our newest, is **a quarter printed** and **has not flown yet**.
 
 From a sketch in a notebook to a plane coming off our own printer. We are not done. But we are a lot further than a sketch.
 

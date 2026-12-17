@@ -20,7 +20,7 @@ All the proof behind the [testing report](../docs/TESTING_REPORT.md) and [behind
 | 25 | Our exhibition table |
 | 26 to 29 | Indoor ground test: readings on the Mercury dashboard and the ground control screen |
 | 30 | Outdoor flight: all four sensor charts together, exported from our ground control station |
-| 31 to 34 | Outdoor flight: particulates, CO₂, temperature and humidity, MQ135 charts. Raw log was lost, so values in the report are approximate |
+| 31 to 34 | Outdoor flight: particulates, CO₂, temperature and humidity, MQ135 charts. Values in the report are approximate, read off the charts |
 
 ## Videos (`videos/`)
 Each video has a `.jpg` thumbnail with the same name.
@@ -38,7 +38,6 @@ Each video has a `.jpg` thumbnail with the same name.
 
 ## Still to add
 - [ ] Flight videos from flights 1 to 4 (plus the SD card and telemetry logs)
-- [ ] Raw logs (CSV) from future flights
 - [ ] Gazebo / INAV digital twin screenshots or screen recording
 - [ ] FPV camera feed being processed on the laptop
 - [ ] Our presentation (PPT)

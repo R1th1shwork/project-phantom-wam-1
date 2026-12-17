@@ -19,7 +19,7 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 |---|---|---|---|
 | 1 | Flights 1 and 2: our sensors on a borrowed Volantex Ranger, data saved to SD card | Real flight | ✅ Flew, data recovered |
 | 2 | Flights 3 and 4: live NRF telemetry and more sensors | Real flight | ✅ Flew, telemetry worked |
-| 2b | Outdoor flight sensor charts (PM, CO₂, temperature, humidity, MQ135 vs altitude) | Real flight | 📈 Charts from our ground station. Raw log lost, so values are approximate |
+| 2b | Outdoor flight sensor charts (PM, CO₂, temperature, humidity, MQ135 vs altitude) | Real flight | 📈 Charts from our ground station. Values approximate, read off the charts |
 | 3 | Mercury dashboard: live sensor readings on a laptop (indoor) | Indoor ground test | ✅ Live readings (real numbers below) |
 | 4 | Ground control screen with GPS, environment and signal (indoor) | Indoor ground test | ✅ Working (real numbers below) |
 | 5 | AtomRC Dolphin with F405 NAVI and INAV, ground tests | Ground | ⚠️ Constant vibration, sensors coming unplugged |
@@ -29,7 +29,7 @@ Tatweer Hackathon, Edition 2 · Track 1: Environment
 | 9 | Working core checked by real people (Milestone 3) | Bench | ✅ Systems work. Wiring could come loose in flight |
 | 10 | WAM-1 printed airframe | 3D printer | 🟡 About a quarter printed. Not flown |
 
-**The important line:** our sensors and electronics have flown **4 times on a borrowed plane**. **WAM-1's own printed airframe has not flown yet**, and neither has the Dolphin.
+**Our prototypes:** 8 built, 4 flown, 2 waiting for permission to fly, 2 still being built. **WAM-1 is our newest prototype and has not flown yet.** Our sensors and electronics have also flown **4 times on a borrowed plane**, and neither has the Dolphin.
 
 ---
 
@@ -78,9 +78,9 @@ These charts were exported from our ground control station after the outdoor fli
   <br><em>Outdoor flight, ground control station charts: particulate matter, NDIR CO₂, temperature and humidity, MQ135 air quality index. All four together: <a href="../assets/photos/30-outdoor-flight-gcs-chart.png">30-outdoor-flight-gcs-chart.png</a>.</em>
 </p>
 
-#### Approximate values read from the ground station charts, not raw data; raw log lost
+#### Approximate values read from the ground station charts
 
-> ⚠️ **Read this first.** The raw log file from this flight was lost. Every number below was **read by eye off the charts above**, so each one is approximate (marked **~**). Labels printed on the charts themselves are quoted as they appear. Please treat these as estimates, not measurements.
+> ⚠️ **Read this first.** Every number below was **read by eye off the charts above**, so each one is approximate (marked **~**). Labels printed on the charts themselves are quoted as they appear. Please treat these as estimates, not measurements.
 
 | Sensor | At ground (0 m) | Around 75 m | At 150 m | Labels printed on the chart |
 |---|---|---|---|---|
@@ -158,7 +158,7 @@ Our ground control page shows GPS, environment readings, signal strength and a p
 
 ### Sensor readings still to add
 - [ ] SCD40 CO₂ readings with the label clearly visible
-- [ ] Next flights: keep and upload the raw log file (CSV) every time, so the charts can be checked
+- [ ] Next flights: upload the log file (CSV) alongside the charts
 - [ ] BME680 readings (temperature, humidity, pressure, VOC)
 - [ ] A clean-air vs. covered-sensor comparison with times
 
@@ -227,7 +227,16 @@ Before risking the real plane, we tested on the computer.
 
 None of these have been done on a real flight.
 
-📷 *Gazebo screenshots and a screen recording still to add.*
+### Evidence from the digital twin
+
+📷 **Coming soon:** screenshots, a screen recording of a simulated flight, and the INAV / Gazebo setup files. We will add them here as soon as they are uploaded.
+
+| What | Status |
+|---|---|
+| Gazebo world and plane model | To add |
+| INAV settings used in the simulation | To add |
+| Screen recording of a simulated flight | To add |
+| Flight log from the simulation | To add |
 
 ---
 

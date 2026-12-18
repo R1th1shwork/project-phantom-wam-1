@@ -27,6 +27,7 @@ Each video has a `.jpg` thumbnail with the same name.
 
 | File | What it shows |
 |---|---|
+| **00-wam1-demo** | **Our 1 min 40 s demo video for the judges, cut only from the real clips and photos below, with captions** |
 | 01-mercury-dashboard-sensor-test | Cup over the sensor bay, Mercury dashboard readings |
 | 02-laptop-receiving-data | Laptop receiving data next to the plane |
 | 03, 04 | Dolphin powered up with all systems on |

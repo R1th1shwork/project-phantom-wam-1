@@ -108,6 +108,13 @@ Our earlier prototype is rebuilt and ready to tinker with again. About a quarter
 
 People outside our own heads have tried our working core. Atheeq said the plane is a bit heavy. My dad and a mentor said all the systems work and show data, but the wiring could come loose during flight. Full details are in the table above. Our answer to the wiring problem is a PCB, which is now in a load test on the computer.
 
+### Sat 19 Dec: final submission day
+- Added the video of our **first flight with our sensor payload** (PM2.5, gas, MPU-6050, GPS, DHT, BME680) on the borrowed plane.
+- Added our software in `phantom_software/`: a rebuilt Mercury ground station with alerts (runs on sample data for now), an offline AI detector (pre-trained, finds boats and people, not oil), and the Phantom V-1 flight controller firmware (control math tested on a PC, not compiled yet).
+- Built a **tail-sitter VTOL version of WAM-1 in Gazebo** (`vtol_sim/`). It takes off, flies a mission and lands on its tail **in simulation only**. The pitch-up back to hover is still rough and needs tuning.
+- Wrote [JUDGES.md](JUDGES.md), with a clear list of what is real and what is simulated.
+- WAM-1 itself is still being printed and has not flown.
+
 ---
 
 ## 💡 What we have learned so far

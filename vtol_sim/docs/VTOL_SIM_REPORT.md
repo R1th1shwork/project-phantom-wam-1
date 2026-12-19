@@ -27,7 +27,7 @@ X-tail.
 
 ## 2. From v38 CAD to Gazebo
 
-`tools/build_meshes.py` reads the v38 STL exports in `assembly_v36/` and
+`tools/build_meshes.py` reads the v38 STL exports in `assembly_v36/` (our private CAD repo) and
 `parts/Flaperon*.stl`, and writes 14 STL meshes in
 `gazebo/models/wam1_vtol/meshes/` (about 4.8 MB total, decimated with quadric
 decimation to 24–28k faces per big part):
@@ -114,7 +114,7 @@ RK4 check, so the two runners can be compared directly.
 
 Lift acts perpendicular to the airflow in the body x-z plane, drag opposite to
 velocity, with a smooth stall roll-off above alpha = 0.14 rad and a flat-plate
-drag rise past stall. Values come from `WAM1_Simulation_Report/` (build C).
+drag rise past stall. Values come from our WAM-1 simulation report (build C, private CAD repo).
 
 ### X-tail and flaperons
 

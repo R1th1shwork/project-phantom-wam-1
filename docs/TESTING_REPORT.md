@@ -44,6 +44,8 @@ We did not have our own plane yet, but we wanted to know if our system works in 
   <br><em>The borrowed Ranger at the field, our sensor box on top of the wing, and our wiring inside the bay.</em>
 </p>
 
+▶️ **Flight video:** [our first flight with the sensor payload on board](../assets/videos/12-first-flight-sensor-payload.mp4) (18 s, take-off and climb-out). The payload on that flight: PM2.5 sensor, gas sensor, MPU-6050 motion sensor, GPS, DHT and BME680.
+
 ### Flights 1 and 2: data on an SD card
 From our earlier flight log ([Projectphantom](https://github.com/R1th1shwork/Projectphantom#-real-world-flight-validation-logs-the-ranger-test-bed)):
 

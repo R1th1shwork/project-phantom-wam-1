@@ -15,7 +15,7 @@ with `ApplyLinkWrench` (see `../tools/gz_run.py`).
 | `worlds/wam1_coast.sdf` | Coast test world: sand land (y < 38 m), sea band (y > 38 m), take-off pad at (0, 0), marker posts, two boats, sun and fill lights. The aircraft spawns at `0 0 0.575 0 -1.5708 0` (nose-up, standing on its tail) |
 | `models/wam1_vtol/model.sdf` | Aircraft: mass 1.55 kg, inertia, **11 links** (`base_link` + 10 moving/visual links), **10 revolute joints**, meshes, collisions, two cameras |
 | `models/wam1_vtol/model.config` | Model metadata (v2, tail-sitter) |
-| `models/wam1_vtol/meshes/` | 14 STL meshes built from `assembly_v36/` v38/v36 parts, `parts/Flaperon*.stl`, plus the kit parts (gimbal, rotor, tail legs). Moving parts are cut at the real hinge line |
+| `models/wam1_vtol/meshes/` | 14 STL meshes built from `assembly_v36/` (private CAD repo) v38/v36 parts, `parts/Flaperon*.stl`, plus the kit parts (gimbal, rotor, tail legs). Moving parts are cut at the real hinge line |
 | `models/wam1_vtol/meshes/mesh_report.json` | Source files, triangle counts, bounding boxes, hinge points and hinge axes |
 | `pixi.toml` | Conda-forge environment used (gz-sim 10, gz-transport-python, gz-msgs-python, numpy, pillow, ffmpeg) |
 
@@ -63,7 +63,7 @@ TRANSITION / CRUISE / TRANSITION_BACK; `hover_camera` (side view, 800x450,
 python ../tools/build_meshes.py
 ```
 
-Reads the v38 parts in `assembly_v36/` (repo root) and `parts/Flaperon*.stl`
+Reads the v38 parts in `assembly_v36/` (in our private CAD repo, not in this public repo) and `parts/Flaperon*.stl`
 and writes the 14 STL files. Moving parts (`flap_ur`, `flap_ul`, `flap_ll`,
 `flap_lr`, `aileron_l`, `aileron_r`) are written in their hinge frame: mesh
 origin = hinge point, +X = hinge axis. The fixed kit parts (`gimbal_base`,

@@ -1,8 +1,8 @@
 # WAM-1 VTOL-CR — proof of run and media index
 
 Everything below was run on this machine on 19 Dec 2026. Commands are shown
-with the outputs that were actually printed. Nothing in the existing repo was
-modified; this whole `vtol_sim/` folder is new.
+with the outputs that were actually printed. The meshes were built from our WAM-1
+CAD, which is kept in our private CAD repo.
 
 ## 1. Tools and environment
 
@@ -12,7 +12,7 @@ modified; this whole `vtol_sim/` folder is new.
 | gz-transport / gz-msgs Python | 15.2.1 / 12.1.0, inside the same pixi env (`gazebo/pixi.toml`) |
 | Python (tools, plots, video, AI) | Python 3.14, numpy, pillow, matplotlib, imageio-ffmpeg, onnxruntime |
 | World | `gazebo/worlds/wam1_coast.sdf`, world name `wam1_coast`, 250 Hz physics |
-| Model | `gazebo/models/wam1_vtol/model.sdf`, 11 links, 10 revolute joints, meshes rebuilt from `assembly_v36/` v38 STLs |
+| Model | `gazebo/models/wam1_vtol/model.sdf`, 11 links, 10 revolute joints, meshes rebuilt from our private CAD repo's v38 STLs |
 | Cameras | `chase_camera` (rear quarter) and `hover_camera` (side), 800x450, 10 Hz, OGRE2 headless |
 
 ## 2. Meshes and model

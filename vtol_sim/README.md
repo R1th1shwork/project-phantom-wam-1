@@ -14,7 +14,7 @@ Project Phantom · added 19 Dec 2026.
 |---|---|
 | 🎯 **Goal** | Show a tail-sitting WAM-1 v38: vertical take-off and landing on its X-tail, with a coaxial rotor pair at the **back**, on a moving 2-axis gimbal, and real moving control surfaces |
 | 🧊 **Simulator** | **Gazebo Sim 10.7.0 (Jetty)**, headless, world `wam1_coast` (sand beach, sea band, take-off pad, markers, two boats) |
-| ✈️ **Aircraft** | WAM-1 **v38** meshes (from `assembly_v36/` STL exports + `parts/Flaperon*.stl`) + simulation-only tail-sit kit (rear gimbal, two rotors, tail pegs). 1.55 kg, CG 0.565 m above the pad when standing |
+| ✈️ **Aircraft** | WAM-1 **v38** meshes (STL exports from our WAM-1 CAD, which is kept in our private CAD repo) + simulation-only tail-sit kit (rear gimbal, two rotors, tail pegs). 1.55 kg, CG 0.565 m above the pad when standing |
 | ⚙️ **Physics** | Gazebo: rigid body, gravity, ground contact at 250 Hz (4 ms step). Wing + X-tail aero, rear coaxial thrust, surface forces: Python controller at ~50 Hz through `ApplyLinkWrench` on `base_link` |
 | 🔧 **Moving parts** | **10 real revolute joints** with independent meshes: 4 X-tail flaps, 2 wing flaperons, gimbal yaw + tilt, upper + lower rotor (2 rotors spin visually only) |
 | 🧮 **Controller** | `tools/wam1_vtol.py`, same code used in a stand-alone 6-DOF RK4 check (`tools/sim_local.py`) |
@@ -91,8 +91,8 @@ In the flight-profile plot the LR X-tail flap hinge (orange) shows a sharp spike
 
 | Item | Value | Where it comes from |
 |---|---|---|
-| Airframe geometry | WAM-1 v38 STL parts | `assembly_v36/` (repo root), v38 FreeCAD assembly |
-| Fuse mass | 1.29 kg (build C) | `WAM1_Simulation_Report/` (13 Dec 2026) |
+| Airframe geometry | WAM-1 v38 STL parts | Our v38 FreeCAD assembly (private CAD repo, not in this public repo) |
+| Fuse mass | 1.29 kg (build C) | Our WAM-1 simulation report, 13 Dec 2026 (private CAD repo) |
 | CG height standing | 0.565 m above the pad (4 pegs at body x = −0.565 m) | geometry |
 | Wing | S = 0.1346 m², b = 0.994 m, MAC 0.1451 m, CL0 0.32, CLa 5.44, CD0 0.04, k 0.049, CLmax 1.25 | same report |
 | X-tail | 4 fins with 4 hinged flaps, S_h = S_v = 0.0282 m², CLa_t 3.2 | derived from v34/v36 fin geometry |

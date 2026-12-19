@@ -23,7 +23,7 @@ Team: Rithish Dharanidharan (leader) · Atheeq Ahmmed
 | **AI detector** | 🟡 **Runs for real, on sample photos**. A pre-trained YOLOv8n model finds boats and people. It does **not** detect oil sheen or gas. We have not trained our own model | Sample coast photos, not our own flight footage | [phantom_software/ai_detection](phantom_software/ai_detection) · [proof](phantom_software/PROOF.md) |
 | **Phantom V-1 flight controller firmware** (Teensy 4.1, C++) | 🟡 **Written, not compiled, not on a board**. The control math (PID, mixer, failsafe) was tested on a PC with a Python copy | PC simulation | [phantom_software/phantom_v1_fc](phantom_software/phantom_v1_fc) |
 | Phantom V-1 flight controller board | 🟡 **Designed in KiCad, not made** (budget) | Design files and renders | [Testing report, Part 5](docs/TESTING_REPORT.md) |
-| **WAM-1 VTOL (tail-sitter)** | 🔵 **Simulation only**. Nothing built. No wind, no prop wash | Gazebo Sim, with our real WAM-1 meshes | [vtol_sim/](vtol_sim/README.md) · [sim video](vtol_sim/media/videos/wam1_vtol_gazebo_flight.mp4) |
+| **WAM-1 VTOL (tail-sitter)** | 🔵 **Simulation only**. Nothing built. No wind, no prop wash. Rotor sizes and kit mass are guesses, and the pitch-up back to hover still needs tuning | Gazebo Sim, with our real WAM-1 meshes | [vtol_sim/](vtol_sim/README.md) · [sim video](vtol_sim/media/videos/wam1_vtol_gazebo_flight.mp4) |
 | Business numbers (cost, ROI) | 🔵 **Projections**, not tested | Our pitch decks | [README](README.md#-business-vision-team-projections-not-tested-results) |
 
 ## 2. Hardware proof (photos and videos)

@@ -1,7 +1,8 @@
 """Stand-alone 6-DOF check of the WAM-1 VTOL-CR controller (no Gazebo needed).
 
 The same model and controller in wam1_vtol.py are used by the Gazebo runner.
-Physics: RK4 at 400 Hz; controller at 100 Hz.
+Physics: RK4 at 400 Hz; controller at 100 Hz.  The aircraft starts on its tail
+(nose up, 90 deg pitch) on the X-tail landing pegs, 0.565 m CG height.
 
 Run from the repo root:
     python vtol_sim/tools/sim_local.py [--out vtol_sim/media/local_run.csv]
@@ -20,10 +21,9 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
-from wam1_vtol import (Controller, Params, quat_mul, quat_to_R, total_wrench)  # noqa: E402
+from wam1_vtol import (Controller, Params, euler_to_quat, quat_mul, quat_to_R, total_wrench)  # noqa: E402
 
-Z_GROUND = 0.070       # base_link height when the belly rests on the ground
-Z_SPAWN = 0.12
+Z_REST = Params().z_rest
 
 
 def deriv(state, ctrl, P):
@@ -32,7 +32,6 @@ def deriv(state, ctrl, P):
     v_b = R.T @ v
     F_b, M_b, _ = total_wrench(v_b, w, ctrl, P)
     F_w = R @ F_b
-    M_w = R @ M_b
     a = F_w / P.mass + np.array([0.0, 0.0, -P.g])
     I = np.diag([P.Ixx, P.Iyy, P.Izz])
     wdot = np.linalg.solve(I, M_b - np.cross(w, I @ w))
@@ -63,10 +62,10 @@ def rk4(state, ctrl, P, h):
 
 def run(out_csv=None, t_max=110.0, verbose=True):
     P = Params()
-    c = Controller(P, z_ground=Z_GROUND)
-    p = np.array([0.0, 0.0, Z_SPAWN])
+    c = Controller(P)
+    p = np.array([0.0, 0.0, Z_REST])
     v = np.zeros(3)
-    q = np.array([1.0, 0.0, 0.0, 0.0])
+    q = euler_to_quat(0.0, math.pi / 2.0, 0.0)     # nose up: standing on its tail
     w = np.zeros(3)
     state = [p, v, q, w]
     dt_ctrl = 0.01
@@ -75,7 +74,6 @@ def run(out_csv=None, t_max=110.0, verbose=True):
     rows = []
     t = 0.0
     ctrl, tele = c.step(dt_ctrl, p, v, q, w)  # first call sets time base
-    # small reset so IDLE starts at t=0
     c.t_phase = 0.0
     next_log = 0.0
     min_z = 99.0
@@ -88,21 +86,26 @@ def run(out_csv=None, t_max=110.0, verbose=True):
         t += dt_ctrl
         for _ in range(n_sub):
             state = rk4(state, ctrl, P, dt_phys)
-            # simple ground contact: stop at belly
-            if state[0][2] < Z_GROUND:
-                state[0][2] = Z_GROUND
+            # simple ground contact: X-tail landing pegs hold the tail-sit
+            if state[0][2] < Z_REST and quat_to_R(state[2])[2, 0] > 0.8:
+                state[0][2] = Z_REST
                 if state[1][2] < 0:
                     state[1][2] = 0.0
-                state[1][0] *= 0.85
-                state[1][1] *= 0.85
-                state[3] *= 0.85
+                grounded = tele["phase"] in ("IDLE", "LANDED", "DONE")
+                if grounded:
+                    state[1][:] *= 0.8
+                    state[3][:] *= 0.7
+                    state[2] = euler_to_quat(0.0, math.pi / 2.0, 0.0)
+                else:
+                    state[1][0] *= 0.95
+                    state[1][1] *= 0.95
+                    state[3] *= 0.95
         p, v, q, w = state
         min_z = min(min_z, float(p[2]))
         V = float(np.linalg.norm(v))
         max_speed = max(max_speed, V)
         if t >= next_log:
             next_log += 0.05
-            R = quat_to_R(q)
             g = lambda k, d=0.0: tele.get(k, d)
             rows.append({
                 "t": round(t, 3), "phase": tele["phase"],
@@ -111,10 +114,11 @@ def run(out_csv=None, t_max=110.0, verbose=True):
                 "roll_deg": g("roll_deg"), "pitch_deg": g("pitch_deg"),
                 "yaw_deg": g("yaw_deg"),
                 "alpha_deg": g("alpha_deg"), "beta_deg": g("beta_deg"),
-                "tilt_deg": g("tilt_deg"), "vector_deg": g("vector_deg"),
+                "tilt_deg": g("tilt_deg"), "gp_deg": g("gp_deg"), "gy_deg": g("gy_deg"),
                 "T_total": g("T_total"), "T_pusher": g("T_pusher"),
-                "u_top": g("u_top"), "u_bot": g("u_bot"), "u_p": g("u_p"),
+                "u_top": g("u_top"), "u_bot": g("u_bot"),
                 "de_deg": g("de_deg"), "da_deg": g("da_deg"), "dr_deg": g("dr_deg"),
+                "du_deg": g("du_deg"), "dl_deg": g("dl_deg"),
                 "tw": g("tw"), "chi": g("chi"),
                 "x_des": float(c.wp[c.wp_i][0]) if tele["phase"] == "CRUISE" else float("nan"),
                 "y_des": float(c.wp[c.wp_i][1]) if tele["phase"] == "CRUISE" else float("nan"),
@@ -131,18 +135,18 @@ def run(out_csv=None, t_max=110.0, verbose=True):
             if not phases or phases[-1][0] != r["phase"]:
                 phases.append((r["phase"], r["t"]))
         print("phase timeline:", " -> ".join(f"{n}@{t:.1f}s" for n, t in phases))
-        hover = [r for r in rows if r["phase"] == "DESCENT"]
         cruise = [r for r in rows if r["phase"] == "CRUISE"]
         if cruise:
             print(f"cruise: mean V {np.mean([r['V'] for r in cruise]):.2f} m/s, "
                   f"alt {min(r['z'] for r in cruise):.1f}..{max(r['z'] for r in cruise):.1f} m, "
                   f"max |roll| {max(abs(r['roll_deg']) for r in cruise):.1f} deg, "
                   f"mean |pitch| {np.mean([abs(r['pitch_deg']) for r in cruise]):.1f} deg, "
-                  f"mean T pusher {np.mean([r['T_pusher'] for r in cruise]):.2f} N, "
-                  f"mean T rotor {np.mean([r['T_total'] for r in cruise]):.2f} N")
-        if hover:
-            print(f"descent: max |vz| {max(abs(r['vz']) for r in hover):.2f} m/s, "
-                  f"final z {rows[-1]['z']:.3f} m, final xy ({rows[-1]['x']:.2f}, {rows[-1]['y']:.2f})")
+                  f"mean T {np.mean([r['T_total'] for r in cruise]):.2f} N, "
+                  f"max |de| {max(abs(r['de_deg']) for r in cruise):.1f} deg, "
+                  f"max |da| {max(abs(r['da_deg']) for r in cruise):.1f} deg")
+        if rows:
+            print(f"final: x {rows[-1]['x']:.2f} y {rows[-1]['y']:.2f} z {rows[-1]['z']:.3f} m, "
+                  f"xy distance to pad {math.hypot(rows[-1]['x'], rows[-1]['y']):.2f} m")
 
     if out_csv:
         os.makedirs(os.path.dirname(os.path.abspath(out_csv)), exist_ok=True)

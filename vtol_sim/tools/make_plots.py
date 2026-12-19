@@ -1,13 +1,12 @@
-"""Telemetry plots from a WAM-1 VTOL-CR run CSV (local or Gazebo).
+"""Telemetry plots from a WAM-1 VTOL-CR (v2 tail-sitter) run CSV.
 
     python vtol_sim/tools/make_plots.py --csv vtol_sim/media/gz_run.csv \
-        --out-dir vtol_sim/media/photos --tag gz
+        --out-dir vtol_sim/media/photos --tag gazebo
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import math
 import os
 
 import matplotlib
@@ -21,6 +20,9 @@ PHASE_COLORS = {
     "TRANSITION_BACK": "#8e24aa", "HOVER_RETURN": "#fb8c00",
     "DESCENT": "#f4511e", "LANDED": "#6d4c41", "DONE": "#212121",
 }
+
+# planned course: pad -> waypoints -> pad (same list as wam1_vtol.WAYPOINTS)
+WPS = [(0, 0), (75, 0), (120, 0), (160, 40), (125, 85), (45, 85), (30, 60), (0, 8), (0, 0)]
 
 
 def load(csv_path):
@@ -54,7 +56,7 @@ def flight_profile(c, out_png, tag):
     t = c["t"]
     spans = phase_spans(t, c["phase"])
     fig, axs = plt.subplots(3, 2, figsize=(13, 9.0), sharex=True)
-    fig.suptitle(f"WAM-1 VTOL-CR flight profile ({tag} run) - Gazebo Sim 10.7, 6-DOF",
+    fig.suptitle(f"WAM-1 VTOL-CR tail-sitter flight profile ({tag} run) - Gazebo Sim 10.7, 6-DOF",
                  fontsize=14, fontweight="bold")
 
     ax = axs[0, 0]
@@ -68,20 +70,30 @@ def flight_profile(c, out_png, tag):
 
     ax = axs[0, 1]
     shade(ax, spans)
-    ax.plot(t, c["tilt_deg"], color="#2e7d32", lw=1.6, label="rotor tilt (deg, 90 = up)")
-    ax.plot(t, c["vector_deg"], color="#ad1457", lw=1.0, label="side vector (deg)")
+    ax.plot(t, c["tilt_deg"], color="#2e7d32", lw=1.8,
+            label="body tilt (deg, 0 = on tail, 90 = level)")
     ax.set_ylabel("deg")
-    ax.set_title("Coaxial rotor vectoring")
+    ax.set_ylim(-5, 100)
     ax.grid(alpha=0.3)
-    ax.legend(loc="upper right", fontsize=8)
+    ax2 = ax.twinx()
+    ax2.plot(t, c["gp_deg"], color="#ad1457", lw=1.1, label="gimbal pitch (deg)")
+    ax2.plot(t, c["gy_deg"], color="#6a1b9a", lw=1.1, label="gimbal yaw (deg)")
+    ax2.set_ylabel("gimbal deg")
+    ax2.set_ylim(-27, 27)
+    h1, l1 = ax.get_legend_handles_labels()
+    h2, l2 = ax2.get_legend_handles_labels()
+    ax.legend(h1 + h2, l1 + l2, loc="center right", fontsize=7.5)
+    ax.set_title("Pitch-over and rear gimbal vectoring")
 
     ax = axs[1, 0]
     shade(ax, spans)
-    ax.plot(t, c["T_total"], color="#c62828", lw=1.6, label="coaxial rotor thrust (N)")
-    ax.plot(t, c["T_pusher"], color="#0277bd", lw=1.4, label="pusher thrust (N)")
+    ax.plot(t, c["T_total"], color="#c62828", lw=1.6, label="rear coaxial thrust (N, delivered)")
+    if "T_top" in c:
+        ax.plot(t, c["T_top"], color="#ef6c00", lw=0.9, alpha=0.8, label="upper rotor (N)")
+        ax.plot(t, c["T_bot"], color="#5d4037", lw=0.9, alpha=0.8, label="lower rotor (N)")
     ax.axhline(1.55 * 9.81, color="k", ls="--", lw=0.8, label="weight 15.2 N")
     ax.set_ylabel("N")
-    ax.set_title("Propulsion forces")
+    ax.set_title("Propulsion forces (rear coaxial pair)")
     ax.grid(alpha=0.3)
     ax.legend(loc="upper right", fontsize=8)
 
@@ -96,12 +108,17 @@ def flight_profile(c, out_png, tag):
 
     ax = axs[2, 0]
     shade(ax, spans)
-    ax.plot(t, c["de_deg"], lw=1.2, label="elevator de (deg)")
-    ax.plot(t, c["da_deg"], lw=1.2, label="aileron da (deg)")
-    ax.plot(t, c["dr_deg"], lw=1.2, label="rudder dr (deg)")
+    ax.plot(t, c["du_deg"], lw=1.3, label="X-tail flap UR hinge (deg)")
+    ax.plot(t, c["dl_deg"], lw=1.3, label="X-tail flap LR hinge (deg)")
+    ax.plot(t, c["da_deg"], lw=1.3, label="flaperon command da (deg, + = left TE down)")
+    # hinge sum at the de, dr command limits (2 x 0.45 rad = 51.57 deg)
+    lim = 2.0 * 0.45 * 180.0 / np.pi
+    ax.axhline(lim, color="0.45", ls=":", lw=0.9)
+    ax.axhline(-lim, color="0.45", ls=":", lw=0.9,
+               label=f"LR hinge at de = dr = +-25.8 deg (+-{lim:.1f} deg)")
     ax.set_xlabel("time (s)")
     ax.set_ylabel("deg")
-    ax.set_title("X-tail and flaperon deflection")
+    ax.set_title("Moving control surfaces (hinge angles)")
     ax.grid(alpha=0.3)
     ax.legend(loc="upper right", fontsize=8)
 
@@ -109,7 +126,7 @@ def flight_profile(c, out_png, tag):
     shade(ax, spans)
     ax.plot(t, c["vz"], color="#4e342e", lw=1.3, label="vertical speed vz (m/s)")
     alpha = c["alpha_deg"].copy()
-    mask = (c["V"] < 6.0) | (np.abs(alpha) > 90.0)   # meaningless near hover
+    mask = (c["V"] < 6.0) | (np.abs(alpha) > 60.0) | (c["tilt_deg"] < 35.0)   # meaningless in the tail-sit
     alpha[mask] = np.nan
     ax.plot(t, alpha, color="#558b2f", lw=1.2, label="angle of attack (deg)")
     ax.set_xlabel("time (s)")
@@ -122,13 +139,6 @@ def flight_profile(c, out_png, tag):
         ax.tick_params(labelbottom=False)
     for ax in axs[1]:
         ax.tick_params(labelbottom=False)
-    # phase labels along the top
-    seen = []
-    for name, a, b in spans:
-        if name not in seen:
-            seen.append(name)
-    handles = [plt.Line2D([0], [0], color=PHASE_COLORS.get(n, "#ccc"), lw=6, label=n)
-               for n, _, _ in spans if True]
     uniq = {}
     for n, _, _ in spans:
         uniq.setdefault(n, plt.Line2D([0], [0], color=PHASE_COLORS.get(n, "#ccc"),
@@ -146,33 +156,30 @@ def trajectory(c, out_png, tag):
     spans = phase_spans(t, c["phase"])
     fig, (ax, ax2) = plt.subplots(1, 2, figsize=(13, 5.8),
                                   gridspec_kw={"width_ratios": [1.35, 1]})
-    fig.suptitle(f"WAM-1 VTOL-CR mission ({tag} run) - coast waypoint course and return",
+    fig.suptitle(f"WAM-1 VTOL-CR tail-sitter mission ({tag} run) - coast waypoint course and return",
                  fontsize=13, fontweight="bold")
     # land / sea (same bands as the Gazebo world)
     ax.set_facecolor("#e8d8b8")
-    ax.axhspan(38, 140, color="#9fd0e8", alpha=0.85, zorder=0)
+    ax.axhspan(38, 150, color="#9fd0e8", alpha=0.85, zorder=0)
     ax.axhline(38, color="#1565c0", lw=1.0)
-    ax.text(-100, 43, "sea (y > 38 m)", color="#0d47a1", fontsize=9, style="italic")
-    ax.text(-100, 33, "land / beach", color="#6d4c41", fontsize=9, style="italic")
+    ax.text(-25, 43, "sea (y > 38 m)", color="#0d47a1", fontsize=9, style="italic")
+    ax.text(-25, 30, "land / beach", color="#6d4c41", fontsize=9, style="italic")
     ax.add_patch(plt.Circle((0, 0), 0.85, color="#333333", zorder=2))
     ax.add_patch(plt.Circle((0, 0), 0.55, color="#f9a825", zorder=3))
-    # planned course
-    wps = [(0, 0), (75, 0), (120, 0), (158, 42), (122, 84), (45, 84), (4, 46), (0, 6), (0, 0)]
-    wx, wy = zip(*wps)
+    wx, wy = zip(*WPS)
     ax.plot(wx, wy, "--", color="#757575", lw=1.0, zorder=1, label="planned course")
     ax.plot(wx[1:-1], wy[1:-1], "+", color="#616161", ms=8, mew=1.4, zorder=4)
-    for i, (px_, py_) in enumerate(wps[1:-1], 1):
+    for i, (px_, py_) in enumerate(WPS[1:-1], 1):
         ax.annotate(f"WP{i}", (px_, py_), textcoords="offset points", xytext=(5, 5),
                     fontsize=8, color="#424242")
-    # flight path, colored by phase
     for name, a, b in spans:
         m = (t >= a) & (t <= b)
         if m.sum() < 2:
             continue
         ax.plot(c["x"][m], c["y"][m], color=PHASE_COLORS.get(name, "#888888"),
                 lw=2.2 if name == "CRUISE" else 1.7, zorder=5, label=name)
-    ax.set_xlim(-110, 180)
-    ax.set_ylim(-70, 130)
+    ax.set_xlim(-40, 190)
+    ax.set_ylim(-30, 115)
     ax.set_aspect("equal", adjustable="box")
     ax.set_xlabel("x east (m)")
     ax.set_ylabel("y north (m)")
@@ -183,8 +190,8 @@ def trajectory(c, out_png, tag):
                                          lw=3, label=name))
     ax.legend(list(uniq.values()), list(uniq.keys()), loc="lower right", fontsize=7.5,
               framealpha=0.92, ncol=2)
-    ax.annotate("pad (0, 0)", (0, 0), textcoords="offset points",
-                xytext=(8, -14), fontsize=8)
+    ax.annotate("pad (0, 0)\nvertical take-off and landing", (0, 0), textcoords="offset points",
+                xytext=(8, -22), fontsize=8)
 
     # side view
     shade(ax2, spans)

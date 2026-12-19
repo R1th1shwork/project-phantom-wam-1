@@ -1,14 +1,17 @@
-"""Gazebo Sim flight runner for the WAM-1 VTOL-CR.
+"""Gazebo Sim flight runner for the WAM-1 VTOL-CR (v2 tail-sitter).
 
 Starts the Gazebo world headless (unless --no-server), then closes the loop:
 
-    Gazebo rigid body / gravity / contact  (250 Hz, 4 ms step)
+    Gazebo rigid body / gravity / contact / joints  (250 Hz, 4 ms step)
         -> poses on /world/wam1_coast/dynamic_pose/info
         -> Controller (wam1_vtol.py, 100 Hz)
-        -> wing + X-tail aero, coaxial thrust vector, pusher, surfaces
+        -> wing + X-tail + flaperon aero, rear coaxial thrust vector
         -> applied wrench on base_link (/world/wam1_coast/wrench/persistent)
+        -> joint commands: 4 X-tail flaps + 2 ailerons + gimbal yaw/tilt
+           (position), 2 rotor spin rates (velocity, visual only)
 
-Also saves the chase-camera frames and a telemetry CSV.
+Also saves the camera frames (chase camera in flight, hover camera while
+the aircraft is on its tail) and a telemetry CSV.
 
 Run inside the Gazebo environment (pixi env with gz-sim and gz-transport):
     ./pixi.exe run python <repo>/vtol_sim/tools/gz_run.py --out ... --frames ...
@@ -31,33 +34,63 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 
 from wam1_vtol import (  # noqa: E402
-    Controller, Params, quat_conj, quat_mul, quat_to_R, total_wrench,
+    Controller, Params, flap_deflections, quat_conj, quat_mul, quat_to_R,
+    total_wrench,
 )
 
 WORLD_NAME = "wam1_coast"
 POSE_TOPIC = f"/world/{WORLD_NAME}/dynamic_pose/info"
-CAM_TOPIC = (f"/world/{WORLD_NAME}/model/wam1_vtol/link/base_link/"
-             "sensor/chase_camera/image")
+CAM_BASE = f"/world/{WORLD_NAME}/model/wam1_vtol/link/base_link/sensor"
+CHASE_TOPIC = f"{CAM_BASE}/chase_camera/image"
+HOVER_TOPIC = f"{CAM_BASE}/hover_camera/image"
 WRENCH_TOPIC = f"/world/{WORLD_NAME}/wrench/persistent"
 ENTITY_NAME = "wam1_vtol::base_link"
-Z_GROUND = 0.070
+JOINT_BASE = "/model/wam1_vtol/joint/j_"
+POS_JOINTS = ("flap_ur", "flap_ul", "flap_ll", "flap_lr",
+              "aileron_l", "aileron_r", "gimbal_yaw", "gimbal_tilt")
+VEL_JOINTS = ("rotor_up", "rotor_bot")
+# camera used in each flight phase: 0 = chase (in flight), 1 = hover (tail-sit)
+CAM_CHASE, CAM_HOVER = 0, 1
+PHASE_CAM = {
+    "IDLE": CAM_HOVER, "TAKEOFF": CAM_HOVER, "HOLD": CAM_HOVER,
+    "TRANSITION": CAM_CHASE, "CRUISE": CAM_CHASE, "TRANSITION_BACK": CAM_CHASE,
+    "HOVER_RETURN": CAM_HOVER, "DESCENT": CAM_HOVER,
+    "LANDED": CAM_HOVER, "DONE": CAM_HOVER,
+}
+
+
+def joint_commands(ctrl: dict) -> dict:
+    """Controller output -> the 8 joint angles and 2 rotor spin rates."""
+    de, dr, da = ctrl["de"], ctrl["dr"], ctrl["da"]
+    dp, dy = ctrl["dp"], ctrl["dy"]
+    fd = flap_deflections(de, dr)
+    u_top = float(ctrl.get("u_top", 0.0))
+    u_bot = float(ctrl.get("u_bot", 0.0))
+    return {
+        "flap_ur": fd["UR"], "flap_ul": fd["UL"], "flap_ll": fd["LL"], "flap_lr": fd["LR"],
+        "aileron_l": da, "aileron_r": -da,          # da > 0: left TE down, right TE up
+        "gimbal_yaw": dy, "gimbal_tilt": -dp,      # axis = Rz(dy) * Ry(-dp) * x
+        # visual spin (slowed so it reads at 10 frames/s), counter-rotating
+        "rotor_up": 2.0 * math.pi * (0.35 + 1.05 * u_top),
+        "rotor_bot": -2.0 * math.pi * (0.35 + 1.05 * u_bot),
+    }
 
 
 class Bridge:
-    """Latest pose and camera frame, filled by gz-transport callbacks."""
+    """Latest pose and camera frames, filled by gz-transport callbacks."""
 
     def __init__(self):
         self.lock = threading.Lock()
         self.pose = None          # (t_sim, p, q)
         self.pose_wall = 0.0
-        self.frame = None         # (t_sim, w, h, fmt, bytes)
-        self.frame_count = 0
+        self.frames = [None, None]   # chase, hover: (t_sim, w, h, fmt, bytes)
+        self.frame_count = [0, 0]
         self.pose_count = 0
 
     def on_pose(self, msg):
         t = msg.header.stamp.sec + msg.header.stamp.nsec * 1e-9
         for ps in msg.pose:
-            if ps.name == "wam1_vtol":
+            if ps.name in ("wam1_vtol", "wam1_vtol::base_link"):
                 p = np.array([ps.position.x, ps.position.y, ps.position.z])
                 q = np.array([ps.orientation.w, ps.orientation.x,
                               ps.orientation.y, ps.orientation.z])
@@ -66,12 +99,18 @@ class Bridge:
                     self.pose_wall = time.time()
                     self.pose_count += 1
 
-    def on_frame(self, msg):
+    def on_chase(self, msg):
+        self._on_frame(msg, CAM_CHASE)
+
+    def on_hover(self, msg):
+        self._on_frame(msg, CAM_HOVER)
+
+    def _on_frame(self, msg, idx):
         t = msg.header.stamp.sec + msg.header.stamp.nsec * 1e-9
         with self.lock:
-            self.frame = (t, int(msg.width), int(msg.height),
-                          int(msg.pixel_format_type), bytes(msg.data))
-            self.frame_count += 1
+            self.frames[idx] = (t, int(msg.width), int(msg.height),
+                                int(msg.pixel_format_type), bytes(msg.data))
+            self.frame_count[idx] += 1
 
 
 def quat_log(q):
@@ -96,10 +135,12 @@ def log_row(c, tele, t_ctrl, t_sim, p, v):
         "roll_deg": g("roll_deg"), "pitch_deg": g("pitch_deg"),
         "yaw_deg": g("yaw_deg"),
         "alpha_deg": g("alpha_deg"), "beta_deg": g("beta_deg"),
-        "tilt_deg": g("tilt_deg"), "vector_deg": g("vector_deg"),
-        "T_total": g("T_total"), "T_pusher": g("T_pusher"),
-        "u_top": g("u_top"), "u_bot": g("u_bot"), "u_p": g("u_p"),
-        "de_deg": g("de_deg"), "da_deg": g("da_deg"), "dr_deg": g("dr_deg"),
+        "tilt_deg": g("tilt_deg"), "gp_deg": g("gp_deg"), "gy_deg": g("gy_deg"),
+        "T_total": g("T_total"), "T_top": g("T_top"), "T_bot": g("T_bot"),
+        "T_pusher": g("T_pusher"),
+        "u_top": g("u_top"), "u_bot": g("u_bot"),
+        "de_deg": g("de_deg"), "dr_deg": g("dr_deg"), "da_deg": g("da_deg"),
+        "du_deg": g("du_deg"), "dl_deg": g("dl_deg"),
         "tw": g("tw"), "chi": g("chi"),
         "x_des": float(c.wp[c.wp_i][0]) if cruise else float("nan"),
         "y_des": float(c.wp[c.wp_i][1]) if cruise else float("nan"),
@@ -114,16 +155,16 @@ def main():
     ap.add_argument("--out", default=os.path.join(HERE, "..", "media", "gz_run.csv"))
     ap.add_argument("--frames", default=os.path.join(HERE, "..", "media", "frames"))
     ap.add_argument("--log", default=None)
-    ap.add_argument("--max-t", type=float, default=130.0)
+    ap.add_argument("--max-t", type=float, default=110.0)
     ap.add_argument("--after-done", type=float, default=2.0)
-    ap.add_argument("--wall-max", type=float, default=1800.0)
+    ap.add_argument("--wall-max", type=float, default=2400.0)
     ap.add_argument("--no-server", action="store_true")
     ap.add_argument("--keep-server", action="store_true")
     ap.add_argument("--no-frames", action="store_true")
     args = ap.parse_args()
 
     from gz.transport import Node
-    from gz.msgs import entity_pb2, entity_wrench_pb2, image_pb2, pose_v_pb2
+    from gz.msgs import double_pb2, entity_pb2, entity_wrench_pb2, image_pb2, pose_v_pb2
 
     world = os.path.abspath(args.world)
     models = os.path.abspath(args.models)
@@ -154,9 +195,15 @@ def main():
     bridge = Bridge()
     node = Node()
     ok1 = node.subscribe(pose_v_pb2.Pose_V, POSE_TOPIC, bridge.on_pose)
-    ok2 = node.subscribe(image_pb2.Image, CAM_TOPIC, bridge.on_frame)
+    ok2 = node.subscribe(image_pb2.Image, CHASE_TOPIC, bridge.on_chase)
+    ok3 = node.subscribe(image_pb2.Image, HOVER_TOPIC, bridge.on_hover)
     pub = node.advertise(WRENCH_TOPIC, entity_wrench_pb2.EntityWrench)
-    print(f"subscribe pose={ok1} camera={ok2}", flush=True)
+    pubs = {}
+    for j in POS_JOINTS:
+        pubs[j] = node.advertise(f"{JOINT_BASE}/{j}/cmd_pos", double_pb2.Double)
+    for j in VEL_JOINTS:
+        pubs[j] = node.advertise(f"{JOINT_BASE}/{j}/cmd_vel", double_pb2.Double)
+    print(f"subscribe pose={ok1} chase={ok2} hover={ok3}", flush=True)
 
     def send_wrench(w):
         msg = entity_wrench_pb2.EntityWrench()
@@ -170,6 +217,12 @@ def main():
         msg.wrench.torque.z = float(w[5])
         pub.publish(msg)
 
+    def send_joints(cmds):
+        for j, val in cmds.items():
+            m = double_pb2.Double()
+            m.data = float(val)
+            pubs[j].publish(m)
+
     # --- wait for the server (startup takes ~40 s: render engine init) ---
     t_wait = time.time()
     while time.time() - t_wait < 180.0:
@@ -181,50 +234,48 @@ def main():
     if bridge.pose is None:
         raise SystemExit("no pose received from Gazebo")
     print(f"connected: sim time {bridge.pose[0]:.2f} s, "
-          f"spawn z {bridge.pose[1][2]:.3f} m, camera frames {bridge.frame_count}",
+          f"spawn z {bridge.pose[1][2]:.3f} m, "
+          f"camera frames chase {bridge.frame_count[0]} hover {bridge.frame_count[1]}",
           flush=True)
 
     P = Params()
-    c = Controller(P, z_ground=Z_GROUND)
+    c = Controller(P)
     t_ctrl = 0.0
     t_zero = None
     applied = np.zeros(6)
     rows = []
     frames_meta = []
     frame_i = 0
-    last_frame_t = -1.0
+    last_frame_t = [-1.0, -1.0]
     t_prev = None
     p_prev = q_prev = None
     next_log = 0.0
     next_print = 0.0
     t_done = None
     t_wall0 = time.time()
-    last_pose_wall = time.time()
-    last_sim_t = None
-    min_z = 99.0
-    max_speed = 0.0
     frame_warned = False
 
-    def save_latest_frame(t_now):
-        nonlocal frame_i, last_frame_t, frame_warned
+    def save_latest_frame(t_now, cam_idx):
+        nonlocal frame_i, frame_warned
         if args.no_frames:
             return
         with bridge.lock:
-            fr = bridge.frame
+            fr = bridge.frames[cam_idx]
         if fr is None:
             return
         t_f, w, h, fmt, data = fr
-        if t_f <= last_frame_t or len(data) < w * h * 3 or fmt != 3:
-            if fr is not None and fmt != 3 and not frame_warned:
+        if t_f <= last_frame_t[cam_idx] or len(data) < w * h * 3 or fmt != 3:
+            if fmt != 3 and not frame_warned:
                 print(f"warning: camera pixel format {fmt}", flush=True)
                 frame_warned = True
             return
-        last_frame_t = t_f
+        last_frame_t[cam_idx] = t_f
         from PIL import Image
         fn = f"frame_{frame_i:05d}.jpg"
         img = Image.frombytes("RGB", (w, h), data[:w * h * 3])
         img.save(os.path.join(frames_dir, fn), quality=88)
-        frames_meta.append((frame_i, round(t_now, 3), round(t_f, 3), fn))
+        frames_meta.append((frame_i, round(t_now, 3), round(t_f, 3), fn,
+                            "chase" if cam_idx == CAM_CHASE else "hover"))
         frame_i += 1
 
     status = "timeout"
@@ -232,7 +283,6 @@ def main():
         while t_ctrl < args.max_t:
             with bridge.lock:
                 pose = bridge.pose
-                pc = bridge.pose_count
                 pose_wall = bridge.pose_wall
             if pose is None:
                 time.sleep(0.002)
@@ -256,7 +306,6 @@ def main():
             v = (p - p_prev) / dts
             omega = quat_log(quat_mul(quat_conj(q_prev), q)) / dts
             t_prev, p_prev, q_prev = t_sim, p.copy(), q.copy()
-            last_sim_t = t_sim
             if t_zero is None:
                 t_zero = t_sim
             t_ctrl = t_sim - t_zero
@@ -267,11 +316,12 @@ def main():
             W = np.concatenate([R @ F_b, R @ M_b])
             send_wrench(W - applied)
             applied = W
+            send_joints(joint_commands(ctrl))
 
             if t_ctrl >= next_log - 1e-9:
                 next_log += 0.05
                 rows.append(log_row(c, tele, t_ctrl, t_sim, p, v))
-            save_latest_frame(t_ctrl)
+            save_latest_frame(t_ctrl, PHASE_CAM.get(tele["phase"], CAM_CHASE))
             if tele["phase"] == "DONE":
                 if t_done is None:
                     t_done = t_ctrl
@@ -283,7 +333,7 @@ def main():
                 print(f"  t={t_ctrl:5.1f}s {tele['phase']:15s} x={p[0]:6.1f} "
                       f"y={p[1]:6.1f} z={p[2]:5.1f} V={float(np.linalg.norm(v)):4.1f} "
                       f"(wall {time.time()-t_wall0:5.0f}s)", flush=True)
-            if t_wall0 and time.time() - t_wall0 > args.wall_max:
+            if time.time() - t_wall0 > args.wall_max:
                 status = "wall timeout"
                 break
     finally:
@@ -291,7 +341,8 @@ def main():
         for _ in range(3):
             send_wrench(-applied)
             applied = np.zeros(6)
-            save_latest_frame(t_ctrl)
+            if rows:
+                save_latest_frame(t_ctrl, PHASE_CAM.get(c.phase, CAM_CHASE))
             time.sleep(0.05)
 
     wall = time.time() - t_wall0
@@ -305,7 +356,7 @@ def main():
         with open(os.path.join(frames_dir, "frames.csv"), "w", newline="",
                   encoding="utf-8") as f:
             wr = csv.writer(f)
-            wr.writerow(["idx", "t_ctrl", "t_sim", "file"])
+            wr.writerow(["idx", "t_ctrl", "t_sim", "file", "camera"])
             wr.writerows(frames_meta)
 
     if rows:
@@ -326,8 +377,9 @@ def main():
               f"alt {min(r['z'] for r in cruise):.1f}..{max(r['z'] for r in cruise):.1f} m, "
               f"max |roll| {max(abs(r['roll_deg']) for r in cruise):.1f} deg, "
               f"mean |pitch| {np.mean([abs(r['pitch_deg']) for r in cruise]):.1f} deg, "
-              f"mean T pusher {np.mean([r['T_pusher'] for r in cruise]):.2f} N, "
-              f"mean T rotor {np.mean([r['T_total'] for r in cruise]):.2f} N", flush=True)
+              f"mean T {np.mean([r['T_total'] for r in cruise]):.2f} N, "
+              f"max |de| {max(abs(r['de_deg']) for r in cruise):.1f} deg, "
+              f"max |da| {max(abs(r['da_deg']) for r in cruise):.1f} deg", flush=True)
     if rows:
         print(f"final: x {rows[-1]['x']:.2f} y {rows[-1]['y']:.2f} z {rows[-1]['z']:.3f} m, "
               f"xy distance to pad {math.hypot(rows[-1]['x'], rows[-1]['y']):.2f} m", flush=True)

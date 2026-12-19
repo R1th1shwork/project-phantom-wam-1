@@ -12,8 +12,8 @@ modified; this whole `vtol_sim/` folder is new.
 | gz-transport / gz-msgs Python | 15.2.1 / 12.1.0, inside the same pixi env (`gazebo/pixi.toml`) |
 | Python (tools, plots, video, AI) | Python 3.14, numpy, pillow, matplotlib, imageio-ffmpeg, onnxruntime |
 | World | `gazebo/worlds/wam1_coast.sdf`, world name `wam1_coast`, 250 Hz physics |
-| Model | `gazebo/models/wam1_vtol/model.sdf`, meshes rebuilt from `assembly_v36/` v38 STLs |
-| Camera | chase camera on the aircraft, 800x450, 10 Hz, OGRE2 headless |
+| Model | `gazebo/models/wam1_vtol/model.sdf`, 11 links, 10 revolute joints, meshes rebuilt from `assembly_v36/` v38 STLs |
+| Cameras | `chase_camera` (rear quarter) and `hover_camera` (side), 800x450, 10 Hz, OGRE2 headless |
 
 ## 2. Meshes and model
 
@@ -21,10 +21,12 @@ modified; this whole `vtol_sim/` folder is new.
 python vtol_sim/tools/build_meshes.py
 ```
 
-Produces 8 STL files in `gazebo/models/wam1_vtol/meshes/` (4.8 MB total) and
-`mesh_report.json`: faces out 28 000 (fuselage), 24 000 (wing), 16 000–24 000
-(tail), small VTOL kit parts 130 / 72 / 72 faces (mast, upper rotor, lower
-rotor). Bounding boxes confirm the frame conversion: nose at x = +0.276 m,
+Produces 14 STL files in `gazebo/models/wam1_vtol/meshes/` (4.8 MB total) and
+`mesh_report.json`: faces out 28 000 (fuselage), 24 000 (wing), 32 000 (tail),
+2 200 each (flap_ur/ul/ll/lr, aileron_l/r), kit parts 96 / 12 / 172 / 104 / 384
+(gimbal_base, gimbal_yaw, gimbal_tilt, rotor, tail_legs). `mesh_report.json`
+lists the hinge point and hinge axis of each moving surface in the model
+frame. Bounding boxes confirm the frame conversion: nose at x = +0.276 m,
 tail at x = -0.486 m, wing from y = -0.498 to +0.498 m.
 
 ## 3. Unit tests
@@ -34,123 +36,175 @@ python -m unittest discover -s vtol_sim/tests -v
 ```
 
 ```
-Ran 9 tests in 0.199s
+Ran 14 tests in 0.190s
 
 OK
 ```
 
 Covers quaternion/euler round trip, wing lift and drag vs angle of attack,
-aileron roll moment, rotor axis and side-vector signs, hover thrust = weight,
-coaxial differential yaw torque, pusher thrust vs airspeed, take-off thrust
-after idle, coaxial yaw command sign.
+flap mix (UR/UL/LL/LR) and hinge saturation, flaperon roll moment, gimbal
+thrust-vector axis and gimbal limits, hover thrust near weight, coaxial
+differential yaw torque, rear-pair thrust vs airspeed, take-off and landing
+phase sequence, controller step on the tail-sit state.
 
-## 4. Stand-alone 6-DOF check (no Gazebo)
+## 4. Joint probe in Gazebo
+
+`probe_joints.py` (temp folder, not in the repo) published a step target to
+each `/model/wam1_vtol/joint/<joint>/cmd_pos` topic and read the link poses
+back from `dynamic_pose/info`:
+
+| Joint | Command (rad) | Measured (rad) |
+|---|---|---|
+| `j_flap_ur`, `j_flap_ul`, `j_flap_ll`, `j_flap_lr` | +0.30 | +0.305 |
+| `j_aileron_l` / `j_aileron_r` | ±0.25 | +0.254 / −0.254 |
+| `j_gimbal_yaw` | +0.20 | +0.203 |
+| `j_gimbal_tilt` | +0.15 | +0.152 |
+| `j_rotor_up`, `j_rotor_bot` | velocity command | ±2.12 rad |
+
+The model stayed standing at z = 0.565 m on its pegs; the link poses of the
+joints that were not commanded reported no motion ("moved 0.0").
+
+## 5. Stand-alone 6-DOF check (no Gazebo)
 
 ```
 python vtol_sim/tools/sim_local.py --out vtol_sim/media/local_run.csv
 ```
 
 ```
-local 6-DOF run: 1890 rows, t_done=94.46000000001142, wall 34.6s
-max speed 20.06 m/s, min z 0.070 m, final phase DONE
-phase timeline: IDLE@0.0s -> TAKEOFF@1.0s -> HOLD@10.3s -> TRANSITION@12.3s -> CRUISE@20.2s -> TRANSITION_BACK@39.6s -> HOVER_RETURN@45.6s -> DESCENT@73.4s -> LANDED@92.5s
-cruise: mean V 16.46 m/s, alt 18.0..27.5 m, max |roll| 36.8 deg, mean |pitch| 9.3 deg, mean T pusher 1.40 N, mean T rotor 1.79 N
-descent: max |vz| 1.24 m/s, final z 0.070 m, final xy (-0.40, -0.38)
+local 6-DOF run: 1363 rows, t_done=68.14999999999796, wall 16.8s
+max speed 17.50 m/s, min z 0.565 m, final phase DONE
+phase timeline: IDLE@0.0s -> TAKEOFF@1.0s -> HOLD@11.4s -> TRANSITION@12.9s -> CRUISE@21.9s -> TRANSITION_BACK@43.0s -> HOVER_RETURN@50.5s -> DESCENT@51.6s -> LANDED@66.2s
+cruise: mean V 16.76 m/s, alt 20.1..26.6 m, max |roll| 31.7 deg, mean |pitch| 6.2 deg, mean T 1.59 N, max |de| 3.5 deg, max |da| 10.2 deg
+final: x -0.03 y -0.05 z 0.565 m, xy distance to pad 0.06 m
 csv: vtol_sim/media/local_run.csv
 RESULT: PASS
 ```
 
-## 5. Gazebo run
+A 9-variant sweep of the TRANSITION_BACK parameters in the local runner (temp
+script `sweep.py`, not in the repo) reaches LANDED / DONE for all 9 variants.
+
+## 6. Gazebo run
 
 ```
 cd vtol_sim/gazebo
 pixi run python ../tools/gz_run.py --out ../media/gz_run.csv --frames ../media/frames
 ```
 
-Raw console output of the run used for the video and plots:
+Raw console output of the run used for the video and plots
+(`media/gz_run_stdout.log`):
 
 ```
-started gz sim pid 10852; log ...\vtol_sim\media\gz_server.log
-subscribe pose=True camera=True
-connected: sim time 0.53 s, spawn z 0.069 m, camera frames 4
-  t= 10.0s TAKEOFF         x=   0.8 y=  -0.0 z= 16.9 V= 1.5 (wall    10s)
-  t= 20.0s TRANSITION      x=  50.6 y=  -0.0 z= 18.0 V=13.8 (wall    32s)
-  t= 30.0s CRUISE          x= 155.8 y=  79.2 z= 25.9 V=16.9 (wall    72s)
-  t= 40.0s TRANSITION_BACK x=  23.2 y=  64.4 z= 27.5 V=17.4 (wall   139s)
-  t= 50.0s HOVER_RETURN    x= -69.3 y= -25.7 z= 23.0 V= 1.2 (wall   261s)
-  t= 60.0s HOVER_RETURN    x= -43.8 y=  -2.3 z= 22.4 V= 3.7 (wall   428s)
-  t= 70.0s HOVER_RETURN    x=  -9.8 y=  -0.5 z= 22.3 V= 3.4 (wall   591s)
-  t= 80.0s DESCENT         x=  -0.3 y=  -0.3 z= 14.4 V= 1.2 (wall   751s)
-  t= 90.0s DESCENT         x=  -0.3 y=  -0.3 z=  2.1 V= 1.2 (wall   942s)
-gazebo run: 1934 rows, 967 frames, t_done=94.66, final phase DONE, wall 1071.0s, status done
-max speed 20.05 m/s, min z 0.069 m
-phase timeline: IDLE@0.0s -> TAKEOFF@1.2s -> HOLD@10.5s -> TRANSITION@12.5s -> CRUISE@20.5s -> TRANSITION_BACK@39.9s -> HOVER_RETURN@45.9s -> DESCENT@73.5s -> LANDED@92.7s -> DONE@94.7s
-cruise: mean V 16.47 m/s, alt 18.0..27.5 m, max |roll| 36.8 deg, mean |pitch| 9.3 deg, mean T pusher 1.39 N, mean T rotor 1.81 N
-final: x -0.40 y -0.38 z 0.070 m, xy distance to pad 0.55 m
+started gz sim pid 24100; log ...\vtol_sim\media\gz_server.log
+subscribe pose=True chase=True hover=True
+connected: sim time 0.45 s, spawn z 0.565 m, camera frames chase 4 hover 4
+  t= 10.0s TAKEOFF         x=  -0.1 y=  -0.0 z= 17.8 V= 2.0 (wall    10s)
+  t= 20.0s TRANSITION      x=  40.6 y=  -0.0 z= 21.2 V=13.4 (wall    20s)
+  t= 30.0s CRUISE          x= 170.3 y=  59.5 z= 20.3 V=16.4 (wall    32s)
+  t= 40.0s CRUISE          x=  49.7 y=  94.0 z= 20.6 V=17.0 (wall    46s)
+  t= 50.0s TRANSITION_BACK x=  -2.5 y=   2.3 z= 28.9 V= 3.6 (wall    65s)
+  t= 60.0s DESCENT         x=  -0.1 y=  -0.1 z= 10.8 V= 2.0 (wall    94s)
+  t= 70.0s DONE            x=  -0.0 y=  -0.0 z=  0.6 V= 0.0 (wall   137s)
+gazebo run: 1404 rows, 705 frames, t_done=68.168, final phase DONE, wall 137.8s, status done
+max speed 17.49 m/s, min z 0.564 m
+phase timeline: IDLE@0.0s -> TAKEOFF@1.0s -> HOLD@11.4s -> TRANSITION@12.9s -> CRUISE@21.9s -> TRANSITION_BACK@43.1s -> HOVER_RETURN@50.5s -> DESCENT@51.6s -> LANDED@66.2s -> DONE@68.2s
+cruise: mean V 16.76 m/s, alt 20.1..26.6 m, max |roll| 31.5 deg, mean |pitch| 6.1 deg, mean T 1.56 N, max |de| 3.5 deg, max |da| 10.7 deg
+final: x -0.02 y -0.05 z 0.565 m, xy distance to pad 0.05 m
 csv: ...\vtol_sim\media\gz_run.csv
 RESULT: PASS
+EXIT=0
 ```
 
 Notes on the Gazebo log:
 - The world ran headless; the only render message is the harmless
   `Ogre2Camera::SetVisibilityMask: Mask bits c0000000 are set but will be ignored`.
-- Wall time was 1071 s for 94.7 s of flight (rendering 967 camera frames in
-  software is the slow part).
-- Two earlier runs are not the proof: the first had a slow controller clock
-  (see report section 7), the second was stopped by an old 600 s wall limit
-  during descent. The run above is the first complete, time-synced run.
-- The early `max speed 50.35 m/s` from the very first run was a per-tick pose
-  difference spike during ground release; the runner now reports the maximum
-  of the logged 20 Hz airspeed (20.05 m/s). No logged row is above 20.3 m/s.
+- Wall time was 137.8 s for 68.2 s of flight (rendering 705 camera frames from
+  two cameras in software is the slow part).
+- This run uses the corrected link poses (gimbal tilt and both rotors at the
+  tail) and the raised flap joint limit (±0.92 rad).
 
-### Gazebo telemetry summary (from `media/gz_run.csv`)
+### Gazebo telemetry summary (from `media/gz_run.csv`, 1404 rows at 20 Hz)
 
 ```
-timeline: IDLE@0.0(1.2s) -> TAKEOFF@1.2(9.2s) -> HOLD@10.5(2.0s) -> TRANSITION@12.5(8.0s)
-          -> CRUISE@20.5(19.4s) -> TRANSITION_BACK@39.9(6.0s) -> HOVER_RETURN@45.9(27.6s)
-          -> DESCENT@73.5(19.2s) -> LANDED@92.7(2.0s) -> DONE@94.7(2.0s)
-TAKEOFF          d= 9.2s z 0.1..17.4  vz 0.00..2.04  Tmax 22.7 N
-HOLD             d= 2.0s z 17.5..18.0 vz 0.00..0.97  Tmax 15.1 N
-TRANSITION       d= 7.9s z 17.9..18.0 Vmax 14.4    Tmax 18.6 N
-TRANSITION_BACK  d= 5.9s z 25.6..27.5 Vmax 20.1    Tmax  4.2 N  tilt 0.9..120.0  phi -25.0..-13.2
-HOVER_RETURN     d=27.6s z 22.0..26.1 Vmax 13.3    Tmax 16.7 N  |pitch|max 25.7  |roll|max 9.6
-DESCENT          d=19.2s z 0.1..22.0  vz -1.24..-0.08 Tmax 16.3 N
-LANDED           d= 2.0s z 0.1         motors off
-final: x -0.40 y -0.38 z 0.070 m  ->  0.55 m from pad centre
+IDLE             0.00 ..  0.96 s   z 0.56..0.56
+TAKEOFF          1.00 .. 11.30 s   z 0.57..19.66   vz 0.01..2.00   T 13.25..22.60 N
+HOLD            11.36 .. 12.81 s   z 19.70..20.03  T 13.82..15.02 N (top 6.91..7.51 / bot 6.91..7.51)
+TRANSITION      12.86 .. 21.82 s   V 0.02..16.23   z 19.62..25.80  T 5.23..15.39 N  tilt 0.01..78.25 deg
+CRUISE          21.86 .. 43.00 s   V 15.83..17.28  z 20.08..26.59  roll -31.52..0.00  pitch -3.00..11.71
+                                   T 0.78..1.99 N  de -0.91..3.46   da -10.74..7.87 deg
+TRANSITION_BACK 43.05 .. 50.46 s   V 3.03..17.49   z 21.09..30.39  T 0.34..14.97 N  tilt 3.05..86.76 deg
+                                   de -25.78..25.78  dr -25.78..25.78  dl -51.57..51.57  du -14.38..0.00  da -6.10..5.20
+HOVER_RETURN    50.50 .. 51.50 s   V 1.42..2.98    z 27.44..28.52  T 13.08..14.99 N
+DESCENT         51.55 .. 66.15 s   vz -1.99..-0.17  z 0.60..27.38   T 12.11..16.76 N
+LANDED          66.20 .. 68.15 s   x -0.03..-0.02  y -0.05..-0.05  z 0.56..0.59
+DONE            68.20 .. 70.15 s   motors off
+max |gimbal pitch| 13.4 deg, max |gimbal yaw| 7.1 deg
+final: x -0.02 y -0.05 z 0.565 m  ->  0.05 m from pad centre
 ```
 
-## 6. Plots, photos and video
+### Check of the ±51.6° flap spike at t ≈ 46 s
+
+CSV rows from `media/gz_run.csv` (columns `t`, `de_deg`, `dr_deg`, `da_deg`,
+`du_deg`, `dl_deg`):
+
+```
+46.16  de  25.78  dr  25.78  da -5.09  du 0.0  dl -51.57
+46.204 de -25.78  dr -25.78  da -4.69  du 0.0  dl  51.57
+46.256 de -25.78  dr -25.78  da -4.22  du 0.0  dl  51.57
+46.304 de   0.00  dr   0.00  da  0.00  du 0.0  dl  -0.00
+46.352 de  25.78  dr  25.78  da -3.30  du 0.0  dl -51.57
+46.404 de  25.78  dr  25.78  da -2.82  du 0.0  dl -51.57
+46.46  de -25.78  dr -25.78  da -2.30  du 0.0  dl  51.57
+46.5   de  25.78  dr  25.78  da -1.94  du 0.0  dl -51.57
+46.552 de  25.78  dr  25.78  da -1.55  du 0.0  dl -51.57
+46.604 de   0.00  dr   0.00  da  0.00  du 0.0  dl  -0.00
+```
+
+`dl = −de − dr`: at the ±0.45 rad (25.78°) command limit of `de` and `dr`,
+the LR hinge is at ∓51.57° = ∓0.90 rad, inside the ±0.92 rad joint limit.
+`da` (flaperons) max |10.74°| in the whole run. The sign flip between rows is
+controller chattering at the command limit; it is listed as a rough edge in
+the report.
+
+## 7. Plots, photos and video
 
 ```
 python vtol_sim/tools/make_plots.py --csv vtol_sim/media/gz_run.csv --out-dir vtol_sim/media/photos --tag gazebo
+python vtol_sim/tools/make_plots.py --csv vtol_sim/media/local_run.csv --out-dir vtol_sim/media/photos --tag local
 python vtol_sim/tools/make_video.py --frames vtol_sim/media/frames --csv vtol_sim/media/gz_run.csv \
     --video vtol_sim/media/videos/wam1_vtol_gazebo_flight.mp4 --photos vtol_sim/media/photos --fps 10
 ```
 
 Video file (checked with `imageio_ffmpeg.read_frames`): H.264, yuv420p,
-800x450, 10 fps, 96.7 s, 1.06 MB, 967 frames.
+800x450, 10 fps, 70.5 s, 0.94 MB, 705 frames. Frames come from two cameras:
+378 chase, 327 hover (`frames.csv`).
 
 | Media file | Size | What it is |
 |---|---|---|
-| `media/videos/wam1_vtol_gazebo_flight.mp4` | 1.06 MB | full flight, chase camera + telemetry overlay |
-| `media/videos/video_thumbnail.jpg` | 40 KB | last video frame (landed) |
-| `media/photos/01_takeoff_hover.jpg` | 48 KB | t = 2.64 s, coaxial take-off |
-| `media/photos/02_transition.jpg` | 48 KB | transition start |
-| `media/photos/03_cruise.jpg` | 46 KB | wing-borne cruise |
-| `media/photos/04_transition_back.jpg` | 47 KB | back-transition |
-| `media/photos/05_hover_return.jpg` | 41 KB | hover return |
-| `media/photos/06_descent.jpg` | 39 KB | vertical descent |
-| `media/photos/flight_profile_gazebo.png` | 237–241 KB | 6-panel telemetry plot |
-| `media/photos/mission_map_gazebo.png` | 112 KB | top-down track + altitude profile |
-| `media/gz_run.csv` | 780 KB | Gazebo telemetry, 1934 rows at 20 Hz |
-| `media/local_run.csv` | 708 KB | stand-alone check telemetry, 1890 rows at 20 Hz |
-| `media/frames/` | 19 MB, 967 JPEGs | raw camera frames (local only, not in the repo) |
-| `media/gz_server.log` | 6.5 KB | Gazebo server log of the proof run |
+| `media/videos/wam1_vtol_gazebo_flight.mp4` | 0.94 MB | full flight, two cameras + telemetry overlay |
+| `media/videos/video_thumbnail.jpg` | 52 KB | last video frame (landed) |
+| `media/photos/00_on_pad_tail_sit.jpg` | 59 KB | t = 0.46 s, on the pad, standing on the X-tail pegs |
+| `media/photos/01_coaxial_liftoff.jpg` | 52 KB | t = 2.04 s, coaxial lift-off |
+| `media/photos/02_tail_sit_hover.jpg` | 47 KB | t = 12.06 s, tail-sit hover |
+| `media/photos/03_pitch_over.jpg` | 52 KB | t = 13.86 s, pitch-over, rear gimbal + rotors |
+| `media/photos/04_cruise_wing_borne.jpg` | 55 KB | t = 32.45 s, wing-borne cruise, flaps + flaperons moving, rear prop |
+| `media/photos/05_pitch_up_gimbal.jpg` | 57 KB | t = 44.04 s, pitch-up, gimbal vectoring |
+| `media/photos/06_hover_return.jpg` | 53 KB | t = 50.94 s, tail-sit hover return |
+| `media/photos/07_vertical_descent.jpg` | 55 KB | t = 52.55 s, vertical descent |
+| `media/photos/08_landed_tail_pegs.jpg` | 55 KB | t = 67.14 s, landed on the tail pegs |
+| `media/photos/flight_profile_gazebo.png` | 260 KB | 6-panel telemetry plot |
+| `media/photos/mission_map_gazebo.png` | 115 KB | top-down track + altitude profile |
+| `media/photos/flight_profile_local.png`, `mission_map_local.png` | — | same plots for the stand-alone check |
+| `media/gz_run.csv` | 677 KB | Gazebo telemetry, 1404 rows at 20 Hz |
+| `media/local_run.csv` | 547 KB | stand-alone check telemetry, 1363 rows at 20 Hz |
+| `media/frames/` | 12 MB, 705 JPEGs | raw camera frames (local only, not in the repo) |
+| `media/gz_server.log` | 8 KB | Gazebo server log of the proof run |
 
-The photos were visually checked after generation (aircraft visible with the
-blue mast, orange upper rotor and grey lower rotor; overlay text readable).
+The photos and plots were viewed after generation: the aircraft stands on its
+tail pegs, the blue gimbal and the orange/grey rotor pair are at the tail
+cone, the flaps and flaperons are visible on the X-tail and wing, and the
+overlay text is readable.
 
-## 7. AI image detector (`vtol_sim/ai/`)
+## 8. AI image detector (`vtol_sim/ai/`)
 
 ```
 cd vtol_sim/ai
@@ -177,23 +231,25 @@ Ran 4 tests in 0.034s
 OK
 ```
 
-Earlier saved outputs are kept in `runs_coast/` (`coast_crop_annotated.jpg`,
-`coast_test_annotated.jpg`, `alerts.json`). Run times: about 0.3–0.5 s per
+Earlier saved outputs are kept in `runs_coast/`. Run times: about 0.3–0.5 s per
 image on CPU. The detector is pre-trained on COCO; it is not trained on WAM-1
 data and was not run on the Gazebo frames.
 
-## 8. What this proof does not show
+## 9. What this proof does not show
 
 - It does not show a real aircraft flying. No VTOL hardware exists; WAM-1 has
   not flown at all.
 - It does not validate the aero model against wind tunnel, VSPAERO or flight
   data. Mass, rotor thrust and gimbal are assumptions (see
-  `docs/VTOL_SIM_REPORT.md` section 2 and 8).
-- It does not show a clean back-transition: the aircraft overshoots the pad to
-  about (-70, -26) m and comes back in hover. It lands 0.55 m from pad centre,
-  but the maneuver needs tuning before anyone should copy it.
+  `docs/VTOL_SIM_REPORT.md` sections 2 and 9).
+- It does not show a Gazebo motor/propeller model: thrust is applied to
+  `base_link` by the Python runner; the rotors spin visually only.
+- It does not show a clean pitch-up: at t ≈ 46 s the flaps are saturated and
+  chatter between +51.6° and −51.6° on the LR hinge, and the aircraft climbs
+  about 9 m while it slows. It lands 0.05 m from the pad centre, but the
+  maneuver needs tuning.
 
-## 9. Reproduce from scratch
+## 10. Reproduce from scratch
 
 1. `python vtol_sim/tools/build_meshes.py` (needs trimesh, numpy, fast-simplification).
 2. `python -m unittest discover -s vtol_sim/tests -v`.

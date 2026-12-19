@@ -1,0 +1,18 @@
+started gz sim pid 24100; log C:\Users\rithi\Documents\WAM-1\vtol_sim\media\gz_server.log
+subscribe pose=True chase=True hover=True
+connected: sim time 0.45 s, spawn z 0.565 m, camera frames chase 4 hover 4
+  t= 10.0s TAKEOFF         x=  -0.1 y=  -0.0 z= 17.8 V= 2.0 (wall    10s)
+  t= 20.0s TRANSITION      x=  40.6 y=  -0.0 z= 21.2 V=13.4 (wall    20s)
+  t= 30.0s CRUISE          x= 170.3 y=  59.5 z= 20.3 V=16.4 (wall    32s)
+  t= 40.0s CRUISE          x=  49.7 y=  94.0 z= 20.6 V=17.0 (wall    46s)
+  t= 50.0s TRANSITION_BACK x=  -2.5 y=   2.3 z= 28.9 V= 3.6 (wall    65s)
+  t= 60.0s DESCENT         x=  -0.1 y=  -0.1 z= 10.8 V= 2.0 (wall    94s)
+  t= 70.0s DONE            x=  -0.0 y=  -0.0 z=  0.6 V= 0.0 (wall   137s)
+gazebo run: 1404 rows, 705 frames, t_done=68.168, final phase DONE, wall 137.8s, status done
+max speed 17.49 m/s, min z 0.564 m
+phase timeline: IDLE@0.0s -> TAKEOFF@1.0s -> HOLD@11.4s -> TRANSITION@12.9s -> CRUISE@21.9s -> TRANSITION_BACK@43.1s -> HOVER_RETURN@50.5s -> DESCENT@51.6s -> LANDED@66.2s -> DONE@68.2s
+cruise: mean V 16.76 m/s, alt 20.1..26.6 m, max |roll| 31.5 deg, mean |pitch| 6.1 deg, mean T 1.56 N, max |de| 3.5 deg, max |da| 10.7 deg
+final: x -0.02 y -0.05 z 0.565 m, xy distance to pad 0.05 m
+csv: C:\Users\rithi\Documents\WAM-1\vtol_sim\media\gz_run.csv
+RESULT: PASS
+EXIT=0

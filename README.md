@@ -172,6 +172,26 @@ We are teenagers in the UAE. We do not have a lab. We have a 3D printer, a lot o
 
 WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces), printed in PLA on a Creality K2 Plus. It is deliberately simple: analog FPV, no landing gear, no flaps, no carbon rods. It is the cheapest thing that can teach us whether the idea works.
 
+### WAM-1 full assembly (v38, work in progress)
+
+Our full WAM-1 assembly (v38, FreeCAD) is still a work in progress, so it lives in our private CAD repo for now. The **PCB is not included yet** because it is still in testing.
+
+**Parts we custom built for WAM-1:**
+
+| Part | What it is |
+|---|---|
+| X-tail fins (4) | Upper and lower, left and right, v36 |
+| Print-in-place flaps (4) | One per fin, no hinge to assemble |
+| Fin keys (4) | Lock each fin into the hub |
+| Tail hub | Holds all four fins ([cad/tail_hub](cad/tail_hub)) |
+| Rear motor pod | Pusher pod for the A2212 motor and 10-inch prop, with its X-mount |
+| Nose tip | Our own nose |
+| Fuselage front skin | Our own front skin |
+| Seam collar | Joins fuselage sections |
+| Hole plugs | Close the holes in the fuselage section |
+
+The printable fin, flap and hub files we have finished are in [cad/](cad/).
+
 ### Our software and flight stack
 
 | Layer | What we use |

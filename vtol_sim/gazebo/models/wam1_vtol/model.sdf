@@ -1,0 +1,461 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <!--
+    WAM-1 VTOL-CR (v2) Gazebo model: tail-sitting VTOL with a rear coaxial
+    thrust-vector unit.
+    Frame: Gazebo ENU (x forward, y left, z up), metres. Origin = CG.
+    Airframe: WAM-1 v38 parts (assembly_v36 meshes + parts/Flaperon*.stl).
+    The model stands on four landing pegs on the X-tail tips (body x = -0.565 m
+    from the CG), so the spawn pose in the world is nose-up on its tail.
+
+    Moving parts (all real revolute joints j_<name>, each with a mesh and a controller;
+    links flap_ur..flap_lr are the X-tail flaps, hinge axes from the STLs:
+      aileron_l, aileron_r                 flaperons (3 printed parts per side)
+      gimbal_yaw  (about z, at the pivot x = -0.480 m)
+      gimbal_tilt (about y, in the yaw link, carries the motor pod)
+      rotor_up, rotor_bot                  coaxial rotors; spin is visual only
+    The thruse-force physics (wing/tail aero, thrust, flap forces) is applied by
+    tools/gz_run.py on base_link through the ApplyLinkWrench system, using the
+    joint angles commanded here.
+  -->
+  <model name="wam1_vtol">
+    <static>false</static>
+
+    <!-- ==================== main body ==================== -->
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>1.55</mass>
+        <inertia>
+          <ixx>0.072</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.108</iyy>
+          <iyz>0</iyz>
+          <izz>0.180</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Collision: simple shapes for the ground contact -->
+      <collision name="fuselage_collision">
+        <pose>-0.082 0 -0.026 0 0 0</pose>
+        <geometry><box><size>0.716 0.076 0.093</size></box></geometry>
+        <surface>
+          <friction><ode><mu>0.5</mu><mu2>0.5</mu2></ode></friction>
+          <bounce><restitution_coefficient>0.0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="wing_collision">
+        <pose>-0.027 0 0.028 0 0 0</pose>
+        <geometry><box><size>0.170 0.997 0.051</size></box></geometry>
+      </collision>
+      <collision name="tail_collision">
+        <pose>-0.420 0 -0.012 0 0 0</pose>
+        <geometry><box><size>0.120 0.270 0.270</size></box></geometry>
+      </collision>
+      <!-- four landing pegs on the X-tail tips (lowest points: body x = -0.565) -->
+      <collision name="peg_collision_1">
+        <pose>-0.553 0.132 0.120 0 0 0</pose>
+        <geometry><sphere><radius>0.012</radius></sphere></geometry>
+        <surface>
+          <friction><ode><mu>0.6</mu><mu2>0.6</mu2></ode></friction>
+          <bounce><restitution_coefficient>0.0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="peg_collision_2">
+        <pose>-0.553 -0.132 0.120 0 0 0</pose>
+        <geometry><sphere><radius>0.012</radius></sphere></geometry>
+      </collision>
+      <collision name="peg_collision_3">
+        <pose>-0.553 0.132 -0.120 0 0 0</pose>
+        <geometry><sphere><radius>0.012</radius></sphere></geometry>
+      </collision>
+      <collision name="peg_collision_4">
+        <pose>-0.553 -0.132 -0.120 0 0 0</pose>
+        <geometry><sphere><radius>0.012</radius></sphere></geometry>
+      </collision>
+
+      <!-- Airframe visuals (v38) -->
+      <visual name="fuselage_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/fuselage.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.85 0.86 0.88 1</ambient>
+          <diffuse>0.92 0.93 0.95 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <visual name="wing_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/wing.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.85 0.86 0.88 1</ambient>
+          <diffuse>0.92 0.93 0.95 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <visual name="tail_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/tail.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.85 0.86 0.88 1</ambient>
+          <diffuse>0.92 0.93 0.95 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+
+      <!-- VTOL kit visuals fixed to the body (simulation only, not in v38) -->
+      <visual name="gimbal_base_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/gimbal_base.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.05 0.20 0.45 1</ambient>
+          <diffuse>0.08 0.32 0.72 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+        </material>
+      </visual>
+      <visual name="tail_legs_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/tail_legs.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.10 0.10 0.12 1</ambient>
+          <diffuse>0.20 0.20 0.23 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+
+      <!-- Rear-quarter camera for wing-borne flight (shows the rear rotors) -->
+      <sensor name="chase_camera" type="camera">
+        <pose>-0.85 1.75 0.55 0.0 0.2725 -1.0958</pose>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
+        <camera>
+          <horizontal_fov>1.15</horizontal_fov>
+          <image>
+            <width>800</width>
+            <height>450</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip><near>0.05</near><far>800</far></clip>
+        </camera>
+      </sensor>
+
+      <!-- Side camera for the tail-sit phases (upright when the body x is up) -->
+      <sensor name="hover_camera" type="camera">
+        <pose>0.55 2.0 -0.25 -1.5379 -0.1199 -1.8392</pose>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
+        <camera>
+          <horizontal_fov>1.15</horizontal_fov>
+          <image>
+            <width>800</width>
+            <height>450</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip><near>0.05</near><far>800</far></clip>
+        </camera>
+      </sensor>
+    </link>
+
+    <!-- ==================== X-tail flaps ==================== -->
+    <link name="flap_ur">
+      <pose>-0.445 -0.0658 0.0534 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/flap_ur.stl</uri></mesh></geometry>
+        <material><ambient>0.75 0.10 0.08 1</ambient><diffuse>0.90 0.16 0.12 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_flap_ur" type="revolute">
+      <parent>base_link</parent>
+      <child>flap_ur</child>
+      <axis>
+        <xyz>0 -0.7071 0.7071</xyz>
+        <limit><lower>-0.92</lower><upper>0.92</upper><effort>5</effort><velocity>8</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="flap_ul">
+      <pose>-0.445 0.0658 0.0534 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/flap_ul.stl</uri></mesh></geometry>
+        <material><ambient>0.75 0.10 0.08 1</ambient><diffuse>0.90 0.16 0.12 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_flap_ul" type="revolute">
+      <parent>base_link</parent>
+      <child>flap_ul</child>
+      <axis>
+        <xyz>0 0.7071 0.7071</xyz>
+        <limit><lower>-0.92</lower><upper>0.92</upper><effort>5</effort><velocity>8</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="flap_ll">
+      <pose>-0.445 0.0658 -0.0781 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/flap_ll.stl</uri></mesh></geometry>
+        <material><ambient>0.75 0.10 0.08 1</ambient><diffuse>0.90 0.16 0.12 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_flap_ll" type="revolute">
+      <parent>base_link</parent>
+      <child>flap_ll</child>
+      <axis>
+        <xyz>0 0.7071 -0.7071</xyz>
+        <limit><lower>-0.92</lower><upper>0.92</upper><effort>5</effort><velocity>8</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="flap_lr">
+      <pose>-0.445 -0.0658 -0.0781 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/flap_lr.stl</uri></mesh></geometry>
+        <material><ambient>0.75 0.10 0.08 1</ambient><diffuse>0.90 0.16 0.12 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_flap_lr" type="revolute">
+      <parent>base_link</parent>
+      <child>flap_lr</child>
+      <axis>
+        <xyz>0 -0.7071 -0.7071</xyz>
+        <limit><lower>-0.92</lower><upper>0.92</upper><effort>5</effort><velocity>8</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- ==================== wing flaperons (ailerons) ==================== -->
+    <link name="aileron_l">
+      <pose>-0.071 0.231 0.0254 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/aileron_l.stl</uri></mesh></geometry>
+        <material><ambient>0.10 0.35 0.14 1</ambient><diffuse>0.16 0.55 0.22 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_aileron_l" type="revolute">
+      <parent>base_link</parent>
+      <child>aileron_l</child>
+      <axis>
+        <xyz>0 -0.9992 -0.0399</xyz>
+        <limit><lower>-0.35</lower><upper>0.35</upper><effort>5</effort><velocity>8</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <link name="aileron_r">
+      <pose>-0.071 -0.231 0.0254 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/aileron_r.stl</uri></mesh></geometry>
+        <material><ambient>0.10 0.35 0.14 1</ambient><diffuse>0.16 0.55 0.22 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_aileron_r" type="revolute">
+      <parent>base_link</parent>
+      <child>aileron_r</child>
+      <axis>
+        <xyz>0 -0.9992 0.0399</xyz>
+        <limit><lower>-0.35</lower><upper>0.35</upper><effort>5</effort><velocity>8</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- ==================== rear gimbal + coaxial rotors ==================== -->
+    <!-- yaw yoke: rotates about body z at the pivot x = -0.480 -->
+    <link name="gimbal_yaw">
+      <pose>-0.480 0 0 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/gimbal_yaw.stl</uri></mesh></geometry>
+        <material><ambient>0.05 0.20 0.45 1</ambient><diffuse>0.08 0.32 0.72 1</diffuse><specular>0.5 0.5 0.5 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_gimbal_yaw" type="revolute">
+      <parent>base_link</parent>
+      <child>gimbal_yaw</child>
+      <axis>
+        <xyz>0 0 1</xyz>
+        <limit><lower>-0.42</lower><upper>0.42</upper><effort>10</effort><velocity>10</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- tilt carrier + motor pod: rotates about the yaw link's y axis.
+         Link poses are relative to the model frame (SDFormat), so the tilt
+         link sits at the same pivot point as the yaw link. -->
+    <link name="gimbal_tilt">
+      <pose>-0.480 0 0 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/gimbal_tilt.stl</uri></mesh></geometry>
+        <material><ambient>0.05 0.20 0.45 1</ambient><diffuse>0.08 0.32 0.72 1</diffuse><specular>0.5 0.5 0.5 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_gimbal_tilt" type="revolute">
+      <parent>gimbal_yaw</parent>
+      <child>gimbal_tilt</child>
+      <axis>
+        <xyz>0 1 0</xyz>
+        <limit><lower>-0.42</lower><upper>0.42</upper><effort>10</effort><velocity>10</velocity></limit>
+        <dynamics><damping>0.002</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- upper rotor: disc plane at body x = -0.505 (0.025 behind the pivot) -->
+    <link name="rotor_up">
+      <pose>-0.505 0 0 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/rotor.stl</uri></mesh></geometry>
+        <material><ambient>0.75 0.33 0.04 1</ambient><diffuse>0.95 0.45 0.06 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_rotor_up" type="revolute">
+      <parent>gimbal_tilt</parent>
+      <child>rotor_up</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <dynamics><damping>0.0005</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- lower rotor: disc plane at body x = -0.535 (0.055 behind the pivot),
+         rolled 90 degrees about the shaft (counter-rotating coaxial pair) -->
+    <link name="rotor_bot">
+      <pose>-0.535 0 0 0 0 0</pose>
+      <gravity>false</gravity>
+      <inertial>
+        <mass>0.0001</mass>
+        <inertia><ixx>1e-5</ixx><ixy>0</ixy><ixz>0</ixz><iyy>1e-5</iyy><iyz>0</iyz><izz>1e-5</izz></inertia>
+      </inertial>
+      <visual name="visual">
+        <pose>0 0 0 1.5708 0 0</pose>
+        <geometry><mesh><uri>model://wam1_vtol/meshes/rotor.stl</uri></mesh></geometry>
+        <material><ambient>0.30 0.30 0.33 1</ambient><diffuse>0.42 0.43 0.47 1</diffuse><specular>0.3 0.3 0.3 1</specular></material>
+      </visual>
+    </link>
+    <joint name="j_rotor_bot" type="revolute">
+      <parent>gimbal_tilt</parent>
+      <child>rotor_bot</child>
+      <axis>
+        <xyz>1 0 0</xyz>
+        <dynamics><damping>0.0005</damping></dynamics>
+      </axis>
+    </joint>
+
+    <!-- ==================== joint controllers ==================== -->
+    <!-- position control for the 4 X-tail flaps, 2 ailerons, 2 gimbal joints -->
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_flap_ur</joint_name>
+      <topic>/model/wam1_vtol/joint/j_flap_ur/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_flap_ul</joint_name>
+      <topic>/model/wam1_vtol/joint/j_flap_ul/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_flap_ll</joint_name>
+      <topic>/model/wam1_vtol/joint/j_flap_ll/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_flap_lr</joint_name>
+      <topic>/model/wam1_vtol/joint/j_flap_lr/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_aileron_l</joint_name>
+      <topic>/model/wam1_vtol/joint/j_aileron_l/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_aileron_r</joint_name>
+      <topic>/model/wam1_vtol/joint/j_aileron_r/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_gimbal_yaw</joint_name>
+      <topic>/model/wam1_vtol/joint/j_gimbal_yaw/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-position-controller-system" name="gz::sim::systems::JointPositionController">
+      <joint_name>j_gimbal_tilt</joint_name>
+      <topic>/model/wam1_vtol/joint/j_gimbal_tilt/cmd_pos</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0008</d_gain>
+      <i_max>0.08</i_max><i_min>-0.08</i_min>
+      <cmd_max>1.5</cmd_max><cmd_min>-1.5</cmd_min>
+    </plugin>
+
+    <!-- velocity control for the two rotors (visual spin only) -->
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>j_rotor_up</joint_name>
+      <topic>/model/wam1_vtol/joint/j_rotor_up/cmd_vel</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0005</d_gain>
+      <i_max>0.05</i_max><i_min>-0.05</i_min>
+      <cmd_max>0.2</cmd_max><cmd_min>-0.2</cmd_min>
+    </plugin>
+    <plugin filename="gz-sim-joint-controller-system" name="gz::sim::systems::JointController">
+      <joint_name>j_rotor_bot</joint_name>
+      <topic>/model/wam1_vtol/joint/j_rotor_bot/cmd_vel</topic>
+      <p_gain>0.02</p_gain><i_gain>0.01</i_gain><d_gain>0.0005</d_gain>
+      <i_max>0.05</i_max><i_min>-0.05</i_min>
+      <cmd_max>0.2</cmd_max><cmd_min>-0.2</cmd_min>
+    </plugin>
+  </model>
+</sdf>

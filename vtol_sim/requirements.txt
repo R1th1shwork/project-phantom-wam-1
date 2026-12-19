@@ -1,0 +1,9 @@
+# Python packages for the WAM-1 VTOL-CR sim tools, plots, AI detector and video
+numpy
+pillow
+matplotlib
+imageio-ffmpeg
+onnxruntime
+
+# Gazebo Sim 10 + gz-transport/gz-msgs Python bindings are installed with the
+# pixi environment in vtol_sim/gazebo/pixi.toml (not with pip).

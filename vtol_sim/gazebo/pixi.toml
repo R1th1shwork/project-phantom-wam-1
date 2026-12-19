@@ -1,0 +1,19 @@
+[workspace]
+name = "wam-vtol-gz"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[target.win-64.activation.env]
+QT_QPA_PLATFORM_PLUGIN_PATH = "%CONDA_PREFIX%\\Library\\lib\\qt6\\plugins\\platforms"
+QML2_IMPORT_PATH = "%CONDA_PREFIX%\\Library\\lib\\qt6\\qml"
+
+# Gazebo Sim 10 (Jetty) environment used for the WAM-1 VTOL-CR simulation.
+#   pixi install
+#   pixi run python ../tools/gz_run.py
+[dependencies]
+gz-sim = "10.*"
+ffmpeg = "*"
+gz-transport-python = ">=15.2.1,<16"
+gz-msgs-python = ">=12.1.0,<13"
+numpy = ">=2.5.5,<3"
+pillow = ">=13.0.0,<14"

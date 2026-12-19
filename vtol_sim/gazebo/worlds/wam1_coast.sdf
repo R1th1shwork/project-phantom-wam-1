@@ -1,0 +1,148 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <!--
+    WAM-1 VTOL-CR coast test world for Gazebo Sim 10 (Jetty).
+    Land (sand) at y < 38 m, sea at y > 38 m. Take-off pad at (0, 0).
+    Physics: 250 Hz, 4 ms step, real time 1.0.
+  -->
+  <world name="wam1_coast">
+    <physics name="4ms" type="ignored">
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-apply-link-wrench-system" name="gz::sim::systems::ApplyLinkWrench"/>
+
+    <light type="directional" name="sun">
+      <cast_shadows>true</cast_shadows>
+      <pose>0 0 60 0 0 0</pose>
+      <diffuse>0.95 0.92 0.85 1</diffuse>
+      <specular>0.35 0.35 0.35 1</specular>
+      <direction>-0.45 0.25 -0.86</direction>
+      <attenuation>
+        <range>2000</range>
+        <constant>0.9</constant>
+        <linear>0.001</linear>
+        <quadratic>0.0001</quadratic>
+      </attenuation>
+    </light>
+    <light type="directional" name="fill">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 60 0 0 0</pose>
+      <diffuse>0.22 0.25 0.3 1</diffuse>
+      <specular>0.05 0.05 0.05 1</specular>
+      <direction>0.3 -0.5 -0.8</direction>
+    </light>
+
+    <scene>
+      <ambient>0.45 0.48 0.52 1</ambient>
+      <background>0.55 0.72 0.90 1</background>
+      <shadows>true</shadows>
+    </scene>
+
+    <!-- Land -->
+    <model name="ground_land">
+      <static>true</static>
+      <link name="link">
+        <collision name="collision">
+          <geometry><plane><normal>0 0 1</normal><size>1200 1200</size></plane></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><plane><normal>0 0 1</normal><size>1200 1200</size></plane></geometry>
+          <material>
+            <ambient>0.55 0.47 0.34 1</ambient>
+            <diffuse>0.78 0.67 0.49 1</diffuse>
+            <specular>0.05 0.05 0.05 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sea band north of the beach line (y > 38 m). It is a flat sheet at z = 2 mm. -->
+    <model name="sea">
+      <static>true</static>
+      <pose>0 258 0.002 0 0 0</pose>
+      <link name="link">
+        <visual name="visual">
+          <geometry><box><size>1200 440 0.004</size></box></geometry>
+          <material>
+            <ambient>0.02 0.20 0.32 1</ambient>
+            <diffuse>0.04 0.34 0.52 1</diffuse>
+            <specular>0.7 0.7 0.8 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Take-off pad -->
+    <model name="takeoff_pad">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="link">
+        <visual name="pad">
+          <pose>0 0 0.006 0 0 0</pose>
+          <geometry><cylinder><radius>0.85</radius><length>0.012</length></cylinder></geometry>
+          <material>
+            <ambient>0.12 0.13 0.14 1</ambient>
+            <diffuse>0.20 0.21 0.23 1</diffuse>
+            <specular>0.2 0.2 0.2 1</specular>
+          </material>
+        </visual>
+        <visual name="pad_mark">
+          <pose>0 0 0.013 0 0 0</pose>
+          <geometry><cylinder><radius>0.55</radius><length>0.002</length></cylinder></geometry>
+          <material>
+            <ambient>0.75 0.45 0.03 1</ambient>
+            <diffuse>0.95 0.60 0.05 1</diffuse>
+            <specular>0.1 0.1 0.1 1</specular>
+          </material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Beach markers (posts) to show motion in the chase video -->
+    <model name="marker_posts">
+      <static>true</static>
+      <link name="link">
+        <visual name="p1"><pose>20 30 0.6 0 0 0</pose><geometry><box><size>0.12 0.12 1.2</size></box></geometry><material><ambient>0.8 0.2 0.05 1</ambient><diffuse>0.95 0.3 0.08 1</diffuse></material></visual>
+        <visual name="p2"><pose>45 30 0.6 0 0 0</pose><geometry><box><size>0.12 0.12 1.2</size></box></geometry><material><ambient>0.8 0.2 0.05 1</ambient><diffuse>0.95 0.3 0.08 1</diffuse></material></visual>
+        <visual name="p3"><pose>70 30 0.6 0 0 0</pose><geometry><box><size>0.12 0.12 1.2</size></box></geometry><material><ambient>0.8 0.2 0.05 1</ambient><diffuse>0.95 0.3 0.08 1</diffuse></material></visual>
+        <visual name="p4"><pose>95 30 0.6 0 0 0</pose><geometry><box><size>0.12 0.12 1.2</size></box></geometry><material><ambient>0.8 0.2 0.05 1</ambient><diffuse>0.95 0.3 0.08 1</diffuse></material></visual>
+        <visual name="p5"><pose>120 30 0.6 0 0 0</pose><geometry><box><size>0.12 0.12 1.2</size></box></geometry><material><ambient>0.8 0.2 0.05 1</ambient><diffuse>0.95 0.3 0.08 1</diffuse></material></visual>
+        <visual name="p6"><pose>145 30 0.6 0 0 0</pose><geometry><box><size>0.12 0.12 1.2</size></box></geometry><material><ambient>0.8 0.2 0.05 1</ambient><diffuse>0.95 0.3 0.08 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- Two simple boats on the water -->
+    <model name="boat_a">
+      <static>true</static>
+      <pose>85 95 0.35 0 0 0.4</pose>
+      <link name="link">
+        <visual name="hull"><pose>0 0 0.25 0 0 0</pose><geometry><box><size>4.2 1.4 0.5</size></box></geometry><material><ambient>0.75 0.75 0.78 1</ambient><diffuse>0.9 0.9 0.92 1</diffuse></material></visual>
+        <visual name="cabin"><pose>-0.4 0 0.7 0 0 0</pose><geometry><box><size>1.6 1.0 0.45</size></box></geometry><material><ambient>0.6 0.1 0.08 1</ambient><diffuse>0.8 0.15 0.1 1</diffuse></material></visual>
+      </link>
+    </model>
+    <model name="boat_b">
+      <static>true</static>
+      <pose>30 140 0.35 0 0 -1.1</pose>
+      <link name="link">
+        <visual name="hull"><pose>0 0 0.25 0 0 0</pose><geometry><box><size>3.6 1.3 0.5</size></box></geometry><material><ambient>0.1 0.25 0.4 1</ambient><diffuse>0.15 0.35 0.55 1</diffuse></material></visual>
+        <visual name="cabin"><pose>-0.3 0 0.68 0 0 0</pose><geometry><box><size>1.4 0.9 0.4</size></box></geometry><material><ambient>0.8 0.8 0.8 1</ambient><diffuse>0.95 0.95 0.95 1</diffuse></material></visual>
+      </link>
+    </model>
+
+    <!-- The aircraft -->
+    <include>
+      <uri>model://wam1_vtol</uri>
+      <name>wam1_vtol</name>
+      <!-- nose up on the X-tail landing pegs: body x = world +Z, CG 1 cm above rest -->
+      <pose>0 0 0.575 0 -1.5708 0</pose>
+    </include>
+  </world>
+</sdf>

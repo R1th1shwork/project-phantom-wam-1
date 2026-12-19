@@ -36,9 +36,3 @@ Each video has a `.jpg` thumbnail with the same name.
 | 07, 08 | Dolphin ground tests |
 | 10-k2plus-printing-tvc-part | The K2 Plus printing a thrust-vectoring part |
 | 11-dolphin-battery-and-radio | Dolphin with its battery and the radio transmitter |
-
-## Still to add
-- [ ] Flight videos from flights 1 to 4 (plus the SD card and telemetry logs)
-- [ ] Gazebo / INAV digital twin screenshots or screen recording
-- [ ] FPV camera feed being processed on the laptop
-- [ ] Our presentation (PPT)

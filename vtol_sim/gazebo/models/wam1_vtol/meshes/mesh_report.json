@@ -1,0 +1,364 @@
+{
+  "frame": "Gazebo ENU, metres, origin at CG (y_stl=-465 mm, z_stl=25 mm)",
+  "source": "assembly_v36 STL exports of v38 + parts/Flaperon*.stl",
+  "gimbal_pivot_m": [
+    -0.48,
+    0.0,
+    0.0
+  ],
+  "rotor_upper_plane_x_m": -0.505,
+  "rotor_lower_plane_x_m": -0.535,
+  "leg_tip_x_m": -0.565,
+  "legs_yz_m": [
+    [
+      0.132,
+      0.12
+    ],
+    [
+      -0.132,
+      0.12
+    ],
+    [
+      -0.132,
+      -0.12
+    ],
+    [
+      0.132,
+      -0.12
+    ]
+  ],
+  "parts": [
+    {
+      "file": "fuselage.stl",
+      "faces_out": 28000,
+      "size_kb": 1367.3,
+      "min_m": [
+        -0.4401,
+        -0.038,
+        -0.0727
+      ],
+      "max_m": [
+        0.2761,
+        0.038,
+        0.02
+      ],
+      "kind": "static"
+    },
+    {
+      "file": "wing.stl",
+      "faces_out": 24000,
+      "size_kb": 1172.0,
+      "min_m": [
+        -0.1118,
+        -0.4984,
+        0.0025
+      ],
+      "max_m": [
+        0.0578,
+        0.4984,
+        0.0538
+      ],
+      "kind": "static"
+    },
+    {
+      "file": "tail.stl",
+      "faces_out": 32000,
+      "size_kb": 1562.6,
+      "min_m": [
+        -0.4851,
+        -0.1348,
+        -0.1471
+      ],
+      "max_m": [
+        -0.3469,
+        0.1347,
+        0.1224
+      ],
+      "kind": "static"
+    },
+    {
+      "file": "flap_ur.stl",
+      "faces_out": 2200,
+      "size_kb": 107.5,
+      "min_m": [
+        -0.04,
+        -0.0362,
+        -0.0362
+      ],
+      "max_m": [
+        0.0,
+        0.0362,
+        0.0362
+      ],
+      "hinge_m": [
+        -0.445,
+        -0.0658,
+        0.0534
+      ],
+      "axis": [
+        0.0,
+        -0.7071,
+        0.7071
+      ],
+      "normal": [
+        0.0,
+        -0.7762,
+        0.6305
+      ],
+      "span_m": 0.1024,
+      "faces_src": 5498,
+      "kind": "flap",
+      "joint": "flap_ur"
+    },
+    {
+      "file": "flap_ul.stl",
+      "faces_out": 2200,
+      "size_kb": 107.5,
+      "min_m": [
+        -0.04,
+        -0.0362,
+        -0.0362
+      ],
+      "max_m": [
+        0.0,
+        0.0362,
+        0.0362
+      ],
+      "hinge_m": [
+        -0.445,
+        0.0658,
+        0.0534
+      ],
+      "axis": [
+        0.0,
+        0.7071,
+        0.7071
+      ],
+      "normal": [
+        0.0,
+        0.7762,
+        0.6305
+      ],
+      "span_m": 0.1024,
+      "faces_src": 5646,
+      "kind": "flap",
+      "joint": "flap_ul"
+    },
+    {
+      "file": "flap_ll.stl",
+      "faces_out": 2200,
+      "size_kb": 107.5,
+      "min_m": [
+        -0.04,
+        -0.0362,
+        -0.0362
+      ],
+      "max_m": [
+        0.0,
+        0.0362,
+        0.0362
+      ],
+      "hinge_m": [
+        -0.445,
+        0.0658,
+        -0.0781
+      ],
+      "axis": [
+        0.0,
+        0.7071,
+        -0.7071
+      ],
+      "normal": [
+        0.0,
+        0.6441,
+        -0.7649
+      ],
+      "span_m": 0.1024,
+      "faces_src": 5522,
+      "kind": "flap",
+      "joint": "flap_ll"
+    },
+    {
+      "file": "flap_lr.stl",
+      "faces_out": 2200,
+      "size_kb": 107.5,
+      "min_m": [
+        -0.04,
+        -0.0362,
+        -0.0362
+      ],
+      "max_m": [
+        0.0,
+        0.0362,
+        0.0362
+      ],
+      "hinge_m": [
+        -0.445,
+        -0.0658,
+        -0.0781
+      ],
+      "axis": [
+        0.0,
+        -0.7071,
+        -0.7071
+      ],
+      "normal": [
+        0.0,
+        -0.6441,
+        -0.7649
+      ],
+      "span_m": 0.1024,
+      "faces_src": 5446,
+      "kind": "flap",
+      "joint": "flap_lr"
+    },
+    {
+      "file": "aileron_l.stl",
+      "faces_out": 2200,
+      "size_kb": 107.5,
+      "min_m": [
+        -0.0408,
+        -0.184,
+        -0.0313
+      ],
+      "max_m": [
+        0.0055,
+        0.184,
+        0.0071
+      ],
+      "hinge_m": [
+        -0.071,
+        0.231,
+        0.0254
+      ],
+      "axis": [
+        0.0,
+        -0.9992,
+        -0.0399
+      ],
+      "slope_dz_dy": -0.0399,
+      "files": [
+        "parts/Flaperon1L.stl",
+        "parts/Flaperon2L.stl",
+        "parts/Flaperon3L.stl"
+      ],
+      "faces_src": 4048,
+      "kind": "aileron",
+      "joint": "aileron_l"
+    },
+    {
+      "file": "aileron_r.stl",
+      "faces_out": 2200,
+      "size_kb": 107.5,
+      "min_m": [
+        -0.0408,
+        -0.184,
+        -0.0314
+      ],
+      "max_m": [
+        0.0054,
+        0.184,
+        0.0071
+      ],
+      "hinge_m": [
+        -0.071,
+        -0.231,
+        0.0254
+      ],
+      "axis": [
+        0.0,
+        -0.9992,
+        0.0399
+      ],
+      "slope_dz_dy": 0.0399,
+      "files": [
+        "parts/Flaperon1R.stl",
+        "parts/Flaperon2R.stl",
+        "parts/Flaperon3R.stl"
+      ],
+      "faces_src": 4048,
+      "kind": "aileron",
+      "joint": "aileron_r"
+    },
+    {
+      "file": "gimbal_base.stl",
+      "faces_out": 96,
+      "size_kb": 4.8,
+      "min_m": [
+        -0.49,
+        -0.032,
+        -0.032
+      ],
+      "max_m": [
+        -0.472,
+        0.032,
+        0.032
+      ],
+      "kind": "kit"
+    },
+    {
+      "file": "gimbal_yaw.stl",
+      "faces_out": 12,
+      "size_kb": 0.7,
+      "min_m": [
+        -0.008,
+        -0.052,
+        -0.052
+      ],
+      "max_m": [
+        0.008,
+        0.052,
+        0.052
+      ],
+      "kind": "kit"
+    },
+    {
+      "file": "gimbal_tilt.stl",
+      "faces_out": 172,
+      "size_kb": 8.5,
+      "min_m": [
+        -0.086,
+        -0.021,
+        -0.0475
+      ],
+      "max_m": [
+        -0.003,
+        0.021,
+        0.0475
+      ],
+      "kind": "kit"
+    },
+    {
+      "file": "rotor.stl",
+      "faces_out": 104,
+      "size_kb": 5.2,
+      "min_m": [
+        -0.008,
+        -0.126,
+        -0.0131
+      ],
+      "max_m": [
+        0.008,
+        0.126,
+        0.0131
+      ],
+      "kind": "kit"
+    },
+    {
+      "file": "tail_legs.stl",
+      "faces_out": 384,
+      "size_kb": 18.8,
+      "min_m": [
+        -0.572,
+        -0.144,
+        -0.132
+      ],
+      "max_m": [
+        -0.468,
+        0.144,
+        0.132
+      ],
+      "kind": "kit"
+    }
+  ]
+}

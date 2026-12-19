@@ -1,6 +1,6 @@
 # WAM-1 (White Angel Mark-1) — project index and restore guide
 Project Phantom (Phantm), UAE. Written 2026-12-02 for the move to a new laptop.
-Everything below describes the folder `WAM-1` (originally `C:\Users\rithi\OneDrive\Desktop\WAM-1`).
+Everything below describes the folder `WAM-1`.
 
 ## What WAM-1 is
 3D-printed PLA analog-FPV pusher airframe with an X-tail of four fins

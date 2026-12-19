@@ -1,6 +1,6 @@
 # Proof of run (19 Dec 2026, this machine)
 
-All commands ran from `C:\Users\rithi\Documents\WAM-1\phantom_software`.
+All commands ran from inside the `phantom_software` folder on our laptop.
 These are the real outputs from that run.
 
 ## 1. AI image detector — ran on CPU, real detections

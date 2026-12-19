@@ -1,6 +1,6 @@
 # Project Phantom WAM-1: what we built, and the proof
 
-Tatweer Hackathon Edition 2 · Track 1: Environment · Team: Rithish Dharanidharan (leader) · Atheeq Ahmmed
+Tatweer Hackathon Edition 2 · Track 1: Environment · Team: Rithish Dharanidharan (leader) · Atheeq Ahmmed · Haneen
 
 > **Our solution:** an air-quality plane that is **built, printed and repaired in the UAE**. It carries our own sensor payload, sends the readings **live** over our own radio link, and shows them on **our own ground station**, with alerts, on a laptop. No cloud, no imported black box.
 >

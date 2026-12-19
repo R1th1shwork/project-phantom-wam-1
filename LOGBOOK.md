@@ -2,7 +2,7 @@
 
 *The honest build diary of White Angel Mark-1: a small 3D-printed X-tail pusher plane, built by two students in the UAE.*
 
-Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed
+Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed · Haneen
 Tatweer Hackathon, Edition 2 · Track 1: Environment
 
 > **Our one rule:** we only write down what we have actually done or tested. Failed prints stay in. If we don't know something yet, we say so.

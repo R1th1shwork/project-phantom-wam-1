@@ -2,7 +2,7 @@
 
 *Every test we have done on the way to WAM-1: what we did, what we saw, what we changed.*
 
-Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed
+Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed · Haneen
 Tatweer Hackathon, Edition 2 · Track 1: Environment
 
 > **Our rule:** we only write down what we actually did or what you can see in our photos and videos. Anything we still need to check is marked **(to confirm)**. Anything we want to do but have not done is called a **goal**.

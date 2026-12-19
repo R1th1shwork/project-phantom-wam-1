@@ -2,7 +2,7 @@
 
 *How a pencil sketch in my notebook turned into a plane we are printing ourselves.*
 
-Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed
+Team Project Phantom · Rithish Dharanidharan (leader) · Atheeq Ahmmed · Haneen
 
 > This is our story, told the way it happened. Most of it happened in a burst of about four days in December, and some steps came a few days before that. The test results and numbers are in the [testing report](TESTING_REPORT.md). The day-by-day build is in the [logbook](../LOGBOOK.md).
 

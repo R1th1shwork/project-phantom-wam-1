@@ -27,6 +27,7 @@ Each video has a `.jpg` thumbnail with the same name.
 
 | File | What it shows |
 |---|---|
+| **00-wam1-demo** | **Our 2 min demo video for the judges, cut only from the real clips and photos below, with captions** |
 | 01-mercury-dashboard-sensor-test | Cup over the sensor bay, Mercury dashboard readings |
 | 02-laptop-receiving-data | Laptop receiving data next to the plane |
 | 03, 04 | Dolphin powered up with all systems on |
@@ -34,4 +35,5 @@ Each video has a `.jpg` thumbnail with the same name.
 | 06-mercury-live-temperature-humidity | Mercury dashboard, second session |
 | 07, 08 | Dolphin ground tests |
 | 10-k2plus-printing-tvc-part | The K2 Plus printing a thrust-vectoring part |
+| **12-first-flight-sensor-payload** | **Our first flight with our sensor payload on board (PM2.5, gas, MPU-6050, GPS, DHT, BME680), on a borrowed plane: take-off and climb-out** |
 | 11-dolphin-battery-and-radio | Dolphin with its battery and the radio transmitter |

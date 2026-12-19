@@ -1,8 +1,7 @@
 # Phantom Software (new, separate from the GitHub repo)
 
-These files are new and local only. Nothing was changed in the existing WAM-1
-repo and nothing was pushed to GitHub. Review the code first, then you decide
-what to add to the repo.
+Our ground station, AI detector and flight controller code, added on 19 Dec 2026.
+What is live and what uses sample data is listed in [JUDGES.md](../JUDGES.md).
 
 ## Folder map
 
@@ -50,8 +49,8 @@ Sensor fields: lat, lon, alt_m, speed_ms, heading_deg, temp_c, humidity_pct,
 pressure_hpa, gas_raw, pm1_0, pm2_5, pm10, co2_ppm, battery_v, rssi_dbm, sats,
 link_ok. Alert limits are in `LIMITS` at the top of `server.py`.
 
-Note: this is a rebuild written from the README description, not a copy of any
-old Mercury code (that code is not in this workspace). The field names and
+Note: this is a fresh rebuild of our Mercury dashboard. Our older Mercury code
+is not in this repo. The field names and
 limits can be matched to the real Arduino/NRF packet format later.
 
 ## 2. AI image detector

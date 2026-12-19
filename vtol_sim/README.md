@@ -2,7 +2,7 @@
 
 *Converting WAM-1 v38 (pusher, X-tail) into a tail-sitting VTOL in simulation only: the plane stands on its X-tail, takes off vertically, pitches over to wing-borne flight and lands back on its tail. The moving parts are the real v38 control surfaces (4 X-tail flaps, 2 wing flaperons) plus a rear coaxial rotor pair on a 2-axis gimbal at the tail cone.*
 
-Project Phantom · new folder, added 19 Dec 2026 · nothing in the existing repo was changed.
+Project Phantom · added 19 Dec 2026.
 
 **Status: simulation only. Nothing here is built, printed or flown. The VTOL kit does not exist as hardware.**
 

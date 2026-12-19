@@ -7,6 +7,57 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 ---
 
+## 🎬 For the judges: start here
+
+👉 **Everything in one file: [JUDGES.md](JUDGES.md)**. It covers what is real and what is simulated, the data flow, how to run each part, and what is new.
+
+| | |
+|---|---|
+| ✈️ **Flight video** | [first flight video](assets/videos/12-first-flight-sensor-payload.mp4): the borrowed plane taking off and climbing out with our sensor payload on board (PM2.5, gas, MPU-6050, GPS, DHT, BME680) |
+| ▶️ **Demo video (about 2 min)** | [assets/videos/00-wam1-demo.mp4](assets/videos/00-wam1-demo.mp4): our first flight, our sensor pack, live dashboard readings, telemetry to the laptop, ground tests, our own flight controller design and printed WAM-1 parts. Every clip is real footage from our tests |
+| 🧪 **What works, and who tested it** | [Testing report](docs/TESTING_REPORT.md): 4 flights of our sensor system on a borrowed plane, indoor readings, ground tests, and what real people told us |
+| 📓 **How we got here** | [Logbook](LOGBOOK.md), failures included |
+| 💻 **Our software** | [Mercury ground station, AI detector and flight controller firmware](phantom_software/README.md), plus a [WAM-1 VTOL simulation in Gazebo](vtol_sim/README.md). They run on sample or simulated data; see [JUDGES.md](JUDGES.md) |
+| ⛔ **What is not done** | WAM-1 itself has **not flown yet**. It is our newest prototype and is still being printed |
+
+### How to try it
+
+1. **Watch it working:** the [demo video](assets/videos/00-wam1-demo.mp4), then the individual clips in [assets/videos](assets/README.md).
+2. **Read the real data:** the outdoor flight charts and indoor dashboard readings in the [testing report](docs/TESTING_REPORT.md).
+3. **Run our software** (Python 3.10+, all offline). Full steps are in [JUDGES.md](JUDGES.md#4-technical-notes-how-to-run-it):
+
+```bash
+pip install -r requirements.txt -r phantom_software/requirements.txt -r vtol_sim/requirements.txt
+cd phantom_software/mercury_dashboard && python server.py --source sim   # open http://127.0.0.1:8765
+```
+
+4. **Print the tail yourself:** the X-tail fins, print-in-place flaps and tail hub are in [cad/](cad/), with print settings in the [build index](docs/BUILD_INDEX.md).
+
+## 🔄 Changes since Milestone 3 (15 Dec)
+
+- **Wrote up every test that came before WAM-1** in a [testing report](docs/TESTING_REPORT.md): 4 flights on a borrowed plane, our AtomRC Dolphin ground tests, the digital twin and our own flight controller.
+- **Added the proof:** photos, videos and outdoor flight charts from our ground station in [assets/](assets/README.md). Phone metadata removed, number plates blurred, a clip showing our GPS position left out.
+- **Added our first flight video** with the sensor payload on board, and **a 2 min demo video** made only from our real test footage.
+- **Explained what our testers said and what we changed** (below).
+- **Rewrote this README** around the Track 1 brief: the problem in Al Dhafra with sources, what already exists, who would run it and what it costs.
+- **Wrote the story** in [behind the scenes](docs/BEHIND_THE_SCENES.md).
+- **Added our software** in [phantom_software/](phantom_software/README.md): a rebuilt Mercury ground station with an alert engine, an offline AI detector, and Phantom V-1 flight controller firmware with its control math tested on a PC.
+- **Added a WAM-1 VTOL simulation** in [vtol_sim/](vtol_sim/README.md): a tail-sitter version of WAM-1 flying a full mission in Gazebo. **Simulation only.**
+- **Added [JUDGES.md](JUDGES.md)**, with a clear list of what is real and what is sample or simulated.
+
+## 🧑‍🤝‍🧑 Real people tested it: what they said and what we changed
+
+| Tester | What they found | What we changed |
+|---|---|---|
+| **Atheeq** (teammate) | The plane is a bit heavy | Cutting weight, and planning a 6S battery. Not tested on 6S yet |
+| **My dad** | All the systems work and show data, but the wiring could come loose in flight | Designed our own flight controller board (Phantom V-1 FC) so the sensors plug into one board instead of loose jumper wires. Load test on the computer first |
+| **A mentor** | Same: systems work, wiring is a risk in flight | Same fix: the board |
+| **Our own ground tests** on the Dolphin | Constant vibration, sensors coming unplugged | We did not fly it. The same board is the fix |
+
+**What we learned:** fresh eyes found the problem we had stopped seeing. We had been focused on the sensors working, not on whether they stay plugged in when the plane shakes.
+
+---
+
 ## At a glance (Track 1: Environment)
 
 | | |
@@ -45,6 +96,24 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 | Abu Dhabi is using AI to tackle a soil salinity problem | [Gulf News](https://gulfnews.com/uae/environment/abu-dhabi-turns-to-artificial-intelligence-to-tackle-soil-salinity-crisis-1.500278606) |
 
 **What that means for us:** these places are big, remote and spread out. A small plane that can fly over them, read the air and send it down live helps people see a problem while it can still be stopped.
+
+## 🆚 What already exists, and how we are different
+
+| What exists today | Its limit for Al Dhafra | What we do differently |
+|---|---|---|
+| Satellites | Pass on a schedule, and dust or cloud can block the view | We fly when needed, low, under the dust |
+| Fixed air-quality stations | Too costly to put everywhere across a huge, remote region | One plane covers a line of coast or a reserve in one flight |
+| Multirotor drones with gas sensors (these already exist and are sold) | Usually land after about 20 to 30 minutes | A fixed-wing plane glides, so it can cover more ground on a battery |
+| Imported fixed-wing survey drones | Expensive, and repairs mean shipping parts or the plane abroad | Printed on our own printer with parts you can buy in the UAE, so a broken part is reprinted locally |
+
+We are not the first people to put sensors on a drone. Our idea is the combination: **a cheap fixed-wing plane that is printed and repaired in the UAE, with live readings processed on a local laptop.**
+
+## 🏗️ Who would run it, what it costs, who benefits
+
+- **Who runs it:** a small local team, for example rangers or environment staff, with a laptop as the ground station. We have not talked to any of these organisations yet; that is our next step.
+- **What it costs:** WAM-1 uses hobby parts (A2212 motor, PLA prints, Arduino sensors). We have not added up the real bill yet, so we do not give a number here. Our long-term target cost is in the business section below and is a projection, not a tested figure.
+- **Who benefits:** people who need to know early that something is wrong: rangers on the reserves, fishermen, farmers watching their water and soil, and the wildlife on the coast.
+- **What has to happen first:** WAM-1 has to fly, the wiring has to be fixed with our own board, and any real flight needs the proper UAE drone permits. Two of our prototypes are waiting for flight permission now.
 
 ## 📈 Market size (third-party estimates)
 
@@ -114,7 +183,7 @@ WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces),
 | Telemetry | Our own NRF24 radio link |
 | Ground station | Our **Mercury** dashboard and Project Phantom ground control page, processed locally on a laptop |
 
-It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
+The real WAM-1 is **not** a VTOL and it has **not** flown. A tail-sitter VTOL version exists only [in simulation](vtol_sim/README.md). Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
 ## Our journey in pictures
 
@@ -139,7 +208,7 @@ It is **not** a VTOL and it has **not** flown. Our sensors and electronics have 
 
 The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Every test, with videos, is in the [testing report](docs/TESTING_REPORT.md).
 
-## Where we really are (17 Dec)
+## Where we really are (updated 19 Dec)
 
 | Part | State |
 |---|---|
@@ -155,15 +224,18 @@ The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Ev
 | WAM-1 centre of gravity | 🔴 Too far back as drawn. The wing has to move aft |
 | Prototypes | 8 built: 4 flown, 2 waiting for flight permission, 2 being built |
 | WAM-1 flight | ⛔ Not flown yet (newest prototype, still being built) |
+| Mercury ground station, AI detector | 🟡 Code runs and tests pass, on sample data. [phantom_software](phantom_software/README.md) |
+| Phantom V-1 FC firmware | 🟡 Written. Control math tested on a PC. Not compiled or on a board yet |
+| WAM-1 VTOL | 🔵 Simulation only, in Gazebo. [vtol_sim](vtol_sim/README.md) |
 
 📖 **Read more:**
 - [Testing report](docs/TESTING_REPORT.md): every test so far, with photos, videos and sensor readings
 - [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md): from a notebook sketch to our own printer
 - [Logbook](LOGBOOK.md): our honest day-by-day diary, failures included
 
-## What we will have by 19 Dec
+## Our goals for 19 Dec, and where we got
 
-See [GOALS.md](GOALS.md). In short: a printed and assembled tail, a centre of gravity worked out from real weights, ground tests on video, and a small offline demo of the alert idea on recorded footage. A first flight only if the earlier steps pass.
+We set these goals at the start ([GOALS.md](GOALS.md)): a printed and assembled tail, a centre of gravity worked out from real weights, ground tests on video, and a small offline demo of the alert idea. Prints failing took longer than we planned, so **WAM-1 is about a quarter printed, the weigh-in and ground tests are not done, and it has not flown.** We would rather say that than pretend. The next steps are in the [logbook](LOGBOOK.md).
 
 ## What is in this repo
 
@@ -172,7 +244,7 @@ LOGBOOK.md                   dated build log: what we tried, what broke, what we
 GOALS.md                     measurable goals and their status
 docs/TESTING_REPORT.md       every test so far: flights, sensor readings, ground tests, our own FC
 docs/BEHIND_THE_SCENES.md    the story, from notebook sketch to printed plane
-assets/                      photos and videos (the proof)
+assets/                      photos and videos (the proof), including the demo video
 cad/v34_final_fins/          final X-tail fins and flaps (STL) + K2 Plus 3MF for one fin
 cad/tail_hub/                the tail hub the fins lock into (our own design)
 flight_analysis/             our flight feasibility notes (29 Nov): computer estimates, nothing tested
@@ -183,15 +255,12 @@ docs/ARCHITECTURE.md         the longer-term idea: payloads, on-board AI, repair
 docs/BUILD_INDEX.md          version history, geometry and print settings
 docs/RISKS.md                risks and what we will not claim
 tests/                       tests for the CG calculator
+JUDGES.md                    one-page guide for the judges: real vs simulated, data flow, how to run
+phantom_software/            Mercury ground station, AI detector, Phantom V-1 FC firmware
+vtol_sim/                    WAM-1 tail-sitter VTOL simulation (Gazebo, simulation only)
 ```
 
-Run the calculator once we have real weights:
-
-```bash
-pip install -r requirements.txt
-python analysis/cg_calc.py analysis/wam1_components.csv --mac-le <mm> --mac <mm> --np <fraction>
-pytest -q
-```
+The centre of gravity calculator needs a CSV of real part weights (`name,mass_g,x_mm`), which we have not measured yet. Its tests run with `python -m pytest -q tests`.
 
 ## The bigger Project Phantom
 

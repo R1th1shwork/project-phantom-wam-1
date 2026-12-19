@@ -9,25 +9,28 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 ## 🎬 For the judges: start here
 
+👉 **Everything in one file: [JUDGES.md](JUDGES.md)**. It covers what is real and what is simulated, the data flow, how to run each part, and what is new.
+
 | | |
 |---|---|
 | ▶️ **Demo video (1 min 40 s)** | [assets/videos/00-wam1-demo.mp4](assets/videos/00-wam1-demo.mp4): our sensor pack, live dashboard readings, telemetry to the laptop, ground tests, our own flight controller design and printed WAM-1 parts. Every clip is real footage from our tests |
 | 🧪 **What works, and who tested it** | [Testing report](docs/TESTING_REPORT.md): 4 flights of our sensor system on a borrowed plane, indoor readings, ground tests, and what real people told us |
 | 📓 **How we got here** | [Logbook](LOGBOOK.md), failures included |
+| 💻 **Our software** | [Mercury ground station, AI detector and flight controller firmware](phantom_software/README.md), plus a [WAM-1 VTOL simulation in Gazebo](vtol_sim/README.md). They run on sample or simulated data; see [JUDGES.md](JUDGES.md) |
 | ⛔ **What is not done** | WAM-1 itself has **not flown yet**. It is our newest prototype and is still being printed |
 
 ### How to try it
 
 1. **Watch it working:** the [demo video](assets/videos/00-wam1-demo.mp4), then the individual clips in [assets/videos](assets/README.md).
 2. **Read the real data:** the outdoor flight charts and indoor dashboard readings in the [testing report](docs/TESTING_REPORT.md).
-3. **Print the tail yourself:** the X-tail fins, print-in-place flaps and tail hub are in [cad/](cad/), with print settings in the [build index](docs/BUILD_INDEX.md).
-4. **Run our centre of gravity calculator** (Python 3):
+3. **Run our software** (Python 3.10+, all offline). Full steps are in [JUDGES.md](JUDGES.md#4-technical-notes-how-to-run-it):
 
 ```bash
-pip install -r requirements.txt
-pytest -q
-python analysis/cg_calc.py analysis/wam1_components.csv --mac-le <mm> --mac <mm> --np <fraction>
+pip install -r requirements.txt -r phantom_software/requirements.txt -r vtol_sim/requirements.txt
+cd phantom_software/mercury_dashboard && python server.py --source sim   # open http://127.0.0.1:8765
 ```
+
+4. **Print the tail yourself:** the X-tail fins, print-in-place flaps and tail hub are in [cad/](cad/), with print settings in the [build index](docs/BUILD_INDEX.md).
 
 ## 🔄 Changes since Milestone 3 (15 Dec)
 
@@ -37,6 +40,9 @@ python analysis/cg_calc.py analysis/wam1_components.csv --mac-le <mm> --mac <mm>
 - **Explained what our testers said and what we changed** (below).
 - **Rewrote this README** around the Track 1 brief: the problem in Al Dhafra with sources, what already exists, who would run it and what it costs.
 - **Wrote the story** in [behind the scenes](docs/BEHIND_THE_SCENES.md).
+- **Added our software** in [phantom_software/](phantom_software/README.md): a rebuilt Mercury ground station with an alert engine, an offline AI detector, and Phantom V-1 flight controller firmware with its control math tested on a PC.
+- **Added a WAM-1 VTOL simulation** in [vtol_sim/](vtol_sim/README.md): a tail-sitter version of WAM-1 flying a full mission in Gazebo. **Simulation only.**
+- **Added [JUDGES.md](JUDGES.md)**, with a clear list of what is real and what is sample or simulated.
 
 ## 🧑‍🤝‍🧑 Real people tested it: what they said and what we changed
 
@@ -176,7 +182,7 @@ WAM-1 is our first airframe, a small pusher with an X-tail (four tail surfaces),
 | Telemetry | Our own NRF24 radio link |
 | Ground station | Our **Mercury** dashboard and Project Phantom ground control page, processed locally on a laptop |
 
-It is **not** a VTOL and it has **not** flown. Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
+The real WAM-1 is **not** a VTOL and it has **not** flown. A tail-sitter VTOL version exists only [in simulation](vtol_sim/README.md). Our sensors and electronics have flown, 4 times, on a borrowed plane: see the [testing report](docs/TESTING_REPORT.md). The longer vision (runway-free take-off, solar, swappable payloads, AI on board) is where we want to go, and nothing in this repo claims we are there.
 
 ## Our journey in pictures
 
@@ -201,7 +207,7 @@ It is **not** a VTOL and it has **not** flown. Our sensors and electronics have 
 
 The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Every test, with videos, is in the [testing report](docs/TESTING_REPORT.md).
 
-## Where we really are (updated 18 Dec)
+## Where we really are (updated 19 Dec)
 
 | Part | State |
 |---|---|
@@ -217,6 +223,9 @@ The full story is in [Behind the scenes of WAM-1](docs/BEHIND_THE_SCENES.md). Ev
 | WAM-1 centre of gravity | 🔴 Too far back as drawn. The wing has to move aft |
 | Prototypes | 8 built: 4 flown, 2 waiting for flight permission, 2 being built |
 | WAM-1 flight | ⛔ Not flown yet (newest prototype, still being built) |
+| Mercury ground station, AI detector | 🟡 Code runs and tests pass, on sample data. [phantom_software](phantom_software/README.md) |
+| Phantom V-1 FC firmware | 🟡 Written. Control math tested on a PC. Not compiled or on a board yet |
+| WAM-1 VTOL | 🔵 Simulation only, in Gazebo. [vtol_sim](vtol_sim/README.md) |
 
 📖 **Read more:**
 - [Testing report](docs/TESTING_REPORT.md): every test so far, with photos, videos and sensor readings
@@ -245,9 +254,12 @@ docs/ARCHITECTURE.md         the longer-term idea: payloads, on-board AI, repair
 docs/BUILD_INDEX.md          version history, geometry and print settings
 docs/RISKS.md                risks and what we will not claim
 tests/                       tests for the CG calculator
+JUDGES.md                    one-page guide for the judges: real vs simulated, data flow, how to run
+phantom_software/            Mercury ground station, AI detector, Phantom V-1 FC firmware
+vtol_sim/                    WAM-1 tail-sitter VTOL simulation (Gazebo, simulation only)
 ```
 
-How to run the calculator: see [How to try it](#how-to-try-it).
+The centre of gravity calculator needs a CSV of real part weights (`name,mass_g,x_mm`), which we have not measured yet. Its tests run with `python -m pytest -q tests`.
 
 ## The bigger Project Phantom
 

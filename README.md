@@ -24,7 +24,7 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 1. **Watch it working:** the [demo video](assets/videos/00-wam1-demo.mp4), then the individual clips in [assets/videos](assets/README.md).
 2. **Read the real data:** the outdoor flight charts and indoor dashboard readings in the [testing report](docs/TESTING_REPORT.md).
-3. **Run our software** (Python 3.10+, all offline). Full steps are in [JUDGES.md](JUDGES.md#4-technical-notes-how-to-run-it):
+3. **Run our software** (Python 3.10+, all offline). Full steps are in [JUDGES.md](JUDGES.md#7-run-it-yourself):
 
 ```bash
 pip install -r requirements.txt -r phantom_software/requirements.txt -r vtol_sim/requirements.txt

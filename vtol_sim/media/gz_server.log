@@ -1,5 +1,5 @@
 (2026-12-19 18:32:36.686) [info] [gz.cc:407] Gazebo Sim Server v10.7.0
-(2026-12-19 18:32:36.772) [info] [ServerPrivate.cc:697] Loading SDF world file[C:\Users\rithi\Documents\WAM-1\vtol_sim\gazebo\worlds\wam1_coast.sdf].
+(2026-12-19 18:32:36.772) [info] [ServerPrivate.cc:697] Loading SDF world file[<repo>\vtol_sim\gazebo\worlds\wam1_coast.sdf].
 (2026-12-19 18:32:38.774) [info] [SystemManager.cc:54] Serving entity system service on [/entity/system/add]
 (2026-12-19 18:32:38.778) [info] [SimulationRunner.cc:347] Serving world controls on [/world/wam1_coast/control], [/world/wam1_coast/control/state] and [/world/wam1_coast/playback/control]
 (2026-12-19 18:32:38.778) [info] [SimulationRunner.cc:373] Serving GUI information on [/world/wam1_coast/gui/info]

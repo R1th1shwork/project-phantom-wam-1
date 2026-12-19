@@ -1,4 +1,4 @@
-started gz sim pid 24100; log C:\Users\rithi\Documents\WAM-1\vtol_sim\media\gz_server.log
+started gz sim pid 24100; log <repo>\vtol_sim\media\gz_server.log
 subscribe pose=True chase=True hover=True
 connected: sim time 0.45 s, spawn z 0.565 m, camera frames chase 4 hover 4
   t= 10.0s TAKEOFF         x=  -0.1 y=  -0.0 z= 17.8 V= 2.0 (wall    10s)
@@ -13,6 +13,6 @@ max speed 17.49 m/s, min z 0.564 m
 phase timeline: IDLE@0.0s -> TAKEOFF@1.0s -> HOLD@11.4s -> TRANSITION@12.9s -> CRUISE@21.9s -> TRANSITION_BACK@43.1s -> HOVER_RETURN@50.5s -> DESCENT@51.6s -> LANDED@66.2s -> DONE@68.2s
 cruise: mean V 16.76 m/s, alt 20.1..26.6 m, max |roll| 31.5 deg, mean |pitch| 6.1 deg, mean T 1.56 N, max |de| 3.5 deg, max |da| 10.7 deg
 final: x -0.02 y -0.05 z 0.565 m, xy distance to pad 0.05 m
-csv: C:\Users\rithi\Documents\WAM-1\vtol_sim\media\gz_run.csv
+csv: <repo>\vtol_sim\media\gz_run.csv
 RESULT: PASS
 EXIT=0

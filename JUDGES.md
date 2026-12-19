@@ -13,7 +13,7 @@ Team: Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 | Part | Status | What it is based on | Where to see it |
 |---|---|---|---|
-| Sensor pack (BME680, MQ-135, PMS5003, CO₂) on a borrowed Volantex Ranger | ✅ **Real, flown 4 times** | Real flights, up to about 150 m | [Testing report, Part 1](docs/TESTING_REPORT.md) · [photos](assets/photos) |
+| Sensor pack (BME680, MQ-135, PMS5003, CO₂) on a borrowed Volantex Ranger | ✅ **Real, flown 4 times** | Real flights, up to about 150 m | [first flight video](assets/videos/12-first-flight-sensor-payload.mp4) · [Testing report, Part 1](docs/TESTING_REPORT.md) · [photos](assets/photos) |
 | Live NRF24 telemetry in flight | ✅ **Real** (flights 3 and 4) | Real flights | [Testing report](docs/TESTING_REPORT.md) |
 | Outdoor flight sensor charts | ✅ **Real data**, values approximate | Read off our ground station's charts | [assets/photos/30 to 34](assets/README.md) |
 | Indoor sensor readings on the dashboard | ✅ **Real** | Our videos of the live dashboard | [Demo video](assets/videos/00-wam1-demo.mp4) · [clips](assets/README.md) |
@@ -28,7 +28,8 @@ Team: Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 ## 2. Hardware proof (photos and videos)
 
-- ▶️ **[Demo video, 1 min 40 s](assets/videos/00-wam1-demo.mp4)**: cut only from our real test footage, with captions.
+- ✈️ **[First flight with our sensor payload](assets/videos/12-first-flight-sensor-payload.mp4)** (18 s): the borrowed plane taking off and climbing out with our sensors on board (PM2.5, gas, MPU-6050 motion sensor, GPS, DHT and BME680).
+- ▶️ **[Demo video, about 2 min](assets/videos/00-wam1-demo.mp4)**: cut only from our real test footage, with captions. It includes the flight.
 - **Every clip on its own:** [assets/videos](assets/README.md). These show the live dashboard with a cup over the sensors, the laptop receiving data, the Dolphin with all systems on, ground tests, and the K2 Plus printing.
 - **Photos:** [assets/photos](assets/README.md). They show the borrowed plane with our sensors, the Dolphin's sensor bay, our flight controller in KiCad, printed WAM-1 fins and outdoor flight charts.
 - **Real people who tested it**, and what we changed because of them: [README](README.md#-real-people-tested-it-what-they-said-and-what-we-changed).

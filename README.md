@@ -13,7 +13,8 @@ Rithish Dharanidharan (leader) · Atheeq Ahmmed
 
 | | |
 |---|---|
-| ▶️ **Demo video (1 min 40 s)** | [assets/videos/00-wam1-demo.mp4](assets/videos/00-wam1-demo.mp4): our sensor pack, live dashboard readings, telemetry to the laptop, ground tests, our own flight controller design and printed WAM-1 parts. Every clip is real footage from our tests |
+| ✈️ **Flight video** | [first flight video](assets/videos/12-first-flight-sensor-payload.mp4): the borrowed plane taking off and climbing out with our sensor payload on board (PM2.5, gas, MPU-6050, GPS, DHT, BME680) |
+| ▶️ **Demo video (about 2 min)** | [assets/videos/00-wam1-demo.mp4](assets/videos/00-wam1-demo.mp4): our first flight, our sensor pack, live dashboard readings, telemetry to the laptop, ground tests, our own flight controller design and printed WAM-1 parts. Every clip is real footage from our tests |
 | 🧪 **What works, and who tested it** | [Testing report](docs/TESTING_REPORT.md): 4 flights of our sensor system on a borrowed plane, indoor readings, ground tests, and what real people told us |
 | 📓 **How we got here** | [Logbook](LOGBOOK.md), failures included |
 | 💻 **Our software** | [Mercury ground station, AI detector and flight controller firmware](phantom_software/README.md), plus a [WAM-1 VTOL simulation in Gazebo](vtol_sim/README.md). They run on sample or simulated data; see [JUDGES.md](JUDGES.md) |
@@ -36,7 +37,7 @@ cd phantom_software/mercury_dashboard && python server.py --source sim   # open 
 
 - **Wrote up every test that came before WAM-1** in a [testing report](docs/TESTING_REPORT.md): 4 flights on a borrowed plane, our AtomRC Dolphin ground tests, the digital twin and our own flight controller.
 - **Added the proof:** photos, videos and outdoor flight charts from our ground station in [assets/](assets/README.md). Phone metadata removed, number plates blurred, a clip showing our GPS position left out.
-- **Added a 1 min 40 s demo video** made only from our real test footage.
+- **Added our first flight video** with the sensor payload on board, and **a 2 min demo video** made only from our real test footage.
 - **Explained what our testers said and what we changed** (below).
 - **Rewrote this README** around the Track 1 brief: the problem in Al Dhafra with sources, what already exists, who would run it and what it costs.
 - **Wrote the story** in [behind the scenes](docs/BEHIND_THE_SCENES.md).

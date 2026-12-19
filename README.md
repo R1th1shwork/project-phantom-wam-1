@@ -3,7 +3,7 @@
 *White Angel Mark-1: a small 3D-printed plane we are building by hand, in the UAE, for the UAE.*
 
 Tatweer Hackathon, Edition 2 · Track 1: Environment · Team Project Phantom
-Rithish Dharanidharan (leader) · Atheeq Ahmmed
+Rithish Dharanidharan (leader) · Atheeq Ahmmed · Haneen
 
 ---
 

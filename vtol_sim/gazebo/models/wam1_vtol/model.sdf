@@ -1,0 +1,132 @@
+<?xml version="1.0"?>
+<sdf version="1.10">
+  <!--
+    WAM-1 VTOL-CR simulation model.
+    Frame: Gazebo ENU (x forward, y left, z up), metres. Origin = CG.
+    Airframe: WAM-1 v38 (assembly_v36 meshes). CG at y_stl = -465 mm,
+    z_stl = 25 mm, from WAM1_Simulation_Report.md (build C).
+    New parts (simulation only, not in v38): mast + 2-axis gimbal +
+    coaxial counter-rotating 10x4.7 rotor pair above the wing centre.
+    Forces (wing/tail aero, coaxial thrust vector, pusher, X-tail flaps)
+    are applied by tools/vtol_controller.py through ApplyLinkWrench.
+  -->
+  <model name="wam1_vtol">
+    <static>false</static>
+    <link name="base_link">
+      <inertial>
+        <pose>0 0 0 0 0 0</pose>
+        <mass>1.55</mass>
+        <inertia>
+          <ixx>0.072</ixx>
+          <ixy>0</ixy>
+          <ixz>0</ixz>
+          <iyy>0.108</iyy>
+          <iyz>0</iyz>
+          <izz>0.180</izz>
+        </inertia>
+      </inertial>
+
+      <!-- Collision: simple boxes for the ground contact only -->
+      <collision name="fuselage_collision">
+        <pose>-0.11 0 -0.023 0 0 0</pose>
+        <geometry>
+          <box><size>0.70 0.085 0.094</size></box>
+        </geometry>
+        <surface>
+          <friction><ode><mu>0.5</mu><mu2>0.5</mu2></ode></friction>
+          <bounce><restitution_coefficient>0.0</restitution_coefficient></bounce>
+        </surface>
+      </collision>
+      <collision name="wing_collision">
+        <pose>-0.027 0 0.045 0 0 0</pose>
+        <geometry>
+          <box><size>0.16 0.994 0.020</size></box>
+        </geometry>
+      </collision>
+
+      <!-- Airframe visuals (v38) -->
+      <visual name="fuselage_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/fuselage.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.85 0.86 0.88 1</ambient>
+          <diffuse>0.92 0.93 0.95 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <visual name="wing_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/wing.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.85 0.86 0.88 1</ambient>
+          <diffuse>0.92 0.93 0.95 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <visual name="tail_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/tail.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.85 0.86 0.88 1</ambient>
+          <diffuse>0.92 0.93 0.95 1</diffuse>
+          <specular>0.25 0.25 0.25 1</specular>
+        </material>
+      </visual>
+      <visual name="motor_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/motor.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.16 0.17 0.19 1</ambient>
+          <diffuse>0.22 0.23 0.26 1</diffuse>
+          <specular>0.4 0.4 0.4 1</specular>
+        </material>
+      </visual>
+      <visual name="pusher_prop_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/pusher_prop.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.08 0.08 0.09 1</ambient>
+          <diffuse>0.10 0.10 0.12 1</diffuse>
+        </material>
+      </visual>
+
+      <!-- VTOL kit visuals (new, simulation only) -->
+      <visual name="vtol_mast_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/vtol_mast.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.05 0.20 0.45 1</ambient>
+          <diffuse>0.08 0.32 0.72 1</diffuse>
+          <specular>0.5 0.5 0.5 1</specular>
+        </material>
+      </visual>
+      <visual name="rotor_upper_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/rotor_upper.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.75 0.33 0.04 1</ambient>
+          <diffuse>0.95 0.45 0.06 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+      <visual name="rotor_lower_visual">
+        <geometry><mesh><uri>model://wam1_vtol/meshes/rotor_lower.stl</uri></mesh></geometry>
+        <material>
+          <ambient>0.30 0.30 0.33 1</ambient>
+          <diffuse>0.42 0.43 0.47 1</diffuse>
+          <specular>0.3 0.3 0.3 1</specular>
+        </material>
+      </visual>
+
+      <!-- Chase camera on the aircraft, for the proof video -->
+      <sensor name="chase_camera" type="camera">
+        <pose>-0.95 0.30 0.42 0 0.16 -0.22</pose>
+        <always_on>true</always_on>
+        <update_rate>10</update_rate>
+        <visualize>false</visualize>
+        <camera>
+          <horizontal_fov>1.15</horizontal_fov>
+          <image>
+            <width>800</width>
+            <height>450</height>
+            <format>R8G8B8</format>
+          </image>
+          <clip><near>0.05</near><far>800</far></clip>
+        </camera>
+      </sensor>
+    </link>
+  </model>
+</sdf>

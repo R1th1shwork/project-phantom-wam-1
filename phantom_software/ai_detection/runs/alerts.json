@@ -1,0 +1,104 @@
+{
+  "image": "samples\\coast_crop.jpg",
+  "width": 1170,
+  "height": 648,
+  "model": "YOLOv8n ONNX (COCO, 80 classes), CPU onnxruntime",
+  "inference_ms": 30.7,
+  "counts": {
+    "boat": 2,
+    "person": 2
+  },
+  "detections": [
+    {
+      "class_id": 8,
+      "label": "boat",
+      "confidence": 0.8604,
+      "box": [
+        205.6,
+        226.3,
+        444.8,
+        299.1
+      ]
+    },
+    {
+      "class_id": 8,
+      "label": "boat",
+      "confidence": 0.7761,
+      "box": [
+        878.5,
+        338.3,
+        1059.6,
+        493.5
+      ]
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.3855,
+      "box": [
+        323.1,
+        243.3,
+        340.2,
+        268.6
+      ]
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.3075,
+      "box": [
+        331.9,
+        246.5,
+        350.0,
+        267.3
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "type": "object_detected",
+      "class": "boat",
+      "confidence": 0.8604,
+      "box": [
+        205.6,
+        226.3,
+        444.8,
+        299.1
+      ]
+    },
+    {
+      "type": "object_detected",
+      "class": "boat",
+      "confidence": 0.7761,
+      "box": [
+        878.5,
+        338.3,
+        1059.6,
+        493.5
+      ]
+    },
+    {
+      "type": "object_detected",
+      "class": "person",
+      "confidence": 0.3855,
+      "box": [
+        323.1,
+        243.3,
+        340.2,
+        268.6
+      ]
+    },
+    {
+      "type": "object_detected",
+      "class": "person",
+      "confidence": 0.3075,
+      "box": [
+        331.9,
+        246.5,
+        350.0,
+        267.3
+      ]
+    }
+  ],
+  "annotated_image": "runs\\coast_crop_annotated.jpg"
+}

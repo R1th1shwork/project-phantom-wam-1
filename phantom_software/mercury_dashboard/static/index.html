@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MERCURY · Project Phantom Ground Station</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">M</div>
+      <div>
+        <h1>MERCURY</h1>
+        <p>Project Phantom · Ground Station · WAM-1</p>
+      </div>
+    </div>
+    <div class="status">
+      <span id="linkPill" class="pill offline">OFFLINE</span>
+      <span id="sourceTag" class="tag">source: —</span>
+      <span id="clock" class="clock">--:--:--</span>
+    </div>
+  </header>
+
+  <div class="banner" id="banner">
+    <strong>ENVIRONMENT ALERT</strong>
+    <span id="bannerText">No active alerts</span>
+  </div>
+
+  <main class="grid">
+    <section class="card mission">
+      <h2>Mission</h2>
+      <div class="kv">
+        <div><label>Latitude</label><b id="lat">—</b></div>
+        <div><label>Longitude</label><b id="lon">—</b></div>
+        <div><label>Altitude</label><b id="alt">—</b></div>
+        <div><label>Ground speed</label><b id="speed">—</b></div>
+        <div><label>Heading</label><b id="heading">—</b></div>
+        <div><label>Satellites</label><b id="sats">—</b></div>
+        <div><label>Battery</label><b id="battery">—</b></div>
+        <div><label>Radio RSSI</label><b id="rssi">—</b></div>
+      </div>
+      <div class="frames">frames received: <b id="frames">0</b></div>
+    </section>
+
+    <section class="card sensors">
+      <h2>Air quality</h2>
+      <div class="tiles">
+        <div class="tile"><label>CO₂</label><b id="co2">—</b><small>ppm</small></div>
+        <div class="tile"><label>PM2.5</label><b id="pm25">—</b><small>µg/m³</small></div>
+        <div class="tile"><label>PM10</label><b id="pm10">—</b><small>µg/m³</small></div>
+        <div class="tile"><label>Gas (MQ-135)</label><b id="gas">—</b><small>raw</small></div>
+        <div class="tile"><label>Temperature</label><b id="temp">—</b><small>°C</small></div>
+        <div class="tile"><label>Humidity</label><b id="hum">—</b><small>%</small></div>
+        <div class="tile"><label>Pressure</label><b id="pres">—</b><small>hPa</small></div>
+        <div class="tile"><label>PM1.0</label><b id="pm1">—</b><small>µg/m³</small></div>
+      </div>
+    </section>
+
+    <section class="card chart-card">
+      <h2>Climate <span class="legend" id="legClimate"></span></h2>
+      <canvas id="chartClimate" height="150"></canvas>
+    </section>
+
+    <section class="card chart-card">
+      <h2>Gas &amp; CO₂ <span class="legend" id="legAir"></span></h2>
+      <canvas id="chartAir" height="150"></canvas>
+    </section>
+
+    <section class="card chart-card wide">
+      <h2>Particulates <span class="legend" id="legPm"></span></h2>
+      <canvas id="chartPm" height="170"></canvas>
+    </section>
+
+    <section class="card alerts">
+      <h2>Alert log</h2>
+      <ul id="alertList"><li class="empty">No alerts yet.</li></ul>
+    </section>
+  </main>
+
+  <footer>Mercury dashboard · live telemetry over SSE · readings are sensor values, alerts use fixed limits in server.py</footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+{
+  "frame": "Gazebo ENU, metres, origin at CG (y_stl=-465 mm, z_stl=25 mm)",
+  "source": "assembly_v36 STL exports of v38",
+  "groups": [
+    {
+      "file": "fuselage.stl",
+      "sources": [
+        "WAM1_Fuselage_Front_Skin_v4.stl",
+        "WAM1_Fus2_trim_v2.stl",
+        "_all/Fus3.stl",
+        "_all/Fus4.stl",
+        "_all/Fus5_trimmed.stl",
+        "WAM1_Nose_Tip_v2.stl"
+      ],
+      "faces_raw": 304093,
+      "faces_out": 28000,
+      "size_kb": 1367.3,
+      "min_m": [
+        -0.44,
+        -0.038,
+        -0.073
+      ],
+      "max_m": [
+        0.276,
+        0.038,
+        0.02
+      ]
+    },
+    {
+      "file": "wing.stl",
+      "sources": [
+        "WAM1_Wing_C_alignedB_v1.stl",
+        "WAM1_Wing1L_alignedB_v1.stl",
+        "WAM1_Wing1R_mirrorOfL_v1.stl",
+        "_all/Wing2L.stl",
+        "_all/Wing2R.stl",
+        "_all/Wing3L.stl",
+        "_all/Wing3R.stl"
+      ],
+      "faces_raw": 97767,
+      "faces_out": 24000,
+      "size_kb": 1172.0,
+      "min_m": [
+        -0.112,
+        -0.498,
+        0.003
+      ],
+      "max_m": [
+        0.058,
+        0.498,
+        0.054
+      ]
+    },
+    {
+      "file": "tail.stl",
+      "sources": [
+        "_all/Tail_Hub.stl",
+        "_all/Fin_UR_v36.stl",
+        "_all/Fin_UL_v36.stl",
+        "_all/Fin_LL_v36.stl",
+        "_all/Fin_LR_v36.stl",
+        "_all/Flap_UR_v36.stl",
+        "_all/Flap_UL_v36.stl",
+        "_all/Flap_LL_v36.stl",
+        "_all/Flap_LR_v36.stl",
+        "_all/Key_UR_v36.stl",
+        "_all/Key_UL_v36.stl",
+        "_all/Key_LL_v36.stl",
+        "_all/Key_LR_v36.stl"
+      ],
+      "faces_raw": 313311,
+      "faces_out": 36000,
+      "size_kb": 1757.9,
+      "min_m": [
+        -0.486,
+        -0.135,
+        -0.147
+      ],
+      "max_m": [
+        -0.347,
+        0.135,
+        0.122
+      ]
+    },
+    {
+      "file": "motor.stl",
+      "sources": [
+        "_all/Motor_Pod.stl",
+        "_all/Ref_A2212_motor.stl",
+        "_all/Ref_XMount_cross.stl"
+      ],
+      "faces_raw": 9098,
+      "faces_out": 9000,
+      "size_kb": 439.5,
+      "min_m": [
+        -0.518,
+        -0.021,
+        -0.034
+      ],
+      "max_m": [
+        -0.416,
+        0.022,
+        0.009
+      ]
+    },
+    {
+      "file": "pusher_prop.stl",
+      "sources": [
+        "_all/Ref_Prop_10in_disc.stl"
+      ],
+      "faces_raw": 316,
+      "faces_out": 316,
+      "size_kb": 15.5,
+      "min_m": [
+        -0.508,
+        -0.127,
+        -0.139
+      ],
+      "max_m": [
+        -0.507,
+        0.127,
+        0.115
+      ]
+    },
+    {
+      "file": "vtol_mast.stl",
+      "faces_out": 132,
+      "size_kb": 6.5,
+      "what": "VTOL mast, wing foot and tilt gimbal (new part, simulation only)"
+    },
+    {
+      "file": "rotor_upper.stl",
+      "faces_out": 104,
+      "size_kb": 5.2,
+      "what": "coaxial 10x4.7 rotor, upper (new part, simulation only)"
+    },
+    {
+      "file": "rotor_lower.stl",
+      "faces_out": 104,
+      "size_kb": 5.2,
+      "what": "coaxial 10x4.7 rotor, lower (new part, simulation only)"
+    }
+  ]
+}

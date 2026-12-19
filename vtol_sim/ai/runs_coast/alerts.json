@@ -1,0 +1,60 @@
+{
+  "image": "samples\\coast_test.jpg",
+  "width": 1392,
+  "height": 752,
+  "model": "YOLOv8n ONNX (COCO, 80 classes), CPU onnxruntime",
+  "inference_ms": 28.9,
+  "counts": {
+    "boat": 1,
+    "person": 1
+  },
+  "detections": [
+    {
+      "class_id": 8,
+      "label": "boat",
+      "confidence": 0.1042,
+      "box": [
+        491.8,
+        429.1,
+        612.0,
+        462.5
+      ]
+    },
+    {
+      "class_id": 0,
+      "label": "person",
+      "confidence": 0.0656,
+      "box": [
+        1352.3,
+        625.3,
+        1389.4,
+        653.1
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "type": "object_detected",
+      "class": "boat",
+      "confidence": 0.1042,
+      "box": [
+        491.8,
+        429.1,
+        612.0,
+        462.5
+      ]
+    },
+    {
+      "type": "object_detected",
+      "class": "person",
+      "confidence": 0.0656,
+      "box": [
+        1352.3,
+        625.3,
+        1389.4,
+        653.1
+      ]
+    }
+  ],
+  "annotated_image": "runs_coast\\coast_test_annotated.jpg"
+}

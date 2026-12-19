@@ -1,0 +1,6 @@
+# AI detector
+numpy
+pillow
+onnxruntime
+# live serial bridge only (not needed for replay/demo)
+# pyserial
